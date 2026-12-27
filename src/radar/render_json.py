@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from radar.models import NICHES
+from radar.models import NICHES, TONE_TO_SENTIMENT
 from radar.render_html import (
     _build_insight_note,
     _build_kpis,
@@ -232,10 +232,15 @@ def build_json_payload(snapshot: dict[str, Any]) -> dict[str, Any]:
             "entity": str(c["entity"]),
             "author": str(c["author"]),
             "date": str(c["created_at"]),
+            "story_title": str(c.get("story_title") or ""),
             "text": str(c["text"]),
             "url": str(c["url"]),
             "tone": str(c["tone"] or "info"),
             "tag": str(c["tag"] or c["entity"]),
+            "sentiment": str(
+                c.get("sentiment") or TONE_TO_SENTIMENT.get(str(c.get("tone") or "info"), "neutral")
+            ),
+            "note_vi": str(c.get("note_vi") or ""),
         }
         for c in snapshot.get("comments", [])[:8]
     ]
@@ -252,6 +257,7 @@ def build_json_payload(snapshot: dict[str, Any]) -> dict[str, Any]:
             {
                 "id": int(s.get("id") or idx),
                 "rank": int(s.get("rank") or idx),
+                "canonical_url": str(s.get("canonical_url") or ""),
                 "title": str(s["title"]),
                 "url": str(s["url"]),
                 "hn_url": str(raw_meta.get("hn_url") or ""),
@@ -307,6 +313,8 @@ def build_json_payload(snapshot: dict[str, Any]) -> dict[str, Any]:
         "run_date": str(run["run_date"]),
         "run_date_vi": _format_vi_date(str(run["run_date"])),
         "generated_at": str(run["created_at"]),
+        "enriched_by": str(run.get("enriched_by") or ""),
+        "summary_vi": str(run.get("summary_vi") or ""),
         "window_start": str(run["window_start"]),
         "window_end": str(run["window_end"]),
         "window_label": f"{_format_vi_date(str(run['window_start']))}–{_format_vi_date(str(run['window_end']))}",

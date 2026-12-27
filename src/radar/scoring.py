@@ -138,8 +138,11 @@ def _format_date_label(published_at: str, source: str) -> str:
     return published_at or "Gần đây"
 
 
+_DOUBLE_PUNCT_RE = re.compile(r"([\u2026\u3002\uff01\uff1f])\.+")
+
+
 def _truncate_clean(text: str, max_len: int) -> str:
-    cleaned = " ".join(text.split()).strip()
+    cleaned = _DOUBLE_PUNCT_RE.sub(r"\1", " ".join(text.split()).strip())
     if len(cleaned) <= max_len:
         return cleaned
     cut = cleaned[: max_len - 1].rsplit(" ", 1)[0].rstrip(".,;:- \u2026。，；：！？")
@@ -149,7 +152,7 @@ def _truncate_clean(text: str, max_len: int) -> str:
 
 
 def _finish_snippet(text: str, max_len: int) -> str:
-    truncated = _truncate_clean(text, max_len).rstrip()
+    truncated = _DOUBLE_PUNCT_RE.sub(r"\1", _truncate_clean(text, max_len).rstrip())
     if not truncated:
         return ""
     if truncated.endswith(("\u2026", ".", "!", "?", "。", "！", "？")):

@@ -40,9 +40,15 @@ def render_markdown(snapshot: dict[str, Any]) -> str:
         f"[hn-lab-sentiment](https://www.adriankrebs.ch/hn-lab-sentiment/)"
         + (f" (cập nhật `{meta['sentimentUpdated']}`)." if meta["sentimentUpdated"] else ".")
     )
+    if meta.get("enrichedBy"):
+        lines.append(f"- **Biên tập (Enriched by):** {meta['enrichedBy']}")
     if warnings:
         lines.append(f"- **Cảnh báo nguồn ({len(warnings)}):** " + "; ".join(warnings[:4]))
     lines.append("")
+
+    if meta.get("summaryVi"):
+        lines.append(f"> **Tóm tắt điều hành:** {meta['summaryVi']}")
+        lines.append("")
 
     # NEW / RISING highlights
     new_or_rising = [s for s in signals if s["badge"] in ("NEW", "RISING")]
@@ -143,8 +149,9 @@ def render_markdown(snapshot: dict[str, Any]) -> str:
         lines.append("## Trích dẫn nguyên văn từ Hacker News")
         lines.append("")
         for q in quotes[:6]:
+            sentiment_part = f"`{q['sentiment']}` · " if q.get("sentiment") else ""
             lines.append(
-                f"- **{q['tag']}** ({q['author']}, {q['date']}, [#{q['id']}]({q['url']})): {q['text']}"
+                f"- **{q['tag']}** ({sentiment_part}{q['author']}, {q['date']}, [#{q['id']}]({q['url']})): {q['text']}"
             )
         lines.append("")
 

@@ -9,6 +9,7 @@ from typing import Any
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from radar.models import (
+    TONE_TO_SENTIMENT,
     CommentQuote,
     EntityVolumePoint,
     LabSentimentPoint,
@@ -63,7 +64,9 @@ CREATE TABLE IF NOT EXISTS runs (
     w4_elapsed_days REAL NOT NULL,
     status TEXT NOT NULL DEFAULT 'ok',
     warnings_json TEXT NOT NULL DEFAULT '[]',
-    meta_json TEXT NOT NULL DEFAULT '{}'
+    meta_json TEXT NOT NULL DEFAULT '{}',
+    enriched_by TEXT NOT NULL DEFAULT '',
+    summary_vi TEXT NOT NULL DEFAULT ''
 );
 
 CREATE TABLE IF NOT EXISTS signals (
@@ -157,6 +160,9 @@ CREATE TABLE IF NOT EXISTS comments (
     url TEXT NOT NULL,
     tone TEXT NOT NULL DEFAULT 'info',
     tag TEXT NOT NULL DEFAULT '',
+    story_title TEXT NOT NULL DEFAULT '',
+    sentiment TEXT NOT NULL DEFAULT '',
+    note_vi TEXT NOT NULL DEFAULT '',
     run_id INTEGER NOT NULL,
     FOREIGN KEY (run_id) REFERENCES runs(id)
 );
@@ -169,12 +175,40 @@ CREATE INDEX IF NOT EXISTS idx_lab_sentiment_month ON lab_sentiment(month);
 """
 
 
+def _migrate_schema(conn: sqlite3.Connection) -> None:
+    """Apply safe, idempotent backward-compatible column migrations for existing DBs."""
+    migrations: dict[str, list[tuple[str, str]]] = {
+        "runs": [
+            ("enriched_by", "TEXT NOT NULL DEFAULT ''"),
+            ("summary_vi", "TEXT NOT NULL DEFAULT ''"),
+        ],
+        "comments": [
+            ("story_title", "TEXT NOT NULL DEFAULT ''"),
+            ("sentiment", "TEXT NOT NULL DEFAULT ''"),
+            ("note_vi", "TEXT NOT NULL DEFAULT ''"),
+        ],
+    }
+    changed = False
+    for table, columns in migrations.items():
+        existing_cols = {
+            str(row["name"])
+            for row in conn.execute(f"PRAGMA table_info({table})").fetchall()
+        }
+        for col_name, col_def in columns:
+            if col_name not in existing_cols:
+                conn.execute(f"ALTER TABLE {table} ADD COLUMN {col_name} {col_def}")
+                changed = True
+    if changed:
+        conn.commit()
+
+
 def connect(db_path: str | Path) -> sqlite3.Connection:
     path = Path(db_path)
     path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(path))
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA_SQL)
+    _migrate_schema(conn)
     return conn
 
 
@@ -453,11 +487,13 @@ def upsert_comments(
     comments: list[CommentQuote],
 ) -> None:
     for c in comments:
+        sentiment = c.sentiment or TONE_TO_SENTIMENT.get(c.tone, "neutral")
         conn.execute(
             """
             INSERT INTO comments (
-                item_id, entity, author, created_at, text, url, tone, tag, run_id
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                item_id, entity, author, created_at, text, url, tone, tag,
+                story_title, sentiment, note_vi, run_id
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(item_id) DO UPDATE SET
                 entity = excluded.entity,
                 author = excluded.author,
@@ -466,6 +502,12 @@ def upsert_comments(
                 url = excluded.url,
                 tone = excluded.tone,
                 tag = excluded.tag,
+                story_title = excluded.story_title,
+                sentiment = excluded.sentiment,
+                note_vi = CASE
+                    WHEN excluded.note_vi != '' THEN excluded.note_vi
+                    ELSE comments.note_vi
+                END,
                 run_id = excluded.run_id
             """,
             (
@@ -477,10 +519,120 @@ def upsert_comments(
                 c.url,
                 c.tone,
                 c.tag,
+                c.story_title,
+                sentiment,
+                c.note_vi,
                 run_id,
             ),
         )
     conn.commit()
+
+
+def update_run_enrichment_meta(
+    conn: sqlite3.Connection,
+    run_id: int,
+    *,
+    enriched_by: str | None = None,
+    summary_vi: str | None = None,
+    enrichment_info: dict[str, Any] | None = None,
+) -> None:
+    """Persist run-level enrichment provenance and summary in runs table."""
+    row = conn.execute(
+        "SELECT enriched_by, summary_vi, meta_json FROM runs WHERE id = ?",
+        (run_id,),
+    ).fetchone()
+    if row is None:
+        raise ValueError(f"Run ID {run_id} not found")
+
+    meta = json.loads(row["meta_json"] or "{}")
+    new_enriched_by = enriched_by if enriched_by is not None else str(row["enriched_by"] or "")
+    new_summary_vi = summary_vi if summary_vi is not None else str(row["summary_vi"] or "")
+
+    if new_enriched_by:
+        meta["enriched_by"] = new_enriched_by
+    if new_summary_vi:
+        meta["summary_vi"] = new_summary_vi
+    if enrichment_info is not None:
+        meta["enrichment"] = enrichment_info
+
+    conn.execute(
+        """
+        UPDATE runs
+        SET enriched_by = ?, summary_vi = ?, meta_json = ?
+        WHERE id = ?
+        """,
+        (new_enriched_by, new_summary_vi, json.dumps(meta, ensure_ascii=False), run_id),
+    )
+    conn.commit()
+
+
+def update_signal_enrichment(
+    conn: sqlite3.Connection,
+    run_id: int,
+    signal_id: int,
+    *,
+    fact: str | None = None,
+    takeaway: str | None = None,
+    profile: str | None = None,
+    score: float | None = None,
+) -> None:
+    """Persist validated AGY enrichment overrides for a single signal in SQLite."""
+    sets: list[str] = []
+    params: list[Any] = []
+    if fact is not None:
+        sets.append("fact = ?")
+        params.append(fact)
+    if takeaway is not None:
+        sets.append("takeaway = ?")
+        params.append(takeaway)
+    if profile is not None:
+        sets.append("profile = ?")
+        params.append(profile)
+    if score is not None:
+        sets.append("score = ?")
+        params.append(round(float(score), 1))
+
+    if sets:
+        params.append(signal_id)
+        conn.execute(f"UPDATE signals SET {', '.join(sets)} WHERE id = ?", params)
+
+    if score is not None:
+        conn.execute(
+            "UPDATE run_signals SET score = ? WHERE run_id = ? AND signal_id = ?",
+            (round(float(score), 1), run_id, signal_id),
+        )
+    conn.commit()
+
+
+def update_comment_enrichment(
+    conn: sqlite3.Connection,
+    item_id: str,
+    *,
+    sentiment: str | None = None,
+    tone: str | None = None,
+    tag: str | None = None,
+    note_vi: str | None = None,
+) -> None:
+    """Persist validated AGY sentiment and Vietnamese note overrides for an HN comment."""
+    sets: list[str] = []
+    params: list[Any] = []
+    if sentiment is not None:
+        sets.append("sentiment = ?")
+        params.append(sentiment)
+    if tone is not None:
+        sets.append("tone = ?")
+        params.append(tone)
+    if tag is not None:
+        sets.append("tag = ?")
+        params.append(tag)
+    if note_vi is not None:
+        sets.append("note_vi = ?")
+        params.append(note_vi)
+
+    if sets:
+        params.append(str(item_id))
+        conn.execute(f"UPDATE comments SET {', '.join(sets)} WHERE item_id = ?", params)
+        conn.commit()
 
 
 def get_latest_run(conn: sqlite3.Connection, run_date: str | None = None) -> dict[str, Any] | None:
@@ -590,6 +742,14 @@ def load_run_snapshot(conn: sqlite3.Connection, run_id: int) -> dict[str, Any]:
                 "SELECT * FROM comments ORDER BY created_at DESC, item_id DESC LIMIT 8"
             ).fetchall()
         ]
+    for c in comment_rows:
+        c["story_title"] = str(c.get("story_title") or "")
+        c["note_vi"] = str(c.get("note_vi") or "")
+        if not c.get("sentiment"):
+            c["sentiment"] = TONE_TO_SENTIMENT.get(str(c.get("tone") or "info"), "neutral")
+
+    run_info["enriched_by"] = str(run_info.get("enriched_by") or run_info["meta"].get("enriched_by") or "")
+    run_info["summary_vi"] = str(run_info.get("summary_vi") or run_info["meta"].get("summary_vi") or "")
 
     return {
         "run": run_info,

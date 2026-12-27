@@ -1,10 +1,17 @@
-name: Build & Deploy Radar Pages
+# Manual-only GitHub Pages workflow (workflow_dispatch only).
+#
+# Production updates are collected, enriched in Vietnamese, and pushed daily
+# at 08:30 JST to `main:/docs` by Antigravity (AGY) on Mac via Orca, with
+# GitHub Pages configured to serve statically from `main:/docs` (protected by
+# `docs/.nojekyll`).
+#
+# Automatic timed triggers are intentionally omitted so GitHub Actions NEVER
+# runs a deterministic overwrite on top of AGY's daily pushed `docs/data/*`.
+
+name: Build & Deploy Radar Pages (Manual Fallback)
 
 on:
   workflow_dispatch:
-  # Uncomment to run automatically every day at 01:00 UTC:
-  # schedule:
-  #   - cron: "0 1 * * *"
 
 permissions:
   contents: read

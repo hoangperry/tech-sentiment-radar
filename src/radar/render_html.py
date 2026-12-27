@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from radar.models import NICHES
+from radar.models import NICHES, TONE_TO_SENTIMENT
 
 _MINUS = "\u2212"
 
@@ -416,6 +416,11 @@ def build_dashboard_payload(snapshot: dict[str, Any]) -> dict[str, Any]:
             "author": str(c["author"]),
             "tag": str(c["tag"] or c["entity"]),
             "tone": str(c["tone"] or "info"),
+            "sentiment": str(
+                c.get("sentiment") or TONE_TO_SENTIMENT.get(str(c.get("tone") or "info"), "neutral")
+            ),
+            "noteVi": str(c.get("note_vi") or ""),
+            "storyTitle": str(c.get("story_title") or ""),
             "text": str(c["text"]),
             "url": str(c["url"]),
         }
@@ -465,6 +470,8 @@ def build_dashboard_payload(snapshot: dict[str, Any]) -> dict[str, Any]:
             "windowLabel": f"{_format_vi_date(str(run['window_start']))}–{_format_vi_date(str(run['window_end']))}",
             "w4ElapsedDays": round(float(run["w4_elapsed_days"]), 2),
             "createdAt": str(run["created_at"]),
+            "enrichedBy": str(run.get("enriched_by") or ""),
+            "summaryVi": str(run.get("summary_vi") or ""),
             "sentimentUpdated": source_updated,
             "prevMonthLabel": _format_month_short(lab_months[0]) if len(lab_months) >= 2 else "Kỳ trước",
             "currMonthLabel": _format_month_short(lab_months[-1]) if lab_months else "Kỳ này",
@@ -493,6 +500,16 @@ def render_html(snapshot: dict[str, Any]) -> str:
     sent_upd_text = (
         f" (cập nhật {_format_vi_date(meta['sentimentUpdated'])})"
         if meta["sentimentUpdated"]
+        else ""
+    )
+    enriched_by_html = (
+        f" · <strong>Biên tập:</strong> {html.escape(meta['enrichedBy'])}."
+        if meta.get("enrichedBy")
+        else ""
+    )
+    summary_vi_html = (
+        f'\n      <p class="enrichment-summary"><strong>Tóm tắt điều hành:</strong> {html.escape(meta["summaryVi"])}</p>'
+        if meta.get("summaryVi")
         else ""
     )
     total_signals = len(payload["signals"])
@@ -1579,6 +1596,17 @@ def render_html(snapshot: dict[str, Any]) -> str:
       padding-left: 16px;
     }}
 
+    .enrichment-summary {{
+      margin: 4px 0 0;
+      padding: 10px 12px;
+      border-radius: var(--radar-radius-sm);
+      background: var(--muted, var(--radar-muted));
+      border: 1px solid var(--border, var(--radar-border));
+      font-size: 13px;
+      color: var(--foreground, var(--radar-fg));
+      line-height: 1.5;
+    }}
+
     .footer-note {{
       font-size: 12px;
       color: var(--muted-foreground, var(--radar-muted-fg));
@@ -1613,8 +1641,8 @@ def render_html(snapshot: dict[str, Any]) -> str:
         <span class="masthead-date">Kỳ dữ liệu: {html.escape(meta['windowLabel'])}</span>
       </div>
       <p class="provenance">
-        <strong>Nguồn xác minh ({html.escape(meta['runDateVi'])}):</strong> HN Algolia API exact-match (<span class="mono">typoTolerance=false</span>, 4 tuần W1–W4), GitHub Trending Monthly, Hugging Face Daily Papers. Đối chiếu sentiment lab/model từ <a href="https://www.adriankrebs.ch/hn-lab-sentiment/" target="_blank" rel="noopener noreferrer">hn-lab-sentiment</a>{html.escape(sent_upd_text)}. <strong>Lưu ý:</strong> W4* mới chạy <strong>{w4_days} ngày</strong>.
-      </p>
+        <strong>Nguồn xác minh ({html.escape(meta['runDateVi'])}):</strong> HN Algolia API exact-match (<span class="mono">typoTolerance=false</span>, 4 tuần W1–W4), GitHub Trending Monthly, Hugging Face Daily Papers. Đối chiếu sentiment lab/model từ <a href="https://www.adriankrebs.ch/hn-lab-sentiment/" target="_blank" rel="noopener noreferrer">hn-lab-sentiment</a>{html.escape(sent_upd_text)}. <strong>Lưu ý:</strong> W4* mới chạy <strong>{w4_days} ngày</strong>.{enriched_by_html}
+      </p>{summary_vi_html}
     </header>
 
     <section aria-labelledby="kpi-heading">
@@ -2119,7 +2147,7 @@ def render_html(snapshot: dict[str, Any]) -> str:
       }} else {{
         quotes.forEach((q) => {{
           quotesGrid.appendChild(
-            el("article", {{ class: "quote-card" }}, [
+            el("article", {{ class: "quote-card", "data-sentiment": q.sentiment || "neutral" }}, [
               el("div", {{ class: "quote-head" }}, [
                 el("span", {{ class: `delta-pill delta-${{q.tone || "info"}}`, text: q.tag }}),
                 el("a", {{

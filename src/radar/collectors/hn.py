@@ -9,7 +9,12 @@ from typing import Any, Callable
 from urllib.parse import urlencode
 
 from radar.collectors.http import fetch_json
-from radar.models import CommentQuote, EntityVolumePoint, RawSignal
+from radar.models import (
+    TONE_TO_SENTIMENT,
+    CommentQuote,
+    EntityVolumePoint,
+    RawSignal,
+)
 
 ALGOLIA_SEARCH_URL = "https://hn.algolia.com/api/v1/search"
 ALGOLIA_SEARCH_BY_DATE_URL = "https://hn.algolia.com/api/v1/search_by_date"
@@ -360,6 +365,7 @@ def collect_verbatim_comments(
                 tone, tag = _infer_comment_tone(entity, cleaned)
                 created = str(hit.get("created_at") or "")[:10]
                 author = str(hit.get("author") or "hn_user")
+                story_title = html.unescape(str(hit.get("story_title") or "")).strip()
                 quotes.append(
                     CommentQuote(
                         item_id=item_id,
@@ -370,6 +376,8 @@ def collect_verbatim_comments(
                         url=f"https://news.ycombinator.com/item?id={item_id}",
                         tone=tone,
                         tag=tag,
+                        story_title=story_title,
+                        sentiment=TONE_TO_SENTIMENT.get(tone, "neutral"),
                     )
                 )
                 seen_ids.add(item_id)

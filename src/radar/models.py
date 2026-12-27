@@ -14,6 +14,27 @@ PROFILES: tuple[str, ...] = (
 
 NICHES: tuple[str, ...] = ("agents", "local", "labs", "security")
 
+COMMENT_SENTIMENTS: tuple[str, ...] = ("positive", "negative", "neutral")
+
+TONE_TO_SENTIMENT: dict[str, str] = {
+    "pos": "positive",
+    "neg": "negative",
+    "info": "neutral",
+    "warn": "neutral",
+}
+
+SENTIMENT_TO_TONE: dict[str, str] = {
+    "positive": "pos",
+    "negative": "neg",
+    "neutral": "info",
+}
+
+SENTIMENT_LABELS_VI: dict[str, str] = {
+    "positive": "Tích cực",
+    "negative": "Phản biện",
+    "neutral": "Ghi nhận",
+}
+
 
 @dataclass(slots=True)
 class RawSignal:
@@ -104,6 +125,9 @@ class CommentQuote:
     url: str
     tone: str  # pos | neg | info | warn
     tag: str
+    story_title: str = ""
+    sentiment: str = ""  # positive | negative | neutral
+    note_vi: str = ""
 
 
 @dataclass(slots=True)
