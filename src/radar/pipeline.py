@@ -28,6 +28,7 @@ from radar.models import (
     RawSignal,
 )
 from radar.render_html import write_html_outputs
+from radar.render_json import write_json_outputs
 from radar.render_md import write_markdown_briefing
 from radar.scoring import ClassifierProtocol, score_and_select_signals
 
@@ -337,7 +338,12 @@ def run_build(
         conn.close()
 
     target_date = run_date or str(snapshot["run"]["run_date"])
-    index_path, issue_path = write_html_outputs(
+    index_path, issue_path, inline_path = write_html_outputs(
+        snapshot,
+        docs_dir=docs_dir,
+        run_date=target_date,
+    )
+    latest_json_path, issue_json_path, index_json_path = write_json_outputs(
         snapshot,
         docs_dir=docs_dir,
         run_date=target_date,
@@ -352,6 +358,10 @@ def run_build(
         "run_date": target_date,
         "index_html": str(index_path),
         "issue_html": str(issue_path),
+        "inline_html": str(inline_path),
+        "latest_json": str(latest_json_path),
+        "issue_json": str(issue_json_path),
+        "index_json": str(index_json_path),
         "briefing_md": str(md_path),
         "signals_rendered": len(snapshot["signals"]),
     }

@@ -27,11 +27,20 @@ _POLICY_CUES = (
     "pricing", "lock-in", "account", "suspend", "restrict",
     "stopping my", "quitting", "out of control",
 )
+_SECURITY_ADVISORY_CUES = (
+    "cve-", "advisory", "hcsec", "nsa", "breach", "zero-day", "incident",
+    "disclosure", "security update", "post-quantum", "pqc", "openssh",
+    "hashicorp", "ci system", "supply chain", "exploit", "malware",
+    "rce", "xss", "sandbox escape",
+)
+_SECURITY_TOOL_CUES = (
+    "artex", "bughunter", "pentest", "penetration testing",
+    "vulnerability scanner", "security scanner",
+)
 _SECURITY_CUES = (
-    "cve-", "vulnerability", "pentest", "post-quantum", "pqc", "cryptograph",
-    "openssh", "hashicorp", "hcsec", "ci system", "supply chain", "zero-day",
-    "exploit", "malware", "breach", "advisory", "security update", "incident",
-    "artex", "bughunter", "nsa", "rce", "xss", "sandbox escape", "tls", "pki",
+    *_SECURITY_ADVISORY_CUES,
+    *_SECURITY_TOOL_CUES,
+    "vulnerability", "cryptograph", "tls", "pki",
 )
 _RESEARCH_CUES = (
     "benchmark", "paper", "arxiv", "dataset", "ablation", "evaluation",
@@ -97,22 +106,25 @@ def _keyword_hits(text: str, keywords: list[str]) -> list[str]:
 def _infer_profile(item: RawSignal, niche: str, combined_low: str) -> str:
     origin = str(item.extra.get("origin") or "")
     has_policy = any(c in combined_low for c in _POLICY_CUES)
-    has_security = any(c in combined_low for c in _SECURITY_CUES)
+    has_advisory = any(c in combined_low for c in _SECURITY_ADVISORY_CUES)
+    has_sec_tool = any(c in combined_low for c in _SECURITY_TOOL_CUES)
     has_research = any(c in combined_low for c in _RESEARCH_CUES)
 
     if origin == "hf_papers":
         return "Research"
-    if has_policy and not (niche == "security" and has_security):
+    if has_policy and not (niche == "security" and has_advisory):
         return "Policy & Trust"
     if niche == "security":
-        if has_research and not has_security:
+        if has_research and not has_advisory:
             return "Research"
-        if has_security:
+        if has_advisory:
             return "Security Advisory"
-        return "Engine / OSS" if origin == "github_trending" else "Security Advisory"
+        if origin == "github_trending" or has_sec_tool:
+            return "Engine / OSS"
+        return "Security Advisory"
     if has_research and origin != "github_trending":
         return "Research"
-    if has_security:
+    if has_advisory:
         return "Security Advisory"
     return "Engine / OSS"
 
@@ -130,8 +142,19 @@ def _truncate_clean(text: str, max_len: int) -> str:
     cleaned = " ".join(text.split()).strip()
     if len(cleaned) <= max_len:
         return cleaned
-    cut = cleaned[: max_len - 1].rsplit(" ", 1)[0].rstrip(".,;:- ")
-    return f"{cut}…" if cut else cleaned[:max_len]
+    cut = cleaned[: max_len - 1].rsplit(" ", 1)[0].rstrip(".,;:- \u2026")
+    if not cut:
+        cut = cleaned[: max_len - 1].rstrip(".,;:- \u2026")
+    return f"{cut}\u2026" if cut else cleaned[:max_len]
+
+
+def _finish_snippet(text: str, max_len: int) -> str:
+    truncated = _truncate_clean(text, max_len).rstrip()
+    if not truncated:
+        return ""
+    if truncated.endswith(("\u2026", ".", "!", "?")):
+        return truncated
+    return f"{truncated}."
 
 
 def _build_fact_and_takeaway(
@@ -155,15 +178,15 @@ def _build_fact_and_takeaway(
             meta_bits.append(f"{forks:,} forks")
         if lang:
             meta_bits.append(lang)
-        desc_part = f" — {_truncate_clean(desc, 180).rstrip('.')}." if desc else "."
+        desc_part = f" — {_finish_snippet(desc, 180)}" if desc else "."
         fact = f"Repo {repo} ghi nhận {', '.join(meta_bits)} trên {item.source}{desc_part}"
     elif origin == "hf_papers":
         desc = item.summary.strip()
-        snippet = f" Tóm tắt: {_truncate_clean(desc, 185).rstrip('.')}." if desc else ""
+        snippet = f" Tóm tắt: {_finish_snippet(desc, 185)}" if desc else ""
         fact = f"Paper đạt {item.metric_text} trên {item.source} (công bố {item.published_at or 'gần đây'}).{snippet}"
     else:
         desc = item.summary.strip()
-        snippet = f" Nội dung trích: {_truncate_clean(desc, 160).rstrip('.')}." if desc else ""
+        snippet = f" Nội dung trích: {_finish_snippet(desc, 160)}" if desc else ""
         fact = f"Ghi nhận {item.metric_text} trên {item.source} ngày {_format_date_label(item.published_at, item.source)}.{snippet}"
 
     # 2. Takeaway (clearly separated inference / recommendation)

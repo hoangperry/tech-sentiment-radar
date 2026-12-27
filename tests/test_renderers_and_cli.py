@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import json
 import re
 import tempfile
 import unittest
@@ -135,7 +136,99 @@ class TestRenderersAndCLI(unittest.TestCase):
                 briefings_dir=tmp_path / "briefings",
             )
             self.assertTrue(Path(b_res["index_html"]).exists())
+            self.assertTrue(Path(b_res["inline_html"]).exists())
+            self.assertTrue(Path(b_res["latest_json"]).exists())
+            self.assertTrue(Path(b_res["issue_json"]).exists())
+            self.assertTrue(Path(b_res["index_json"]).exists())
             self.assertTrue(Path(b_res["briefing_md"]).exists())
+
+    def test_json_export_schema_eval_scores_and_launch_separation(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            db_path = tmp_path / "json_export.db"
+            docs_dir = tmp_path / "docs"
+            briefings_dir = tmp_path / "briefings"
+
+            run_collect(db_path=db_path, offline_fixture=FIXTURE_PATH, run_date="2026-12-26")
+            run_build(db_path=db_path, docs_dir=docs_dir, briefings_dir=briefings_dir, run_date="2026-12-26")
+            run_collect(db_path=db_path, offline_fixture=FIXTURE_PATH, run_date="2026-12-27")
+            b_res = run_build(db_path=db_path, docs_dir=docs_dir, briefings_dir=briefings_dir, run_date="2026-12-27")
+
+            latest = json.loads(Path(b_res["latest_json"]).read_text(encoding="utf-8"))
+            issue = json.loads((docs_dir / "data" / "issues" / "2026-12-27.json").read_text(encoding="utf-8"))
+            manifest = json.loads(Path(b_res["index_json"]).read_text(encoding="utf-8"))
+            self.assertEqual(latest, issue)
+
+            for key in (
+                "run_id",
+                "run_date",
+                "generated_at",
+                "w4_elapsed_days",
+                "source_health",
+                "kpis",
+                "lab_sentiment",
+                "model_decay",
+                "launch_45d",
+                "entity_volumes",
+                "comments",
+                "signals",
+                "eval_scores",
+            ):
+                self.assertIn(key, latest)
+
+            # Manifest sorted newest first with both dates
+            self.assertEqual([m["date"] for m in manifest], ["2026-12-27", "2026-12-26"])
+            self.assertEqual(manifest[0]["path"], "./data/issues/2026-12-27.json")
+            self.assertGreater(manifest[0]["signal_count"], 0)
+
+            # Rubric sub-scores on every signal
+            self.assertGreater(len(latest["signals"]), 0)
+            for sig in latest["signals"]:
+                for sub_key in ("novelty", "technical_depth", "community_velocity", "niche_fit", "score", "status", "niche", "profile", "fact", "takeaway", "url", "date", "metric", "source"):
+                    self.assertIn(sub_key, sig)
+                self.assertNotIn("\u2026.", sig["fact"])
+
+            # Eval scores overall + per-niche in 0..100
+            ev = latest["eval_scores"]
+            self.assertGreater(ev["overall"]["score"], 0.0)
+            self.assertLessEqual(ev["overall"]["score"], 100.0)
+            self.assertEqual(len(ev["overall"]["criteria"]), 4)
+            for niche in ("agents", "local", "labs", "security"):
+                self.assertIn(niche, ev["by_niche"])
+                self.assertEqual(len(ev["by_niche"][niche]["criteria"]), 4)
+
+            # Strict separation: launch_45d never mixed into model_decay
+            decay_models = {r["model"] for r in latest["model_decay"]}
+            launch_models = {r["model"] for r in latest["launch_45d"]}
+            self.assertTrue(decay_models)
+            self.assertTrue(launch_models)
+            self.assertTrue(decay_models.isdisjoint(launch_models))
+
+    def test_vite_assets_non_clobber_and_inline_snapshot(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            db_path = tmp_path / "non_clobber.db"
+            docs_dir = tmp_path / "docs"
+            briefings_dir = tmp_path / "briefings"
+
+            # Simulate an already-built Vite dashboard in docs/
+            assets_dir = docs_dir / "assets"
+            assets_dir.mkdir(parents=True, exist_ok=True)
+            (assets_dir / "index-abc123.js").write_text("console.log('vite');", encoding="utf-8")
+            vite_html = "<!doctype html><html><body><div id='root'>VITE_BUILD</div></body></html>"
+            (docs_dir / "index.html").write_text(vite_html, encoding="utf-8")
+
+            run_collect(db_path=db_path, offline_fixture=FIXTURE_PATH, run_date="2026-12-27")
+            b_res = run_build(db_path=db_path, docs_dir=docs_dir, briefings_dir=briefings_dir, run_date="2026-12-27")
+
+            # Vite docs/index.html MUST NOT be clobbered
+            self.assertEqual((docs_dir / "index.html").read_text(encoding="utf-8"), vite_html)
+            # Standalone inline snapshot + dated issue HTML + JSON ARE written
+            inline_html = Path(b_res["inline_html"]).read_text(encoding="utf-8")
+            issue_html = Path(b_res["issue_html"]).read_text(encoding="utf-8")
+            self.assertEqual(inline_html, issue_html)
+            self.assertIn("Personal Tech &amp; Sentiment Radar", inline_html)
+            self.assertTrue((docs_dir / "data" / "latest.json").exists())
 
 
 if __name__ == "__main__":

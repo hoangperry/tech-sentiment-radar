@@ -246,15 +246,56 @@ def collect_top_stories(
     return signals[:max_stories], warnings
 
 
-def _clean_comment_text(raw_html: str, max_len: int = 210) -> str:
+def _clean_comment_text(
+    raw_html: str,
+    max_len: int = 210,
+    *,
+    match_phrase: str | None = None,
+) -> str:
     text = raw_html.replace("<p>", " ").replace("</p>", " ")
     text = _TAG_RE.sub("", text)
     text = html.unescape(text)
     text = _WS_RE.sub(" ", text).strip()
-    if len(text) > max_len:
-        cut = text[: max_len - 1].rsplit(" ", 1)[0].rstrip(".,;:")
-        text = f"{cut}..."
-    return text
+    if len(text) <= max_len:
+        return text
+
+    phrase = (match_phrase or "").strip().strip('"')
+    idx = text.lower().find(phrase.lower()) if phrase else -1
+
+    if idx > 120:
+        inner_budget = max(40, max_len - 2)
+        center = idx + len(phrase) // 2
+        start = max(0, center - inner_budget // 2)
+        end = start + inner_budget
+        if end >= len(text):
+            end = len(text)
+            start = max(0, end - (max_len - 1))
+
+        # Snap start forward to a word boundary without skipping past the matched phrase
+        if start > 0 and text[start - 1] != " ":
+            next_sp = text.find(" ", start, idx)
+            if next_sp != -1:
+                start = next_sp + 1
+
+        # Snap end backward to a word boundary without cutting the matched phrase
+        if end < len(text) and text[end] != " ":
+            prev_sp = text.rfind(" ", idx + len(phrase), end)
+            if prev_sp != -1:
+                end = prev_sp
+
+        snippet = text[start:end].strip()
+        prefix = "\u2026" if start > 0 else ""
+        suffix = "\u2026" if end < len(text) else ""
+        if prefix:
+            snippet = snippet.lstrip(".,;:- \u2026")
+        if suffix:
+            snippet = snippet.rstrip(".,;:- \u2026")
+        return f"{prefix}{snippet}{suffix}"
+
+    cut = text[: max_len - 1].rsplit(" ", 1)[0].rstrip(".,;:- \u2026")
+    if not cut:
+        cut = text[: max_len - 1].rstrip(".,;:- \u2026")
+    return f"{cut}\u2026"
 
 
 def _infer_comment_tone(entity: str, text: str) -> tuple[str, str]:
@@ -310,7 +351,10 @@ def collect_verbatim_comments(
                 item_id = str(hit.get("objectID") or "").strip()
                 if not item_id or item_id in seen_ids:
                     continue
-                cleaned = _clean_comment_text(str(hit.get("comment_text") or ""))
+                cleaned = _clean_comment_text(
+                    str(hit.get("comment_text") or ""),
+                    match_phrase=entity,
+                )
                 if len(cleaned) < 55:
                     continue
                 tone, tag = _infer_comment_tone(entity, cleaned)

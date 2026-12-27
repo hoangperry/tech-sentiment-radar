@@ -2284,17 +2284,30 @@ def write_html_outputs(
     *,
     docs_dir: str | Path = "docs",
     run_date: str | None = None,
-) -> tuple[Path, Path]:
-    """Write docs/index.html and docs/issues/YYYY-MM-DD.html."""
+) -> tuple[Path, Path, Path]:
+    """Write docs/inline/latest.html, docs/issues/YYYY-MM-DD.html, and fallback docs/index.html.
+
+    Never overwrites a Vite-built docs/index.html when docs/assets/ already exists.
+    """
     docs = Path(docs_dir)
     issues_dir = docs / "issues"
+    inline_dir = docs / "inline"
     issues_dir.mkdir(parents=True, exist_ok=True)
+    inline_dir.mkdir(parents=True, exist_ok=True)
 
     date_str = run_date or str(snapshot["run"]["run_date"])
     html_content = render_html(snapshot)
 
-    index_path = docs / "index.html"
+    inline_path = inline_dir / "latest.html"
     issue_path = issues_dir / f"{date_str}.html"
-    index_path.write_text(html_content, encoding="utf-8")
+    index_path = docs / "index.html"
+
+    inline_path.write_text(html_content, encoding="utf-8")
     issue_path.write_text(html_content, encoding="utf-8")
-    return index_path, issue_path
+
+    assets_dir = docs / "assets"
+    has_vite_bundle = assets_dir.is_dir() and any(assets_dir.iterdir())
+    if not has_vite_bundle or not index_path.exists():
+        index_path.write_text(html_content, encoding="utf-8")
+
+    return index_path, issue_path, inline_path

@@ -27,15 +27,29 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run unit tests
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+
+      - name: Run Python unit tests
         run: PYTHONPATH=src python3 -m unittest discover -s tests -v
 
-      - name: Run radar pipeline
+      - name: Run radar pipeline (collect + export JSON + inline HTML + Markdown)
         run: |
           PYTHONPATH=src python3 -m radar run \
             --db data/radar.db \
             --docs-dir docs \
             --briefings-dir briefings
+
+      - name: Install web dependencies & build Knowns UI dashboard
+        working-directory: web
+        run: |
+          npm ci
+          npx tsc --noEmit
+          npm run build
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5

@@ -13,6 +13,7 @@ from radar.collectors.github_trending import (
 )
 from radar.collectors.hf_papers import collect_hf_papers, parse_hf_papers_payload
 from radar.collectors.hn import (
+    _clean_comment_text,
     build_exact_match_url,
     collect_entity_volumes,
     collect_top_stories,
@@ -106,6 +107,18 @@ class TestHNCollector(unittest.TestCase):
         self.assertEqual(len(quotes), 1)
         self.assertEqual(quotes[0].url, "https://news.ycombinator.com/item?id=51068888")
         self.assertEqual(quotes[0].tone, "pos")
+
+    def test_clean_comment_text_centers_around_late_match_phrase(self) -> None:
+        prefix = "I spent the last month evaluating several different editor workflows across macOS and Linux with various proprietary plugins and cloud sandboxes before deciding what actually held up in production. "
+        middle = "Switching to OpenCode on Rune cut our cold-start latency dramatically and kept local git diffs fast."
+        suffix = " After three weeks of daily usage across multiple monorepos we have not looked back at all."
+        raw = f"<p>{prefix}{middle}{suffix}</p>"
+        cleaned = _clean_comment_text(raw, max_len=190, match_phrase="OpenCode")
+        self.assertIn("OpenCode", cleaned)
+        self.assertTrue(cleaned.startswith("\u2026"))
+        self.assertTrue(cleaned.endswith("\u2026"))
+        self.assertLessEqual(len(cleaned), 192)
+        self.assertNotIn("\u2026.", cleaned)
 
 
 class TestGitHubTrendingCollector(unittest.TestCase):

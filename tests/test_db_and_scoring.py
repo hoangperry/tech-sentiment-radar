@@ -19,6 +19,7 @@ from radar.models import (
 )
 from radar.scoring import (
     SignalClassification,
+    _truncate_clean,
     score_and_select_signals,
     validate_profile,
 )
@@ -148,6 +149,85 @@ class TestScoringAndQuota(unittest.TestCase):
             by_niche[s.niche] = by_niche.get(s.niche, 0) + 1
         self.assertEqual(by_niche, {"agents": 4, "local": 4, "labs": 4, "security": 4})
         self.assertEqual(len({s.canonical_url for s in selected}), 16)
+
+    def test_security_oss_tools_classify_as_engine_oss_and_advisories_stay_advisory(self) -> None:
+        raw = [
+            RawSignal(
+                title="BaaRai/ARTEX — AI autonomous penetration testing system",
+                url="https://github.com/BaaRai/ARTEX",
+                source="GitHub Trending (monthly)",
+                published_at="2026-12-27",
+                metric_text="+32,184 stars / tháng",
+                metric_value=32184.0,
+                summary="ARTEX autonomous pentest security framework in Go.",
+                extra={"origin": "github_trending", "repo": "BaaRai/ARTEX", "language": "Go"},
+            ),
+            RawSignal(
+                title="elementalsouls/Claude-BugHunter — automated security scanner",
+                url="https://github.com/elementalsouls/Claude-BugHunter",
+                source="GitHub Trending (monthly)",
+                published_at="2026-12-27",
+                metric_text="+17,677 stars / tháng",
+                metric_value=17677.0,
+                summary="Automated vulnerability scanner and security pentest assistant.",
+                extra={"origin": "github_trending", "repo": "elementalsouls/Claude-BugHunter", "language": "Python"},
+            ),
+            RawSignal(
+                title="HashiCorp HCSEC-2026-64 security advisory regarding CI systems",
+                url="https://discuss.hashicorp.com/t/hcsec-2026-64/78844",
+                source="HN Story",
+                published_at="2026-12-08",
+                metric_text="802 pts · 352 cmts",
+                metric_value=802.0,
+                extra={"origin": "hn"},
+            ),
+            RawSignal(
+                title="NSA advises immediate transition to post-quantum cryptography",
+                url="https://www.nsa.gov/pqc",
+                source="HN Story",
+                published_at="2026-12-02",
+                metric_text="2,785 pts · 1,302 cmts",
+                metric_value=2785.0,
+                extra={"origin": "hn"},
+            ),
+        ]
+        selected = score_and_select_signals(raw, self.config, now_utc=self.now)
+        by_url = {s.url: s for s in selected}
+        self.assertEqual(by_url["https://github.com/BaaRai/ARTEX"].niche, "security")
+        self.assertEqual(by_url["https://github.com/BaaRai/ARTEX"].profile, "Engine / OSS")
+        self.assertEqual(by_url["https://github.com/elementalsouls/Claude-BugHunter"].niche, "security")
+        self.assertEqual(by_url["https://github.com/elementalsouls/Claude-BugHunter"].profile, "Engine / OSS")
+        self.assertEqual(by_url["https://discuss.hashicorp.com/t/hcsec-2026-64/78844"].profile, "Security Advisory")
+        self.assertEqual(by_url["https://www.nsa.gov/pqc"].profile, "Security Advisory")
+
+    def test_truncate_clean_and_facts_never_emit_ellipsis_period(self) -> None:
+        long_desc = "First sentence ends cleanly here. " + ("detailed technical architecture context " * 8) + "end."
+        truncated = _truncate_clean(long_desc, 60)
+        self.assertTrue(truncated.endswith("\u2026"))
+        self.assertFalse(truncated.endswith(".\u2026"))
+        self.assertFalse(truncated.endswith("\u2026\u2026"))
+
+        # Trailing ellipsis already present at boundary
+        already_ellipsis = ("word " * 12) + "\u2026 trailing extra words to force cut"
+        t2 = _truncate_clean(already_ellipsis, 64)
+        self.assertFalse(t2.endswith("\u2026\u2026"))
+        self.assertNotIn("\u2026.", t2)
+
+        raw = [
+            RawSignal(
+                title="Long repo description test",
+                url="https://github.com/acme/long-desc",
+                source="GitHub Trending (monthly)",
+                published_at="2026-12-27",
+                metric_text="+4,000 stars / tháng",
+                metric_value=4000.0,
+                summary="This repository implements a fast local inference runtime with Metal shaders, GGUF quantization, speculative decoding, FlashAttention, and structured output support across Apple Silicon devices.",
+                extra={"origin": "github_trending", "repo": "acme/long-desc", "language": "Rust"},
+            )
+        ]
+        selected = score_and_select_signals(raw, self.config, now_utc=self.now)
+        self.assertNotIn("\u2026.", selected[0].fact)
+        self.assertTrue(selected[0].fact.endswith("\u2026"))
 
 
 class TestSQLitePersistenceAndDiff(unittest.TestCase):
