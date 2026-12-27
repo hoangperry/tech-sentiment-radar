@@ -1,0 +1,112 @@
+{
+  "quota_per_niche": 4,
+  "profiles": [
+    "Policy & Trust",
+    "Engine / OSS",
+    "Research",
+    "Security Advisory"
+  ],
+  "rubric_weights": {
+    "novelty": 0.30,
+    "technical_depth": 0.25,
+    "community_velocity": 0.25,
+    "niche_fit": 0.20
+  },
+  "niches": {
+    "agents": {
+      "label": "Coding Agents",
+      "full_label": "Coding Agents & Dev Tools",
+      "keywords": [
+        "claude code", "codex", "opencode", "cursor", "aider", "windsurf",
+        "coding agent", "ai agent", "agent harness", "mcp", "context-mode",
+        "ide", "cli agent", "dev tool", "autocomplete", "copilot",
+        "swe-bench", "code generation", "agentic", "ralph", "harness"
+      ]
+    },
+    "local": {
+      "label": "Local LLM",
+      "full_label": "Open/Local LLM & Inference",
+      "keywords": [
+        "llama.cpp", "ollama", "vllm", "mlx", "gguf", "quant", "quantization",
+        "local llm", "open-weights", "open weights", "open weight", "deepseek",
+        "mistral", "qwen", "metal", "apple silicon", "cuda", "rocm", "moe",
+        "inference", "strix halo", "self-hosted llm", "onnx", "sglang",
+        "inferrax", "flash attention", "speculative decoding", "weights"
+      ]
+    },
+    "labs": {
+      "label": "AI Labs",
+      "full_label": "AI Labs & Model Sentiment",
+      "keywords": [
+        "anthropic", "openai", "google", "gemini", "opus", "sonnet", "gpt-",
+        "claude", "xai", "grok", "meta ai", "kimi", "minimax", "glm",
+        "sentiment", "benchmark", "eval", "refusal", "guardrail", "safety",
+        "alignment", "sft", "rlhf", "pretraining", "frontier model", "paper",
+        "reasoning model", "multimodal"
+      ]
+    },
+    "security": {
+      "label": "Infra & Security",
+      "full_label": "Infra / DevOps / Security",
+      "keywords": [
+        "security", "vulnerability", "cve", "pentest", "post-quantum", "pqc",
+        "cryptography", "openssh", "tls", "pki", "ci/cd", "hashicorp",
+        "supply chain", "sandbox", "zero-day", "exploit", "malware", "auth",
+        "kubernetes", "docker", "linux kernel", "ebpf", "firewall", "breach",
+        "incident", "advisory", "cloudflare", "devops", "infrastructure",
+        "artex", "bughunter", "cyber"
+      ]
+    }
+  },
+  "tracked_entities": {
+    "labs": [
+      "Anthropic",
+      "Claude",
+      "OpenAI",
+      "Gemini",
+      "DeepSeek",
+      "Mistral",
+      "Qwen"
+    ],
+    "agents": [
+      "Claude Code",
+      "Codex",
+      "OpenCode",
+      "Cursor"
+    ],
+    "local": [
+      "llama.cpp",
+      "Ollama",
+      "vLLM",
+      "MLX"
+    ]
+  },
+  "sources": {
+    "http_timeout_seconds": 15,
+    "hn": {
+      "lookback_days": 28,
+      "min_story_points": 120,
+      "max_stories": 80,
+      "max_quotes": 8,
+      "quote_lookback_days": 4
+    },
+    "github_trending": {
+      "since": "monthly",
+      "enrich_via_api": false,
+      "max_repos": 25
+    },
+    "hf_papers": {
+      "lookback_days": 7,
+      "max_papers": 25
+    },
+    "hn_sentiment": {
+      "url": "https://www.adriankrebs.ch/hn-lab-sentiment/"
+    }
+  },
+  "llm_classifier": {
+    "enabled": false,
+    "api_key_env": "RADAR_LLM_API_KEY",
+    "model": "",
+    "endpoint": ""
+  }
+}

@@ -1,0 +1,277 @@
+"""Unit tests for SQLite idempotency, run diffing, history search, and Horizon scoring."""
+
+from __future__ import annotations
+
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+
+from radar import db
+from radar.config import load_config
+from radar.models import (
+    PROFILES,
+    CommentQuote,
+    EntityVolumePoint,
+    LabSentimentPoint,
+    ModelDecayPoint,
+    RawSignal,
+)
+from radar.scoring import (
+    SignalClassification,
+    score_and_select_signals,
+    validate_profile,
+)
+
+
+class TestScoringAndQuota(unittest.TestCase):
+    def setUp(self) -> None:
+        self.config = load_config()
+        self.now = datetime(2026, 12, 27, 1, 0, 0, tzinfo=timezone.utc)
+
+    def test_strict_four_profile_enum_enforcement(self) -> None:
+        for p in PROFILES:
+            self.assertEqual(validate_profile(p), p)
+        with self.assertRaises(ValueError):
+            validate_profile("Hot Take")
+
+        class BadClassifier:
+            def classify_batch(self, items, config):
+                return [SignalClassification(niche="agents", profile="Invalid Profile", niche_fit_score=8.0) for _ in items]
+
+        raw = [
+            RawSignal(
+                title="OpenCode v2.6.0",
+                url="https://opencode.ai/v2.6",
+                source="HN",
+                published_at="2026-12-25",
+                metric_text="500 pts",
+                metric_value=500,
+            )
+        ]
+        with self.assertRaises(ValueError):
+            score_and_select_signals(raw, self.config, now_utc=self.now, classifier=BadClassifier())
+
+    def test_rubric_bounds_deduplication_and_strict_per_niche_quota(self) -> None:
+        items: list[RawSignal] = []
+        agent_topics = [
+            "OpenCode Rune native runtime",
+            "Claude Code migration survey",
+            "Codex MIDI guardrail issue",
+            "Cursor multi-agent workspace",
+            "Aider git commit workflow",
+            "Context-mode SQLite FTS5 sandbox",
+            "Windsurf MCP server bridge",
+            "SWE-bench harness regression",
+        ]
+        for i, topic in enumerate(agent_topics):
+            items.append(
+                RawSignal(
+                    title=f"{topic} benchmark",
+                    url=f"https://example.com/agent-{i}?utm_source=hn",
+                    source="HN Story",
+                    published_at="2026-12-26",
+                    metric_text=f"{1000 + i * 50} pts",
+                    metric_value=float(1000 + i * 50),
+                    niche_hint="agents",
+                )
+            )
+        # Exact canonical URL duplicate (tracking param stripped)
+        items.append(
+            RawSignal(
+                title="SWE-bench harness regression mirror",
+                url="https://www.example.com/agent-7/",
+                source="HN Story",
+                published_at="2026-12-26",
+                metric_text="200 pts",
+                metric_value=200.0,
+                niche_hint="agents",
+            )
+        )
+        # Near-duplicate title
+        items.append(
+            RawSignal(
+                title="Windsurf MCP server bridge benchmark",
+                url="https://other.example.com/agent-6-dup",
+                source="HN Story",
+                published_at="2026-12-26",
+                metric_text="150 pts",
+                metric_value=150.0,
+                niche_hint="agents",
+            )
+        )
+        # Populate remaining 3 niches with 5 distinct items each
+        niche_topics = {
+            "local": [
+                "llama.cpp Metal flash attention",
+                "Ollama structured GGUF runner",
+                "vLLM speculative decoding MoE",
+                "MLX Apple Silicon 95B quant",
+                "DeepSeek open weights Strix Halo",
+            ],
+            "labs": [
+                "Anthropic Opus guardrail report",
+                "OpenAI GPT reasoning eval",
+                "Gemini Helium multimodal release",
+                "Mistral European frontier paper",
+                "HN lab sentiment decay tracker",
+            ],
+            "security": [
+                "NSA post-quantum cryptography advisory",
+                "HashiCorp HCSEC CI incident",
+                "ARTEX autonomous Go pentest",
+                "OpenSSH composite ML-DSA keys",
+                "CyberPlayground CVE repo benchmark",
+            ],
+        }
+        for niche, topics in niche_topics.items():
+            for i, topic in enumerate(topics):
+                items.append(
+                    RawSignal(
+                        title=topic,
+                        url=f"https://example.com/{niche}-{i}",
+                        source="HN Story",
+                        published_at="2026-12-25",
+                        metric_text=f"{500 + i * 40} pts",
+                        metric_value=float(500 + i * 40),
+                        niche_hint=niche,
+                    )
+                )
+
+        selected = score_and_select_signals(items, self.config, now_utc=self.now)
+        self.assertEqual(len(selected), 16)
+        by_niche = {}
+        for s in selected:
+            self.assertGreaterEqual(s.score, 0.0)
+            self.assertLessEqual(s.score, 10.0)
+            self.assertIn(s.profile, PROFILES)
+            by_niche[s.niche] = by_niche.get(s.niche, 0) + 1
+        self.assertEqual(by_niche, {"agents": 4, "local": 4, "labs": 4, "security": 4})
+        self.assertEqual(len({s.canonical_url for s in selected}), 16)
+
+
+class TestSQLitePersistenceAndDiff(unittest.TestCase):
+    def test_idempotent_upserts_and_new_seen_rising_diff(self) -> None:
+        config = load_config()
+        now = datetime(2026, 12, 27, 1, 0, 0, tzinfo=timezone.utc)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            db_path = Path(tmp) / "radar.db"
+            conn = db.connect(db_path)
+            try:
+                run1 = db.create_run(
+                    conn,
+                    run_date="2026-12-26",
+                    created_at="2026-12-26T01:00:00Z",
+                    window_start="2026-12-01",
+                    window_end="2026-12-26",
+                    w4_elapsed_days=4.04,
+                )
+                r1_raw = [
+                    RawSignal(
+                        title="OpenCode v2.6.0 Rune runtime",
+                        url="https://opencode.ai/changelog/v2.6.0?utm_source=hn",
+                        source="HN Story",
+                        published_at="2026-12-17",
+                        metric_text="500 pts · 200 cmts",
+                        metric_value=500.0,
+                        niche_hint="agents",
+                    ),
+                    RawSignal(
+                        title="NSA PQC cryptography advisory",
+                        url="https://www.nsa.gov/pqc/",
+                        source="HN Story",
+                        published_at="2026-12-02",
+                        metric_text="2,785 pts · 1,302 cmts",
+                        metric_value=2785.0,
+                        niche_hint="security",
+                    ),
+                ]
+                r1_scored = score_and_select_signals(r1_raw, config, now_utc=now)
+                persisted1 = db.upsert_signals(conn, run1, r1_scored)
+                self.assertTrue(all(s.status_badge == "NEW" for s in persisted1))
+
+                # Upsert auxiliary tables twice to verify idempotency
+                vols = [
+                    EntityVolumePoint("OpenCode", "agents", "W4", "2026-12-22", "2026-12-26", 4.04, 180)
+                ]
+                labs = [LabSentimentPoint("Anthropic", "2026-12", -34, "2026-12-26")]
+                decays = [
+                    ModelDecayPoint("Claude Opus 5.5", "post_launch_decay", "2026-09-22", 49, -16, -65, 2024)
+                ]
+                comments = [
+                    CommentQuote("51066180", "OpenCode", "u1", "2026-12-26", '"great"', "https://news.ycombinator.com/item?id=51066180", "pos", "OpenCode")
+                ]
+                db.upsert_entity_volumes(conn, run1, vols)
+                db.upsert_entity_volumes(conn, run1, vols)
+                db.upsert_lab_sentiments(conn, run1, labs)
+                db.upsert_lab_sentiments(conn, run1, labs)
+                db.upsert_model_decays(conn, run1, decays)
+                db.upsert_model_decays(conn, run1, decays)
+                db.upsert_comments(conn, run1, comments)
+                db.upsert_comments(conn, run1, comments)
+
+                self.assertEqual(conn.execute("SELECT COUNT(*) FROM entity_volume").fetchone()[0], 1)
+                self.assertEqual(conn.execute("SELECT COUNT(*) FROM lab_sentiment").fetchone()[0], 1)
+                self.assertEqual(conn.execute("SELECT COUNT(*) FROM model_decay").fetchone()[0], 1)
+                self.assertEqual(conn.execute("SELECT COUNT(*) FROM comments").fetchone()[0], 1)
+
+                # Run 2: OpenCode rises sharply (RISING), NSA stays flat (SEEN), DeepSeek is brand new (NEW)
+                run2 = db.create_run(
+                    conn,
+                    run_date="2026-12-27",
+                    created_at="2026-12-27T01:00:00Z",
+                    window_start="2026-12-01",
+                    window_end="2026-12-27",
+                    w4_elapsed_days=5.04,
+                )
+                r2_raw = [
+                    RawSignal(
+                        title="OpenCode v2.6.0 Rune runtime",
+                        url="https://opencode.ai/changelog/v2.6.0",
+                        source="HN Story",
+                        published_at="2026-12-17",
+                        metric_text="1,041 pts · 634 cmts",
+                        metric_value=1041.0,
+                        niche_hint="agents",
+                    ),
+                    RawSignal(
+                        title="NSA PQC cryptography advisory",
+                        url="https://nsa.gov/pqc",
+                        source="HN Story",
+                        published_at="2026-12-02",
+                        metric_text="2,790 pts · 1,305 cmts",
+                        metric_value=2790.0,
+                        niche_hint="security",
+                    ),
+                    RawSignal(
+                        title="DeepSeek v4.1 Flash local inference release",
+                        url="https://api-docs.deepseek.com/updates",
+                        source="HN Story",
+                        published_at="2026-12-27",
+                        metric_text="1,500 pts · 450 cmts",
+                        metric_value=1500.0,
+                        niche_hint="local",
+                    ),
+                ]
+                r2_scored = score_and_select_signals(r2_raw, config, now_utc=now)
+                persisted2 = db.upsert_signals(conn, run2, r2_scored)
+                badges = {s.title: s.status_badge for s in persisted2}
+                self.assertEqual(badges["OpenCode v2.6.0 Rune runtime"], "RISING")
+                self.assertEqual(badges["NSA PQC cryptography advisory"], "SEEN")
+                self.assertEqual(badges["DeepSeek v4.1 Flash local inference release"], "NEW")
+                self.assertEqual(conn.execute("SELECT COUNT(*) FROM signals").fetchone()[0], 3)
+
+                # History search
+                found = db.history_search(conn, query="OpenCode", limit=5)
+                self.assertEqual(len(found), 1)
+                self.assertEqual(found[0]["seen_count"], 2)
+                self.assertEqual(found[0]["status_badge"], "RISING")
+                self.assertEqual(found[0]["first_seen_date"], "2026-12-26")
+                self.assertEqual(found[0]["last_seen_date"], "2026-12-27")
+            finally:
+                conn.close()
+
+
+if __name__ == "__main__":
+    unittest.main()

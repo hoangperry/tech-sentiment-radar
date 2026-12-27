@@ -1,0 +1,187 @@
+{
+  "run_date": "2026-12-27",
+  "collected_at_utc": "2026-12-27T01:00:00Z",
+  "window_start": "2026-12-01",
+  "window_end": "2026-12-27",
+  "w4_elapsed_days": 5.04,
+  "hn_story_hits": [
+    {
+      "objectID": "51002896",
+      "title": "Ask HN: Where did you move to from Claude Code",
+      "url": "",
+      "points": 1411,
+      "num_comments": 562,
+      "created_at": "2026-12-22T12:00:00Z",
+      "author": "dev1"
+    },
+    {
+      "objectID": "50936753",
+      "title": "OpenCode v2.6.0 — Goodbye Electron: Native desktop on Rune",
+      "url": "https://opencode.ai/changelog/v2.6.0",
+      "points": 1041,
+      "num_comments": 634,
+      "created_at": "2026-12-17T10:00:00Z",
+      "author": "dev2"
+    },
+    {
+      "objectID": "51042083",
+      "title": "OpenAI Codex refuses original MIDI music composition in code",
+      "url": "https://github.com/openai/codex/issues/70477",
+      "points": 528,
+      "num_comments": 231,
+      "created_at": "2026-12-24T15:00:00Z",
+      "author": "dev3"
+    },
+    {
+      "objectID": "50889013",
+      "title": "DeepSeek-v4.1-Flash-1214 open weights release for local inference",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "points": 2374,
+      "num_comments": 1015,
+      "created_at": "2026-12-14T08:00:00Z",
+      "author": "dev4"
+    },
+    {
+      "objectID": "50940325",
+      "title": "Mistral 5 Nano and Flash open-weights models on llama.cpp",
+      "url": "https://mistral.ai/news/mistral-5/",
+      "points": 1706,
+      "num_comments": 401,
+      "created_at": "2026-12-17T14:00:00Z",
+      "author": "dev5"
+    },
+    {
+      "objectID": "51022963",
+      "title": "Show HN: Inferrax — Rust + Metal 4.1 running 95B MoE local LLM in 23 GiB",
+      "url": "https://github.com/erfanzar/inferrex",
+      "points": 338,
+      "num_comments": 109,
+      "created_at": "2026-12-23T09:00:00Z",
+      "author": "dev6"
+    },
+    {
+      "objectID": "50755448",
+      "title": "Qwen4-35B-A3B quantized GGUF benchmark on Apple Silicon MLX",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "points": 1040,
+      "num_comments": 254,
+      "created_at": "2026-12-04T09:00:00Z",
+      "author": "dev7"
+    },
+    {
+      "objectID": "51046440",
+      "title": "Anthropic Opus 5.5 silently deleted protein strings in SFT data",
+      "url": "https://example.com/opus-55-sft",
+      "points": 1515,
+      "num_comments": 480,
+      "created_at": "2026-12-25T09:00:00Z",
+      "author": "dev8"
+    },
+    {
+      "objectID": "51019001",
+      "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+      "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+      "points": 494,
+      "num_comments": 247,
+      "created_at": "2026-12-23T11:00:00Z",
+      "author": "adrian"
+    },
+    {
+      "objectID": "50953587",
+      "title": "Introducing Gemini Helium frontier reasoning model from Google",
+      "url": "https://blog.google/gemini-helium/",
+      "points": 830,
+      "num_comments": 674,
+      "created_at": "2026-12-18T11:00:00Z",
+      "author": "goog"
+    },
+    {
+      "objectID": "50730738",
+      "title": "NSA advises immediate transition to post-quantum cryptography (PQC)",
+      "url": "https://www.nsa.gov/pqc-transition",
+      "points": 2785,
+      "num_comments": 1302,
+      "created_at": "2026-12-02T10:00:00Z",
+      "author": "sec1"
+    },
+    {
+      "objectID": "50807594",
+      "title": "HashiCorp HCSEC-2026-64 security update regarding CI systems",
+      "url": "https://discuss.hashicorp.com/t/hcsec-2026-64/78844",
+      "points": 802,
+      "num_comments": 352,
+      "created_at": "2026-12-08T10:00:00Z",
+      "author": "sec2"
+    }
+  ],
+  "github_trending_html": "<article class=\"Box-row\"><h2><a href=\"/BaaRai/ARTEX\">BaaRai / ARTEX</a></h2><p>ARTEX: AI autonomous penetration testing security system in Go.</p><span itemprop=\"programmingLanguage\">Go</span><a href=\"/BaaRai/ARTEX/stargazers\">53,894</a><a href=\"/BaaRai/ARTEX/forks\">19,344</a><span>32,184 stars this month</span></article><article class=\"Box-row\"><h2><a href=\"/mksglu/context-mode\">mksglu / context-mode</a></h2><p>Sandbox and SQLite FTS5 coding agent context tool for Claude Code and OpenCode.</p><span itemprop=\"programmingLanguage\">TypeScript</span><a href=\"/mksglu/context-mode/stargazers\">14,200</a><a href=\"/mksglu/context-mode/forks\">910</a><span>10,371 stars this month</span></article><article class=\"Box-row\"><h2><a href=\"/sec-org/Claude-BugHunter\">sec-org / Claude-BugHunter</a></h2><p>Automated vulnerability scanner and security pentest assistant.</p><span itemprop=\"programmingLanguage\">Python</span><a href=\"/sec-org/Claude-BugHunter/stargazers\">22,400</a><a href=\"/sec-org/Claude-BugHunter/forks\">1,500</a><span>17,677 stars this month</span></article>",
+  "hf_papers_json": [
+    {
+      "paper": {
+        "id": "2612.41450",
+        "title": "RSIBench: Can AI Labs Agents Improve Their Own Evaluation Harnesses?",
+        "summary": "Benchmark evaluating frontier AI lab model harness self-improvement.",
+        "upvotes": 181
+      },
+      "publishedAt": "2026-12-23T10:00:00Z",
+      "numComments": 14
+    },
+    {
+      "paper": {
+        "id": "2612.18102",
+        "title": "CyberPlayground: Repository-Scale Vulnerability Detection Benchmark",
+        "summary": "Controlled security benchmark measuring repository-level CVE exploit discovery.",
+        "upvotes": 141
+      },
+      "publishedAt": "2026-12-22T10:00:00Z",
+      "numComments": 9
+    }
+  ],
+  "entity_volumes": [
+    {"entity": "Anthropic", "group_name": "labs", "window_label": "W1", "comment_count": 1314},
+    {"entity": "Anthropic", "group_name": "labs", "window_label": "W2", "comment_count": 1347},
+    {"entity": "Anthropic", "group_name": "labs", "window_label": "W3", "comment_count": 2559},
+    {"entity": "Anthropic", "group_name": "labs", "window_label": "W4", "comment_count": 2090},
+    {"entity": "Claude", "group_name": "labs", "window_label": "W1", "comment_count": 1800},
+    {"entity": "Claude", "group_name": "labs", "window_label": "W2", "comment_count": 1892},
+    {"entity": "Claude", "group_name": "labs", "window_label": "W3", "comment_count": 2100},
+    {"entity": "Claude", "group_name": "labs", "window_label": "W4", "comment_count": 2089},
+    {"entity": "Mistral", "group_name": "labs", "window_label": "W1", "comment_count": 95},
+    {"entity": "Mistral", "group_name": "labs", "window_label": "W2", "comment_count": 42},
+    {"entity": "Mistral", "group_name": "labs", "window_label": "W3", "comment_count": 236},
+    {"entity": "Mistral", "group_name": "labs", "window_label": "W4", "comment_count": 329},
+    {"entity": "OpenCode", "group_name": "agents", "window_label": "W1", "comment_count": 96},
+    {"entity": "OpenCode", "group_name": "agents", "window_label": "W2", "comment_count": 125},
+    {"entity": "OpenCode", "group_name": "agents", "window_label": "W3", "comment_count": 167},
+    {"entity": "OpenCode", "group_name": "agents", "window_label": "W4", "comment_count": 219},
+    {"entity": "Claude Code", "group_name": "agents", "window_label": "W1", "comment_count": 340},
+    {"entity": "Claude Code", "group_name": "agents", "window_label": "W2", "comment_count": 282},
+    {"entity": "Claude Code", "group_name": "agents", "window_label": "W3", "comment_count": 233},
+    {"entity": "Claude Code", "group_name": "agents", "window_label": "W4", "comment_count": 323},
+    {"entity": "llama.cpp", "group_name": "local", "window_label": "W1", "comment_count": 41},
+    {"entity": "llama.cpp", "group_name": "local", "window_label": "W2", "comment_count": 31},
+    {"entity": "llama.cpp", "group_name": "local", "window_label": "W3", "comment_count": 67},
+    {"entity": "llama.cpp", "group_name": "local", "window_label": "W4", "comment_count": 52}
+  ],
+  "hn_sentiment_html": "<div data-updated=\"2026-12-26\"></div><table><tr><th>Month (net)</th><th>OpenAI</th><th>Anthropic</th><th>Google</th><th>DeepSeek</th><th>Mistral</th></tr><tr><td>2026-11</td><td>-29</td><td>-23</td><td>-17</td><td>2</td><td>-6</td></tr><tr><td>2026-12</td><td>-33</td><td>-34</td><td>-14</td><td>3</td><td>1</td></tr></table><table><tr><th>Model</th><th>Release</th><th>Ratings</th><th>Negative (%)</th><th>Positive (%)</th><th>Net (pp)</th><th>Change (pp)</th></tr><tr><td>Claude Opus 5.6</td><td>2026-12-21</td><td>227</td><td>49</td><td>40</td><td>-10</td><td>-65</td></tr><tr><td>Gemini Helium</td><td>2026-12-18</td><td>49</td><td>12</td><td>80</td><td>67</td><td>24</td></tr></table><table><tr><th>Model</th><th>Release</th><th>Net at launch</th><th>Latest net</th><th>Change</th><th>Ratings</th></tr><tr><td>Kimi K3.1 Pro</td><td>2026-11-04</td><td>25</td><td>82</td><td>57</td><td>140</td></tr><tr><td>Claude Opus 5.5</td><td>2026-09-22</td><td>49</td><td>-16</td><td>-65</td><td>2024</td></tr></table>",
+  "comments": [
+    {
+      "item_id": "51068514",
+      "entity": "Anthropic",
+      "author": "CodeWriter23",
+      "created_at": "2026-12-27",
+      "text": "\"The safety argument is key to regulatory moat...\"",
+      "tone": "neg",
+      "tag": "Anthropic · Phản biện"
+    },
+    {
+      "item_id": "51066180",
+      "entity": "OpenCode",
+      "author": "load-bearing",
+      "created_at": "2026-12-26",
+      "text": "\"opencode costs $10 a month and pairs smoothly with DeepSeek.\"",
+      "tone": "pos",
+      "tag": "OpenCode · Tích cực"
+    }
+  ]
+}
