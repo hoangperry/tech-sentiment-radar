@@ -1,13 +1,13 @@
 {
-  "run_id": 1,
-  "issue_number": 1,
+  "run_id": 2,
+  "issue_number": 2,
   "run_date": "2026-12-27",
   "run_date_vi": "27/12/2026",
-  "generated_at": "2026-12-27T02:30:54Z",
+  "generated_at": "2026-12-27T02:59:20Z",
   "window_start": "2026-12-01",
   "window_end": "2026-12-27",
   "window_label": "01/12/2026–27/12/2026",
-  "w4_elapsed_days": 5.1,
+  "w4_elapsed_days": 5.12,
   "windows": [
     {
       "label": "W1",
@@ -31,7 +31,7 @@
       "label": "W4",
       "start": "2026-12-22",
       "end": "2026-12-27",
-      "elapsed_days": 5.1
+      "elapsed_days": 5.12
     }
   ],
   "warnings": [],
@@ -139,7 +139,7 @@
       "delta": "▲ stars / kỳ",
       "tone": "warn",
       "chartLabel": "So sánh stars tăng (GH Trending)",
-      "foot": "215,366★ tổng · 14,041 forks · TypeScript",
+      "foot": "215,397★ tổng · 14,043 forks · TypeScript",
       "bars": [
         {
           "name": "orca",
@@ -170,13 +170,13 @@
       "prev": 2,
       "curr": 3,
       "delta": 1,
-      "vol": "1,812",
-      "deltaVol": "+62.6%",
+      "vol": "1,813",
+      "deltaVol": "+62.8%",
       "series": [
         235,
         455,
         575,
-        547
+        548
       ]
     },
     {
@@ -198,13 +198,13 @@
       "prev": -2,
       "curr": -2,
       "delta": 0,
-      "vol": "809",
-      "deltaVol": "−19.8%",
+      "vol": "811",
+      "deltaVol": "−19.4%",
       "series": [
         228,
         221,
         177,
-        183
+        185
       ]
     },
     {
@@ -253,13 +253,13 @@
       "prev": -29,
       "curr": -33,
       "delta": -4,
-      "vol": "3,732",
-      "deltaVol": "+25.2%",
+      "vol": "3,733",
+      "deltaVol": "+25.3%",
       "series": [
         784,
         873,
         1211,
-        864
+        865
       ]
     },
     {
@@ -431,7 +431,7 @@
       "pos_pct": 66
     }
   ],
-  "insight_note": "Mention \"Anthropic\" biến động +75.1% (7,320 comments 4 tuần) với net sentiment −23 → −34, trong khi mention \"Claude\" biến động +14.1% (7,904 comments). Cần tách biệt phản ứng về chính sách/niềm tin hãng với đánh giá năng lực sản phẩm lõi.",
+  "insight_note": "Mention \"Anthropic\" biến động +75.1% (7,320 comments 4 tuần) với net sentiment −23 → −34, trong khi mention \"Claude\" biến động +14.2% (7,908 comments). Cần tách biệt phản ứng về chính sách/niềm tin hãng với đánh giá năng lực sản phẩm lõi.",
   "entity_volumes": [
     {
       "entity": "Claude",
@@ -441,11 +441,11 @@
         1821,
         1871,
         2201,
-        2011
+        2015
       ],
-      "total": 7904,
-      "pct": "+14.1%",
-      "pct_val": 14.1,
+      "total": 7908,
+      "pct": "+14.2%",
+      "pct_val": 14.2,
       "tone": "info"
     },
     {
@@ -471,11 +471,11 @@
         784,
         873,
         1211,
-        864
+        865
       ],
-      "total": 3732,
-      "pct": "+25.2%",
-      "pct_val": 25.2,
+      "total": 3733,
+      "pct": "+25.3%",
+      "pct_val": 25.3,
       "tone": "pos"
     },
     {
@@ -486,11 +486,11 @@
         235,
         455,
         575,
-        547
+        548
       ],
-      "total": 1812,
-      "pct": "+62.6%",
-      "pct_val": 62.6,
+      "total": 1813,
+      "pct": "+62.8%",
+      "pct_val": 62.8,
       "tone": "pos"
     },
     {
@@ -516,11 +516,11 @@
         228,
         221,
         177,
-        183
+        185
       ],
-      "total": 809,
-      "pct": "−19.8%",
-      "pct_val": -19.8,
+      "total": 811,
+      "pct": "−19.4%",
+      "pct_val": -19.4,
       "tone": "neg"
     },
     {
@@ -661,12 +661,22 @@
   ],
   "comments": [
     {
-      "id": "51069507",
-      "entity": "Claude",
-      "author": "wildzzz",
+      "id": "51069712",
+      "entity": "Anthropic",
+      "author": "pezgordo",
       "date": "2026-12-27",
-      "text": "\"I had Claude successfully design a bracket assembly to hold 4x3.5\" drives inside a 3x5.25\" drive bay. I took a lot of measurements, the 5.25\" bay had little tabs to hold up drives so Claude needed some good…\"",
-      "url": "https://news.ycombinator.com/item?id=51069507",
+      "text": "\"At the present you cant make anything public unless it is AI security tested. That's the point that maybe OpenAI and Anthropic are missing, without cybersecurity you can only use their models for hobbyist…\"",
+      "url": "https://news.ycombinator.com/item?id=51069712",
+      "tone": "info",
+      "tag": "Anthropic · Ghi nhận"
+    },
+    {
+      "id": "51069698",
+      "entity": "Claude",
+      "author": "subarctic",
+      "date": "2026-12-27",
+      "text": "\"…rare and valuable to being a mediocre vibe coder who there's plenty of other people that can get Claude to code something for them so what makes you stand out? Some people who were willing to put a ton of…\"",
+      "url": "https://news.ycombinator.com/item?id=51069698",
       "tone": "info",
       "tag": "Claude · Ghi nhận"
     },
@@ -682,21 +692,11 @@
     },
     {
       "id": "51069479",
-      "entity": "Anthropic",
+      "entity": "OpenAI",
       "author": "compiler-guy",
       "date": "2026-12-27",
       "text": "\"…and licensing. LLMs can help with all of that, but they don't find market fit or compliance or adoption overnight. Even Anthropic and OpenAI aren't tiny and if anyone knows how to leverage llms, it is them.\"",
       "url": "https://news.ycombinator.com/item?id=51069479",
-      "tone": "info",
-      "tag": "Anthropic · Ghi nhận"
-    },
-    {
-      "id": "51069378",
-      "entity": "OpenAI",
-      "author": "majormajor",
-      "date": "2026-12-27",
-      "text": "\"So like... OpenAI? Anthropic? I actually wouldn't bet too heavily on OpenAI/Anthropic over local models on locally-owned hardware on a decades-long scale, but I don't think they're dead yet. I don't know if…\"",
-      "url": "https://news.ycombinator.com/item?id=51069378",
       "tone": "info",
       "tag": "OpenAI · Ghi nhận"
     },
@@ -758,12 +758,12 @@
       "technical_depth": 9.4,
       "community_velocity": 9.04,
       "niche_fit": 10.0,
-      "status": "NEW",
+      "status": "SEEN",
       "date": "2026-12-27",
       "date_label": "T12/2026 (Trending)",
       "metric": "+10,371 stars / tháng",
       "metric_value": 10371.0,
-      "fact": "Repo mksglu/context-mode ghi nhận +10,371 stars / tháng, 44,691★ tổng, 2,946 forks, JavaScript trên GitHub Trending Monthly — Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex…",
+      "fact": "Repo mksglu/context-mode ghi nhận +10,371 stars / tháng, 44,695★ tổng, 2,947 forks, JavaScript trên GitHub Trending Monthly — Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex…",
       "takeaway": "Đáng theo dõi hoặc thử nghiệm trên repo nhỏ để kiểm chứng độ ổn định, chi phí token và tốc độ vòng lặp agent."
     },
     {
@@ -782,12 +782,12 @@
       "technical_depth": 7.15,
       "community_velocity": 10.0,
       "niche_fit": 10.0,
-      "status": "NEW",
+      "status": "SEEN",
       "date": "2026-12-27",
       "date_label": "T12/2026 (Trending)",
       "metric": "+48,794 stars / tháng",
       "metric_value": 48794.0,
-      "fact": "Repo ccch1mneyyy/dsh-Go ghi nhận +48,794 stars / tháng, 80,109★ tổng, 3,343 forks, Dart trên GitHub Trending Monthly — dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。.",
+      "fact": "Repo ccch1mneyyy/dsh-Go ghi nhận +48,794 stars / tháng, 80,144★ tổng, 3,346 forks, Dart trên GitHub Trending Monthly — dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
       "takeaway": "Đáng theo dõi hoặc thử nghiệm trên repo nhỏ để kiểm chứng độ ổn định, chi phí token và tốc độ vòng lặp agent."
     },
     {
@@ -806,7 +806,7 @@
       "technical_depth": 6.8,
       "community_velocity": 9.53,
       "niche_fit": 10.0,
-      "status": "NEW",
+      "status": "SEEN",
       "date": "2026-12-23",
       "date_label": "23/12/2026",
       "metric": "181 upvotes",
@@ -830,7 +830,7 @@
       "technical_depth": 7.55,
       "community_velocity": 9.97,
       "niche_fit": 8.44,
-      "status": "NEW",
+      "status": "SEEN",
       "date": "2026-12-22",
       "date_label": "22/12/2026",
       "metric": "232 upvotes",
@@ -854,12 +854,12 @@
       "technical_depth": 8.65,
       "community_velocity": 8.37,
       "niche_fit": 10.0,
-      "status": "NEW",
+      "status": "SEEN",
       "date": "2026-12-27",
       "date_label": "T12/2026 (Trending)",
       "metric": "+5,253 stars / tháng",
       "metric_value": 5253.0,
-      "fact": "Repo unslothai/unsloth ghi nhận +5,253 stars / tháng, 85,358★ tổng, 8,016 forks, Python trên GitHub Trending Monthly — Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
+      "fact": "Repo unslothai/unsloth ghi nhận +5,253 stars / tháng, 85,359★ tổng, 8,016 forks, Python trên GitHub Trending Monthly — Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
       "takeaway": "Tín hiệu rõ cho stack inference tự chủ — nên benchmark throughput, RAM/VRAM và độ chính xác tool-use trên phần cứng thực tế."
     },
     {
@@ -878,7 +878,7 @@
       "technical_depth": 6.95,
       "community_velocity": 9.47,
       "niche_fit": 9.7,
-      "status": "NEW",
+      "status": "SEEN",
       "date": "2026-12-01",
       "date_label": "01/12/2026",
       "metric": "1,840 pts · 718 cmts",
@@ -902,12 +902,12 @@
       "technical_depth": 8.65,
       "community_velocity": 8.79,
       "niche_fit": 8.44,
-      "status": "NEW",
+      "status": "SEEN",
       "date": "2026-12-27",
       "date_label": "T12/2026 (Trending)",
       "metric": "+8,035 stars / tháng",
       "metric_value": 8035.0,
-      "fact": "Repo jesdga95/basalt ghi nhận +8,035 stars / tháng, 10,264★ tổng, 1,779 forks, C++ trên GitHub Trending Monthly — Local inference engine optimized for NVIDIA Blackwell.",
+      "fact": "Repo jesdga95/basalt ghi nhận +8,035 stars / tháng, 10,268★ tổng, 1,780 forks, C++ trên GitHub Trending Monthly — Local inference engine optimized for NVIDIA Blackwell.",
       "takeaway": "Tín hiệu rõ cho stack inference tự chủ — nên benchmark throughput, RAM/VRAM và độ chính xác tool-use trên phần cứng thực tế."
     },
     {
@@ -926,7 +926,7 @@
       "technical_depth": 7.9,
       "community_velocity": 7.63,
       "niche_fit": 10.0,
-      "status": "NEW",
+      "status": "SEEN",
       "date": "2026-12-27",
       "date_label": "T12/2026 (Trending)",
       "metric": "+2,463 stars / tháng",
@@ -950,12 +950,12 @@
       "technical_depth": 7.15,
       "community_velocity": 10.0,
       "niche_fit": 10.0,
-      "status": "NEW",
+      "status": "SEEN",
       "date": "2026-12-27",
       "date_label": "T12/2026 (Trending)",
       "metric": "+76,151 stars / tháng",
       "metric_value": 76151.0,
-      "fact": "Repo stablyai/orca ghi nhận +76,151 stars / tháng, 215,366★ tổng, 14,041 forks, TypeScript trên GitHub Trending Monthly — Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+      "fact": "Repo stablyai/orca ghi nhận +76,151 stars / tháng, 215,397★ tổng, 14,043 forks, TypeScript trên GitHub Trending Monthly — Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
       "takeaway": "Theo dõi phản hồi cộng đồng trong 2–4 tuần tiếp theo để kiểm chứng mức ổn định trước khi chuyển tải chính."
     },
     {
@@ -974,7 +974,7 @@
       "technical_depth": 6.8,
       "community_velocity": 9.1,
       "niche_fit": 8.98,
-      "status": "NEW",
+      "status": "SEEN",
       "date": "2026-12-23",
       "date_label": "23/12/2026",
       "metric": "142 upvotes",
@@ -998,7 +998,7 @@
       "technical_depth": 7.55,
       "community_velocity": 8.72,
       "niche_fit": 10.0,
-      "status": "NEW",
+      "status": "SEEN",
       "date": "2026-12-19",
       "date_label": "19/12/2026",
       "metric": "114 upvotes",
@@ -1022,7 +1022,7 @@
       "technical_depth": 7.7,
       "community_velocity": 9.36,
       "niche_fit": 8.44,
-      "status": "NEW",
+      "status": "SEEN",
       "date": "2026-12-23",
       "date_label": "23/12/2026",
       "metric": "1,647 pts · 745 cmts",
@@ -1046,12 +1046,12 @@
       "technical_depth": 7.9,
       "community_velocity": 10.0,
       "niche_fit": 10.0,
-      "status": "NEW",
+      "status": "SEEN",
       "date": "2026-12-27",
       "date_label": "T12/2026 (Trending)",
       "metric": "+32,184 stars / tháng",
       "metric_value": 32184.0,
-      "fact": "Repo BaaRai/ARTEX ghi nhận +32,184 stars / tháng, 53,946★ tổng, 19,358 forks, Go trên GitHub Trending Monthly — ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
+      "fact": "Repo BaaRai/ARTEX ghi nhận +32,184 stars / tháng, 53,968★ tổng, 19,362 forks, Go trên GitHub Trending Monthly — ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
       "takeaway": "Công cụ OSS đang tăng tốc mạnh — phù hợp đánh giá trong môi trường cô lập trước khi tích hợp vào quy trình DevSecOps."
     },
     {
@@ -1070,7 +1070,7 @@
       "technical_depth": 6.95,
       "community_velocity": 10.0,
       "niche_fit": 10.0,
-      "status": "NEW",
+      "status": "SEEN",
       "date": "2026-12-02",
       "date_label": "02/12/2026",
       "metric": "2,785 pts · 1,302 cmts",
@@ -1094,12 +1094,12 @@
       "technical_depth": 6.4,
       "community_velocity": 9.56,
       "niche_fit": 10.0,
-      "status": "NEW",
+      "status": "SEEN",
       "date": "2026-12-27",
       "date_label": "T12/2026 (Trending)",
       "metric": "+17,677 stars / tháng",
       "metric_value": 17677.0,
-      "fact": "Repo elementalsouls/Claude-BugHunter ghi nhận +17,677 stars / tháng, 41,092★ tổng, 3,544 forks, Python trên GitHub Trending Monthly — A Claude Code skill bundle for bug hunting and external red-team work - 88 skills, 17 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes…",
+      "fact": "Repo elementalsouls/Claude-BugHunter ghi nhận +17,677 stars / tháng, 41,096★ tổng, 3,545 forks, Python trên GitHub Trending Monthly — A Claude Code skill bundle for bug hunting and external red-team work - 88 skills, 17 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes…",
       "takeaway": "Công cụ OSS đang tăng tốc mạnh — phù hợp đánh giá trong môi trường cô lập trước khi tích hợp vào quy trình DevSecOps."
     },
     {
@@ -1118,7 +1118,7 @@
       "technical_depth": 7.55,
       "community_velocity": 9.09,
       "niche_fit": 10.0,
-      "status": "NEW",
+      "status": "SEEN",
       "date": "2026-12-10",
       "date_label": "10/12/2026",
       "metric": "141 upvotes",

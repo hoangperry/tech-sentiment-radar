@@ -129,7 +129,10 @@ export function KpiStrip({ kpis }: { kpis: RadarKpi[] }) {
                   </div>
                 )}
 
-                <p className="radar-num truncate border-t border-border/70 pt-2 text-[12px] text-muted-foreground">
+                <p
+                  data-kpi-foot=""
+                  className="radar-num border-t border-border/70 pt-2 text-[12px] leading-snug text-muted-foreground [overflow-wrap:anywhere] xl:min-h-[42px]"
+                >
                   {kpi.foot}
                 </p>
               </div>

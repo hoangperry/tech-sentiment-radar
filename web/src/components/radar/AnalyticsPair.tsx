@@ -133,6 +133,8 @@ export function AnalyticsPair({
             unit="comments"
             height={220}
             chartLabel="Biểu đồ diện tích số lượng comment HN theo tuần W1 đến W4*"
+            allSeriesLabel="Tất cả chuỗi"
+            ofTotalLabel="tổng số"
             className="radar-analytics-card flex-1"
           />
           <p className="radar-num mt-2 px-1 text-[12px] text-muted-foreground">
@@ -150,6 +152,7 @@ export function AnalyticsPair({
             ratings={RUBRIC_RATINGS}
             shape="arc"
             size={280}
+            outOfLabel="/ 100 điểm"
             className="radar-card flex-1"
           />
         </div>

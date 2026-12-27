@@ -142,9 +142,9 @@ def _truncate_clean(text: str, max_len: int) -> str:
     cleaned = " ".join(text.split()).strip()
     if len(cleaned) <= max_len:
         return cleaned
-    cut = cleaned[: max_len - 1].rsplit(" ", 1)[0].rstrip(".,;:- \u2026")
+    cut = cleaned[: max_len - 1].rsplit(" ", 1)[0].rstrip(".,;:- \u2026。，；：！？")
     if not cut:
-        cut = cleaned[: max_len - 1].rstrip(".,;:- \u2026")
+        cut = cleaned[: max_len - 1].rstrip(".,;:- \u2026。，；：！？")
     return f"{cut}\u2026" if cut else cleaned[:max_len]
 
 
@@ -152,7 +152,7 @@ def _finish_snippet(text: str, max_len: int) -> str:
     truncated = _truncate_clean(text, max_len).rstrip()
     if not truncated:
         return ""
-    if truncated.endswith(("\u2026", ".", "!", "?")):
+    if truncated.endswith(("\u2026", ".", "!", "?", "。", "！", "？")):
         return truncated
     return f"{truncated}."
 

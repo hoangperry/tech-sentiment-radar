@@ -19,6 +19,7 @@ from radar.models import (
 )
 from radar.scoring import (
     SignalClassification,
+    _finish_snippet,
     _truncate_clean,
     score_and_select_signals,
     validate_profile,
@@ -228,6 +229,40 @@ class TestScoringAndQuota(unittest.TestCase):
         selected = score_and_select_signals(raw, self.config, now_utc=self.now)
         self.assertNotIn("\u2026.", selected[0].fact)
         self.assertTrue(selected[0].fact.endswith("\u2026"))
+
+    def test_finish_snippet_cjk_terminal_punctuation_and_ellipsis(self) -> None:
+        cjk_desc = "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。"
+        finished = _finish_snippet(cjk_desc, 180)
+        self.assertTrue(finished.endswith("。"))
+        self.assertNotIn("。.", finished)
+        self.assertNotIn("\u2026.", finished)
+
+        self.assertEqual(_finish_snippet("本地大模型高速推理引擎！", 120), "本地大模型高速推理引擎！")
+        self.assertEqual(_finish_snippet("如何部署离线编程助手？", 120), "如何部署离线编程助手？")
+
+        # Long CJK text truncated should end with ellipsis, never "。." or "…."
+        long_cjk = "这是一段用于测试中文标点截断行为的技术描述。" * 8
+        trunc_cjk = _finish_snippet(long_cjk, 40)
+        self.assertTrue(trunc_cjk.endswith("\u2026"))
+        self.assertNotIn("。.", trunc_cjk)
+        self.assertNotIn("\u2026.", trunc_cjk)
+
+        raw = [
+            RawSignal(
+                title="ccch1mneyyy/dsh-Go — dsh-go",
+                url="https://github.com/ccch1mneyyy/dsh-Go",
+                source="GitHub Trending Monthly",
+                published_at="2026-12-27",
+                metric_text="+48,794 stars / tháng",
+                metric_value=48794.0,
+                summary=cjk_desc,
+                extra={"origin": "github_trending", "repo": "ccch1mneyyy/dsh-Go", "language": "Dart"},
+            )
+        ]
+        selected = score_and_select_signals(raw, self.config, now_utc=self.now)
+        self.assertNotIn("。.", selected[0].fact)
+        self.assertNotIn("\u2026.", selected[0].fact)
+        self.assertTrue(selected[0].fact.endswith("。"))
 
 
 class TestSQLitePersistenceAndDiff(unittest.TestCase):

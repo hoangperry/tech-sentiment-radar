@@ -53,6 +53,10 @@ export interface AreaTrendCardProps {
   height?: number;
   /** Names the chart for assistive tech. Default: the title. */
   chartLabel?: string;
+  /** Subtitle when no single series is focused. Default: "All series". */
+  allSeriesLabel?: string;
+  /** Suffix after the focused series share percentage. Default: "of the total". */
+  ofTotalLabel?: string;
   className?: string;
 }
 
@@ -99,6 +103,8 @@ export function AreaTrendCard({
   formatX,
   height = 200,
   chartLabel,
+  allSeriesLabel = "All series",
+  ofTotalLabel = "of the total",
   className,
 }: AreaTrendCardProps) {
   const uid = useId();
@@ -171,7 +177,7 @@ export function AreaTrendCard({
           </span>
         )}
       </div>
-      <p className="mt-1.5 min-h-[18px] truncate text-[12.5px] leading-snug text-muted-foreground tabular-nums">{picked ? `${picked.s.label}${grand > 0 ? `, ${Math.round((picked.total / grand) * 100)}% of the total` : ""}` : "All series"}</p>
+      <p className="mt-1.5 min-h-[18px] truncate text-[12.5px] leading-snug text-muted-foreground tabular-nums">{picked ? `${picked.s.label}${grand > 0 ? `, ${Math.round((picked.total / grand) * 100)}% ${ofTotalLabel}` : ""}` : allSeriesLabel}</p>
 
       <div className="mt-4">
         <Chart

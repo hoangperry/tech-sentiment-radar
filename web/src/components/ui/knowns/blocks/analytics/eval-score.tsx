@@ -55,6 +55,8 @@ export interface EvalScoreProps {
   rounded?: boolean;
   /** Width of the gauge in px, at most. Default 320. */
   size?: number;
+  /** Caption displayed under the score value. Default: "out of 100". */
+  outOfLabel?: string;
   /** Fired with the sub-score's index when its segment or row is pressed. */
   onSelect?: (index: number, criterion: EvalCriterion) => void;
   className?: string;
@@ -165,7 +167,7 @@ const RatingPill = ({ rating, className }: { rating: string; className?: string 
 const HOVER = "transition-opacity duration-(--kn-dur-fast) ease-(--kn-ease-out) motion-reduce:transition-none";
 
 /** An eval score card: a gauge of weighted sub-scores, the overall score and its rating, a run stepper, and a row per sub-score. */
-export function EvalScore({ title, description, runs, run, defaultRun, onRunChange, ratings = DEFAULT_RATINGS, shape = "arc", rounded = true, size = 320, onSelect, className }: EvalScoreProps) {
+export function EvalScore({ title, description, runs, run, defaultRun, onRunChange, ratings = DEFAULT_RATINGS, shape = "arc", rounded = true, size = 320, outOfLabel = "out of 100", onSelect, className }: EvalScoreProps) {
   const id = useId();
   const last = Math.max(0, runs.length - 1);
   const [own, setOwn] = useState(Math.min(last, defaultRun ?? last));
@@ -222,7 +224,7 @@ export function EvalScore({ title, description, runs, run, defaultRun, onRunChan
       </div>
 
       <div className="mx-auto mt-4" style={{ maxWidth: size }}>
-        <div role="img" aria-label={`${label}${stepLabel ? `, ${stepLabel}` : ""}: ${score} out of 100${rating ? `, ${rating}` : ""}`} className="relative w-full @container" style={{ aspectRatio: `${W} / ${H}` }}>
+        <div role="img" aria-label={`${label}${stepLabel ? `, ${stepLabel}` : ""}: ${score} ${outOfLabel}${rating ? `, ${rating}` : ""}`} className="relative w-full @container" style={{ aspectRatio: `${W} / ${H}` }}>
           <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" className="absolute inset-0 size-full">
             {criteria.map((c, i) => {
               const span = spans[i]!;
@@ -254,7 +256,7 @@ export function EvalScore({ title, description, runs, run, defaultRun, onRunChan
             <span data-score-number="" className={cn("font-semibold tracking-tight tabular-nums", arc ? "text-[clamp(24px,13.75cqw,44px)]" : "text-[40px]", "leading-none")}>
               <AnimatedNumber value={score} />
             </span>
-            <span className="mt-1 text-[12px] leading-4 text-muted-foreground">out of 100</span>
+            <span className="mt-1 text-[12px] leading-4 text-muted-foreground">{outOfLabel}</span>
             {rating && !arc && <RatingPill rating={rating} className="mt-1.5" />}
           </div>
         </div>

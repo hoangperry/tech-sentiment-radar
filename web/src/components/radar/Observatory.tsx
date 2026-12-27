@@ -94,11 +94,13 @@ export function Observatory({
           variant="underline"
         >
           <TabsList aria-label="Đài quan sát cảm xúc và hệ sinh thái" flush>
-            <TabsTrigger value="labs" badge={labSentiment.length}>
-              AI Labs &amp; Model Decay
+            <TabsTrigger value="labs" badge={labSentiment.length} className="px-2 min-[480px]:px-3">
+              <span className="min-[480px]:hidden">AI Labs &amp; Decay</span>
+              <span className="hidden min-[480px]:inline">AI Labs &amp; Model Decay</span>
             </TabsTrigger>
-            <TabsTrigger value="ecosystem" badge={ecoVolumes.length}>
-              Coding Agents &amp; Local Engines
+            <TabsTrigger value="ecosystem" badge={ecoVolumes.length} className="px-2 min-[480px]:px-3">
+              <span className="min-[480px]:hidden">Agents &amp; Local</span>
+              <span className="hidden min-[480px]:inline">Coding Agents &amp; Local Engines</span>
             </TabsTrigger>
           </TabsList>
 
@@ -255,8 +257,15 @@ export function Observatory({
                       Chưa có bảng Post-Launch Decay trong lần chạy này.
                     </p>
                   ) : (
-                    <div className="overflow-x-auto">
-                      <table className="w-full min-w-[440px] border-collapse text-left text-[13px]">
+                    <>
+                      <p
+                        data-table-scroll-hint="decay"
+                        className="text-[12px] text-muted-foreground sm:hidden"
+                      >
+                        ← Vuốt ngang xem đủ cột →
+                      </p>
+                      <div className="overflow-x-auto">
+                        <table className="w-full min-w-[440px] border-collapse text-left text-[13px]">
                         <thead>
                           <tr className="border-b border-border text-[12px] font-medium text-muted-foreground">
                             <th className="py-2 pr-3 font-medium">Model</th>
@@ -299,7 +308,8 @@ export function Observatory({
                           ))}
                         </tbody>
                       </table>
-                    </div>
+                      </div>
+                    </>
                   )}
                 </div>
 
@@ -372,8 +382,15 @@ export function Observatory({
                     Chưa có dữ liệu lưu lượng comment HN trong lần chạy này.
                   </p>
                 ) : (
-                  <div className="overflow-x-auto">
-                    <table className="w-full min-w-[600px] border-collapse text-left text-[13px]">
+                  <>
+                    <p
+                      data-table-scroll-hint="volume"
+                      className="text-[12px] text-muted-foreground sm:hidden"
+                    >
+                      ← Vuốt ngang xem đủ cột →
+                    </p>
+                    <div className="overflow-x-auto">
+                      <table className="w-full min-w-[600px] border-collapse text-left text-[13px]">
                       <thead>
                         <tr className="border-b border-border text-[12px] font-medium text-muted-foreground">
                           <th className="py-2 pr-3 font-medium">Nhóm</th>
@@ -442,7 +459,8 @@ export function Observatory({
                         ))}
                       </tbody>
                     </table>
-                  </div>
+                    </div>
+                  </>
                 )}
               </div>
 
