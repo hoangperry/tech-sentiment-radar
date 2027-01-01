@@ -1,0 +1,1788 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Personal Tech &amp; Sentiment Radar · Số #07 (07/12/2026–01/01/2027)</title>
+  <style>
+    :root {
+      --radar-bg: #f6f7f9;
+      --radar-fg: #111827;
+      --radar-card: #ffffff;
+      --radar-card-fg: #111827;
+      --radar-muted: #eef0f4;
+      --radar-muted-fg: #4b5563;
+      --radar-border: #e2e6ec;
+      --radar-accent: #edf1f7;
+      --radar-accent-fg: #111827;
+      --radar-primary: #111827;
+      --radar-primary-fg: #ffffff;
+      --radar-ring: #2563eb;
+      --radar-pos: #047857;
+      --radar-pos-bg: #ecfdf5;
+      --radar-pos-border: #a7f3d0;
+      --radar-neg: #b91c1c;
+      --radar-neg-bg: #fef2f2;
+      --radar-neg-border: #fecaca;
+      --radar-warn: #92400e;
+      --radar-warn-bg: #fffbeb;
+      --radar-warn-border: #fde68a;
+      --radar-info: #1d4ed8;
+      --radar-info-bg: #eff6ff;
+      --radar-info-border: #bfdbfe;
+      --radar-track: #e8ecf2;
+      --radar-chart-1: #2563eb;
+      --radar-chart-2: #059669;
+      --radar-chart-3: #d97706;
+      --radar-chart-4: #dc2626;
+      --radar-chart-5: #4f46e5;
+      --radar-radius: 12px;
+      --radar-radius-sm: 8px;
+      --radar-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radar-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --radar-bg: #0f1115;
+        --radar-fg: #f3f4f6;
+        --radar-card: #161920;
+        --radar-card-fg: #f3f4f6;
+        --radar-muted: #1f242e;
+        --radar-muted-fg: #a1a9b8;
+        --radar-border: #2a303c;
+        --radar-accent: #222834;
+        --radar-accent-fg: #f3f4f6;
+        --radar-primary: #f3f4f6;
+        --radar-primary-fg: #111827;
+        --radar-ring: #60a5fa;
+        --radar-pos: #34d399;
+        --radar-pos-bg: #062b20;
+        --radar-pos-border: #0f513c;
+        --radar-neg: #f87171;
+        --radar-neg-bg: #321215;
+        --radar-neg-border: #692228;
+        --radar-warn: #fbbf24;
+        --radar-warn-bg: #2e2008;
+        --radar-warn-border: #63440d;
+        --radar-info: #60a5fa;
+        --radar-info-bg: #10203a;
+        --radar-info-border: #1e3f73;
+        --radar-track: #262c38;
+        --radar-chart-1: #60a5fa;
+        --radar-chart-2: #34d399;
+        --radar-chart-3: #fbbf24;
+        --radar-chart-4: #f87171;
+        --radar-chart-5: #818cf8;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--background, var(--radar-bg));
+      color: var(--foreground, var(--radar-fg));
+      font-family: var(--font-sans, var(--radar-sans));
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .radar-shell {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono, var(--radar-mono));
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    a {
+      color: var(--radar-info);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ring, var(--radar-ring));
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--primary, var(--radar-primary));
+      color: var(--primary-foreground, var(--radar-primary-fg));
+      padding: 8px 12px;
+      border-radius: 6px;
+      z-index: 50;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      left: 8px;
+      top: 8px;
+    }
+
+    /* Masthead */
+    .masthead {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border, var(--radar-border));
+    }
+
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .issue-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: var(--muted, var(--radar-muted));
+      color: var(--foreground, var(--radar-fg));
+      border: 1px solid var(--border, var(--radar-border));
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--radar-pos);
+      display: inline-block;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(20px, 2.8vw, 26px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--foreground, var(--radar-fg));
+    }
+
+    .masthead-date {
+      font-family: var(--font-mono, var(--radar-mono));
+      font-size: 12px;
+      color: var(--muted-foreground, var(--radar-muted-fg));
+    }
+
+    .provenance {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted-foreground, var(--radar-muted-fg));
+      line-height: 1.45;
+    }
+
+    .provenance strong {
+      color: var(--foreground, var(--radar-fg));
+      font-weight: 600;
+    }
+
+    /* Section labels */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 12px;
+      margin-bottom: 10px;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted-foreground, var(--radar-muted-fg));
+      margin: 0;
+    }
+
+    .section-title {
+      margin: 2px 0 0;
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: var(--foreground, var(--radar-fg));
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted-foreground, var(--radar-muted-fg));
+    }
+
+    /* KPI Strip (BoardUI-inspired) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: var(--card, var(--radar-card));
+      color: var(--card-foreground, var(--radar-card-fg));
+      border: 1px solid var(--border, var(--radar-border));
+      border-radius: var(--radius, var(--radar-radius));
+      padding: 16px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      transition: border-color 140ms ease;
+    }
+
+    .kpi-card:hover {
+      border-color: var(--radar-muted-fg);
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 40px;
+    }
+
+    .kpi-head-text {
+      min-width: 0;
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--foreground, var(--radar-fg));
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted-foreground, var(--radar-muted-fg));
+      margin-top: 2px;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .delta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .delta-pos {
+      color: var(--radar-pos);
+      background: var(--radar-pos-bg);
+      border-color: var(--radar-pos-border);
+    }
+
+    .delta-neg {
+      color: var(--radar-neg);
+      background: var(--radar-neg-bg);
+      border-color: var(--radar-neg-border);
+    }
+
+    .delta-warn {
+      color: var(--radar-warn);
+      background: var(--radar-warn-bg);
+      border-color: var(--radar-warn-border);
+    }
+
+    .delta-info {
+      color: var(--radar-info);
+      background: var(--radar-info-bg);
+      border-color: var(--radar-info-border);
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      color: var(--foreground, var(--radar-fg));
+    }
+
+    .kpi-spark-label {
+      font-size: 12px;
+      color: var(--muted-foreground, var(--radar-muted-fg));
+      margin-top: 2px;
+    }
+
+    .kpi-foot {
+      font-size: 12px;
+      color: var(--muted-foreground, var(--radar-muted-fg));
+      line-height: 1.35;
+    }
+
+    .kpi-spark {
+      width: 100%;
+      height: 40px;
+      display: block;
+    }
+
+    .kpi-bars {
+      height: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .kpi-bar-row {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr) 46px;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted-foreground, var(--radar-muted-fg));
+    }
+
+    .kpi-bar-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .kpi-bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--radar-track);
+      overflow: hidden;
+    }
+
+    .kpi-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--chart-3, var(--radar-chart-3));
+    }
+
+    .kpi-empty-visual {
+      height: 40px;
+      display: flex;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted-foreground, var(--radar-muted-fg));
+      border-top: 1px dashed var(--border, var(--radar-border));
+      border-bottom: 1px dashed var(--border, var(--radar-border));
+    }
+
+    /* Main Panel / Observatory */
+    .panel {
+      background: var(--card, var(--radar-card));
+      color: var(--card-foreground, var(--radar-card-fg));
+      border: 1px solid var(--border, var(--radar-border));
+      border-radius: var(--radius, var(--radar-radius));
+      padding: 16px;
+      min-width: 0;
+    }
+
+    /* Tabs (affectUI hairline filter chrome) */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border, var(--radar-border));
+    }
+
+    .tablist {
+      display: inline-flex;
+      flex-wrap: wrap;
+      max-width: 100%;
+      gap: 4px;
+      padding: 3px;
+      border-radius: var(--radar-radius-sm);
+      background: var(--muted, var(--radar-muted));
+      border: 1px solid var(--border, var(--radar-border));
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted-foreground, var(--radar-muted-fg));
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--accent, var(--radar-accent));
+      color: var(--accent-foreground, var(--radar-accent-fg));
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--card, var(--radar-card));
+      color: var(--foreground, var(--radar-fg));
+      border-color: var(--radar-muted-fg);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted-foreground, var(--radar-muted-fg));
+      margin-bottom: 8px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .swatch-ring {
+      border-radius: 999px;
+      width: 9px;
+      height: 9px;
+      background: var(--card, var(--radar-card));
+      border: 2px solid var(--muted-foreground, var(--radar-muted-fg));
+      display: inline-block;
+    }
+
+    .obs-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .obs-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .subcard {
+      border: 1px solid var(--border, var(--radar-border));
+      border-radius: var(--radar-radius-sm);
+      padding: 14px;
+      background: var(--background, var(--radar-bg));
+      min-width: 0;
+    }
+
+    .subcard-title {
+      margin: 0 0 2px;
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--foreground, var(--radar-fg));
+    }
+
+    .subcard-note {
+      margin: 0 0 12px;
+      font-size: 12px;
+      color: var(--muted-foreground, var(--radar-muted-fg));
+    }
+
+    .launch-note {
+      margin: 10px 0 0;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border, var(--radar-border));
+      font-size: 12px;
+      color: var(--muted-foreground, var(--radar-muted-fg));
+      line-height: 1.45;
+    }
+
+    .launch-note strong {
+      color: var(--foreground, var(--radar-fg));
+    }
+
+    .empty-state {
+      padding: 14px 12px;
+      border: 1px dashed var(--border, var(--radar-border));
+      border-radius: var(--radar-radius-sm);
+      background: var(--card, var(--radar-card));
+      font-size: 12.5px;
+      color: var(--muted-foreground, var(--radar-muted-fg));
+      line-height: 1.45;
+    }
+
+    /* Responsive CSS diverging bar chart (keeps crisp >=12px text at 390px) */
+    .div-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .div-axis {
+      display: grid;
+      grid-template-columns: minmax(98px, 134px) minmax(0, 1fr) 82px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted-foreground, var(--radar-muted-fg));
+      padding: 0 4px 4px;
+    }
+
+    .div-axis-ticks {
+      position: relative;
+      height: 16px;
+      font-family: var(--font-mono, var(--radar-mono));
+    }
+
+    .div-axis-tick {
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
+      line-height: 1;
+    }
+
+    .div-row {
+      display: grid;
+      grid-template-columns: minmax(98px, 134px) minmax(0, 1fr) 82px;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 4px;
+      border-radius: 6px;
+    }
+
+    .div-row:nth-child(even) {
+      background: var(--muted, var(--radar-muted));
+    }
+
+    .div-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--foreground, var(--radar-fg));
+      text-align: right;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .div-track {
+      position: relative;
+      height: 18px;
+    }
+
+    .div-gridline {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--border, var(--radar-border));
+    }
+
+    .div-zero {
+      background: var(--muted-foreground, var(--radar-muted-fg));
+      width: 1.5px;
+    }
+
+    .div-bar {
+      position: absolute;
+      top: 2px;
+      height: 14px;
+      border-radius: 3px;
+    }
+
+    .div-dot {
+      position: absolute;
+      top: 50%;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      transform: translate(-50%, -50%);
+      background: var(--card, var(--radar-card));
+      border: 2px solid var(--muted-foreground, var(--radar-muted-fg));
+      z-index: 2;
+    }
+
+    .div-val {
+      font-family: var(--font-mono, var(--radar-mono));
+      font-size: 12px;
+      color: var(--foreground, var(--radar-fg));
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 480px) {
+      .tablist {
+        display: flex;
+        width: 100%;
+      }
+
+      .tab-btn {
+        flex: 1 1 auto;
+        text-align: center;
+      }
+
+      .div-axis,
+      .div-row {
+        grid-template-columns: minmax(0, 1fr) 74px;
+        gap: 4px 8px;
+      }
+
+      .div-axis-lead {
+        display: none;
+      }
+
+      .div-axis-ticks {
+        grid-column: 1;
+      }
+
+      .div-axis-spacer {
+        display: block;
+      }
+
+      .div-name {
+        grid-column: 1 / -1;
+        text-align: left;
+      }
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--muted-foreground, var(--radar-muted-fg));
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border, var(--radar-border));
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 8px 8px;
+      border-bottom: 1px solid var(--border, var(--radar-border));
+      vertical-align: middle;
+      color: var(--foreground, var(--radar-fg));
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .align-right {
+      text-align: right;
+    }
+
+    .entity-name {
+      font-weight: 600;
+      color: var(--foreground, var(--radar-fg));
+      white-space: nowrap;
+    }
+
+    .entity-meta {
+      display: block;
+      font-size: 12px;
+      color: var(--muted-foreground, var(--radar-muted-fg));
+      font-weight: 400;
+    }
+
+    .decay-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .mini-spark {
+      width: 78px;
+      height: 22px;
+      display: block;
+    }
+
+    /* Callout note */
+    .insight-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radar-radius-sm);
+      border: 1px solid var(--border, var(--radar-border));
+      background: var(--card, var(--radar-card));
+      font-size: 12px;
+      color: var(--muted-foreground, var(--radar-muted-fg));
+      line-height: 1.45;
+    }
+
+    .insight-note strong {
+      color: var(--foreground, var(--radar-fg));
+    }
+
+    /* Verbatim evidence quotes */
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .quotes-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .quote-card {
+      border: 1px solid var(--border, var(--radar-border));
+      border-radius: var(--radar-radius-sm);
+      padding: 12px;
+      background: var(--background, var(--radar-bg));
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .quote-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .quote-text {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--foreground, var(--radar-fg));
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .quote-meta {
+      font-size: 12px;
+      color: var(--muted-foreground, var(--radar-muted-fg));
+    }
+
+    /* Filter Toolbar & Signal Feed */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      margin-bottom: 12px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--border, var(--radar-border));
+      background: var(--card, var(--radar-card));
+      color: var(--muted-foreground, var(--radar-muted-fg));
+      font: inherit;
+      font-size: 12px;
+      font-weight: 550;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .pill-btn:hover {
+      background: var(--accent, var(--radar-accent));
+      color: var(--accent-foreground, var(--radar-accent-fg));
+    }
+
+    .pill-btn[aria-pressed="true"] {
+      background: var(--primary, var(--radar-primary));
+      color: var(--primary-foreground, var(--radar-primary-fg));
+      border-color: var(--primary, var(--radar-primary));
+    }
+
+    .sort-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sort-label {
+      font-size: 12px;
+      color: var(--muted-foreground, var(--radar-muted-fg));
+    }
+
+    .count-status {
+      font-size: 12px;
+      color: var(--muted-foreground, var(--radar-muted-fg));
+      margin: 0 0 10px;
+    }
+
+    .signals-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .signals-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .signal-card {
+      background: var(--card, var(--radar-card));
+      color: var(--card-foreground, var(--radar-card-fg));
+      border: 1px solid var(--border, var(--radar-border));
+      border-radius: var(--radius, var(--radar-radius));
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .signal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .signal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border, var(--radar-border));
+      background: var(--muted, var(--radar-muted));
+      color: var(--foreground, var(--radar-fg));
+      white-space: nowrap;
+    }
+
+    .tag-profile {
+      font-weight: 500;
+    }
+
+    .tag-new {
+      color: var(--radar-pos);
+      background: var(--radar-pos-bg);
+      border-color: var(--radar-pos-border);
+    }
+
+    .tag-rising {
+      color: var(--radar-warn);
+      background: var(--radar-warn-bg);
+      border-color: var(--radar-warn-border);
+    }
+
+    .score-pill {
+      font-family: var(--font-mono, var(--radar-mono));
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      border: 1px solid var(--radar-info-border);
+      background: var(--radar-info-bg);
+      color: var(--radar-info);
+    }
+
+    .signal-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 650;
+      line-height: 1.35;
+      color: var(--foreground, var(--radar-fg));
+      overflow-wrap: anywhere;
+    }
+
+    .signal-title a {
+      color: inherit;
+    }
+
+    .signal-title a:hover {
+      color: var(--radar-info);
+    }
+
+    .signal-meta {
+      font-size: 12px;
+      color: var(--muted-foreground, var(--radar-muted-fg));
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+    }
+
+    .signal-fact,
+    .signal-takeaway {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: var(--foreground, var(--radar-fg));
+      overflow-wrap: anywhere;
+    }
+
+    .signal-takeaway {
+      color: var(--muted-foreground, var(--radar-muted-fg));
+      padding-top: 6px;
+      border-top: 1px dashed var(--border, var(--radar-border));
+    }
+
+    .signal-takeaway strong {
+      color: var(--foreground, var(--radar-fg));
+    }
+
+    /* Methodology disclosure */
+    details.methodology {
+      background: var(--card, var(--radar-card));
+      border: 1px solid var(--border, var(--radar-border));
+      border-radius: var(--radius, var(--radar-radius));
+      padding: 14px 16px;
+    }
+
+    details.methodology summary {
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--foreground, var(--radar-fg));
+      list-style-position: inside;
+    }
+
+    .method-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border, var(--radar-border));
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 18px;
+      font-size: 12.2px;
+      color: var(--muted-foreground, var(--radar-muted-fg));
+    }
+
+    @media (max-width: 720px) {
+      .method-body {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .method-body h3 {
+      margin: 0 0 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--foreground, var(--radar-fg));
+    }
+
+    .method-body p,
+    .method-body ul {
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .method-body ul {
+      padding-left: 16px;
+    }
+
+    .enrichment-summary {
+      margin: 4px 0 0;
+      padding: 10px 12px;
+      border-radius: var(--radar-radius-sm);
+      background: var(--muted, var(--radar-muted));
+      border: 1px solid var(--border, var(--radar-border));
+      font-size: 13px;
+      color: var(--foreground, var(--radar-fg));
+      line-height: 1.5;
+    }
+
+    .footer-note {
+      font-size: 12px;
+      color: var(--muted-foreground, var(--radar-muted-fg));
+      padding-top: 8px;
+      border-top: 1px solid var(--border, var(--radar-border));
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 16px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#signal-feed">Bỏ qua tới danh sách tín hiệu</a>
+
+  <div class="radar-shell">
+    <header class="masthead">
+      <div class="masthead-top">
+        <div class="brand-row">
+          <span class="issue-pill"><span class="live-dot" aria-hidden="true"></span>Radar Số #07</span>
+          <h1>Personal Tech &amp; Sentiment Radar</h1>
+        </div>
+        <span class="masthead-date">Kỳ dữ liệu: 07/12/2026–01/01/2027</span>
+      </div>
+      <p class="provenance">
+        <strong>Nguồn xác minh (02/01/2027):</strong> HN Algolia API exact-match (<span class="mono">typoTolerance=false</span>, 4 tuần W1–W4), GitHub Trending Monthly, Hugging Face Daily Papers. Đối chiếu sentiment lab/model từ <a href="https://www.adriankrebs.ch/hn-lab-sentiment/" target="_blank" rel="noopener noreferrer">hn-lab-sentiment</a> (cập nhật 29/12/2026). <strong>Lưu ý:</strong> W4* mới chạy <strong>4.98 ngày</strong>. · <strong>Biên tập:</strong> Antigravity (AGY).
+      </p>
+      <p class="enrichment-summary"><strong>Tóm tắt điều hành:</strong> Bản tin 02/01/2027 tổng hợp 16 tín hiệu từ 6 nguồn ổn định (0 cảnh báo; hn_volumes đã phục hồi sau timeout Anthropic W1/W2 ngày 01/01). Cả 16 mục đều là ĐÃ GHI NHẬN (0 MỚI, 0 TĂNG MẠNH) do tốc độ tháng trên GitHub Trending chưa đổi, dù tổng sao vẫn tăng mạnh ở stablyai/orca (+1,577★), dsh-Go (+1,419★), reverse-api-engineer (+1,034★) và Decepticon (+1,015★). HN ngày 01/01 nổi bật chủ đề tránh khóa nhà cung cấp AI và chạy Qwen 4 cục bộ.</p>
+    </header>
+
+    <section aria-labelledby="kpi-heading">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Executive Signal Strip</p>
+          <h2 id="kpi-heading" class="section-title">Biến động nổi bật kỳ T12/2026</h2>
+        </div>
+        <p class="section-sub">Dữ liệu thực tế · Tách riêng hãng, model &amp; công cụ</p>
+      </div>
+      <div id="kpi-strip" class="kpi-grid"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="obs-heading">
+      <div class="tabs-bar">
+        <div>
+          <p class="section-kicker">Sentiment &amp; Volume Observatory</p>
+          <h2 id="obs-heading" class="section-title">Theo dõi cảm xúc hãng vs độ bền sau ra mắt</h2>
+        </div>
+        <div class="tablist" role="tablist" aria-label="Góc nhìn dữ liệu">
+          <button
+            id="tab-labs"
+            class="tab-btn"
+            role="tab"
+            type="button"
+            aria-selected="true"
+            aria-controls="panel-labs"
+            tabindex="0">AI Labs &amp; Model Decay</button>
+          <button
+            id="tab-agents"
+            class="tab-btn"
+            role="tab"
+            type="button"
+            aria-selected="false"
+            aria-controls="panel-agents"
+            tabindex="-1">Coding Agents &amp; Local Engines</button>
+        </div>
+      </div>
+
+      <div id="panel-labs" role="tabpanel" aria-labelledby="tab-labs">
+        <div class="obs-grid">
+          <div class="subcard">
+            <h3 class="subcard-title">Net Sentiment hãng trên HN (T11 → T12)</h3>
+            <p class="subcard-note">Điểm ròng = % tích cực − % tiêu cực (<a href="https://www.adriankrebs.ch/hn-lab-sentiment/" target="_blank" rel="noopener noreferrer">hn-lab-sentiment</a> (cập nhật 29/12/2026)).</p>
+            <div class="legend-inline">
+              <span class="legend-item"><span class="swatch-ring"></span>T11</span>
+              <span class="legend-item"><span class="swatch" style="background:var(--radar-pos);"></span>T12 dương</span>
+              <span class="legend-item"><span class="swatch" style="background:var(--radar-neg);"></span>T12 âm</span>
+            </div>
+            <div id="lab-chart-wrap" class="div-chart"></div>
+          </div>
+
+          <div class="subcard">
+            <h3 class="subcard-title">Post-Launch Model Decay (sau ra mắt ≥ 1 tháng)</h3>
+            <p class="subcard-note">Lát cắt 15 ngày sau launch vs kỳ gần nhất (bảng post-launch decay tách biệt hoàn toàn với cửa sổ 45 ngày đầu).</p>
+            <div id="decay-wrap"></div>
+            <div id="launch-highlights-wrap"></div>
+          </div>
+        </div>
+
+        <div id="insight-note" class="insight-note"></div>
+      </div>
+
+      <div id="panel-agents" role="tabpanel" aria-labelledby="tab-agents" hidden>
+        <div class="subcard">
+          <h3 class="subcard-title">Lượng comment HN khớp chính xác theo tuần (W1–W4*)</h3>
+          <p class="subcard-note">Query exact-phrase với <span class="mono">typoTolerance=false</span> &amp; <span class="mono">restrictSearchableAttributes=comment_text</span>. W4* mới tính 4.98 ngày.</p>
+          <div id="volume-wrap"></div>
+        </div>
+
+        <h3 class="subcard-title" style="margin:16px 0 4px;">Bằng chứng trích dẫn nguyên văn từ HN</h3>
+        <p class="subcard-note" style="margin-bottom:0;">Mẫu bình luận gần nhất lấy trực tiếp qua Algolia exact-match kèm liên kết gốc.</p>
+        <div id="quotes-grid" class="quotes-grid"></div>
+      </div>
+    </section>
+
+    <section id="signal-feed" aria-labelledby="feed-heading">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Horizon-Style Ranked Briefing</p>
+          <h2 id="feed-heading" class="section-title">16 tín hiệu cân bằng quota (tối đa 4 / niche)</h2>
+        </div>
+        <p class="section-sub">Mỗi tín hiệu tách rõ <strong>Dữ liệu gốc</strong> vs <strong>Góc nhìn / Khuyến nghị</strong></p>
+      </div>
+
+      <div class="filter-bar">
+        <div id="niche-filters" class="filter-group" role="group" aria-label="Lọc theo niche">
+          <button class="pill-btn" type="button" data-niche="all" aria-pressed="true">Tất cả (16)</button>
+          <button class="pill-btn" type="button" data-niche="agents" aria-pressed="false">Coding Agents (4)</button>
+          <button class="pill-btn" type="button" data-niche="local" aria-pressed="false">Local LLM (4)</button>
+          <button class="pill-btn" type="button" data-niche="labs" aria-pressed="false">AI Labs (4)</button>
+          <button class="pill-btn" type="button" data-niche="security" aria-pressed="false">Infra &amp; Security (4)</button>
+        </div>
+
+        <div class="sort-row" role="group" aria-label="Sắp xếp tín hiệu">
+          <span class="sort-label">Sắp xếp:</span>
+          <button class="pill-btn" type="button" data-sort="score" aria-pressed="true">Điểm Rubric</button>
+          <button class="pill-btn" type="button" data-sort="date" aria-pressed="false">Mới nhất</button>
+        </div>
+      </div>
+
+      <p id="count-status" class="count-status" aria-live="polite">Hiển thị 16 / 16 tín hiệu</p>
+      <div id="signals-grid" class="signals-grid"></div>
+    </section>
+
+    <details class="methodology">
+      <summary>Phương pháp, truy vấn &amp; thang điểm Horizon Rubric (0–10)</summary>
+      <div class="method-body">
+        <div>
+          <h3>1. Phạm vi &amp; vệ sinh truy vấn</h3>
+          <p>Thu thập tự động không phụ thuộc bên ngoài (Python stdlib + SQLite). Trên HN Algolia, toàn bộ volume thực thể dùng cụm ngoặc kép exact-match, <span class="mono">typoTolerance=false</span> và <span class="mono">restrictSearchableAttributes=comment_text</span> để loại nhiễu từ đồng âm.</p>
+        </div>
+        <div>
+          <h3>2. Lưu ý tuần chưa khép (W4*)</h3>
+          <p>W1, W2, W3 là các khối 7.00 ngày đầy đủ; riêng W4* mới trôi qua chính xác <strong>4.98 ngày</strong> tính đến mốc thu thập (2027-01-01T23:35:28Z). Số liệu giữ nguyên raw để tránh suy diễn phóng đại cuối kỳ.</p>
+        </div>
+        <div>
+          <h3>3. Quota &amp; Processing Profiles</h3>
+          <p>Áp dụng nguyên tắc Horizon: cân bằng chặt <strong>tối đa 4 tín hiệu / niche</strong> để tránh drama từ một mảng nuốt mất các niche khác. Mỗi thẻ gắn đúng 1 trong 4 profile: <em>Policy &amp; Trust</em>, <em>Engine / OSS</em>, <em>Research</em>, hoặc <em>Security Advisory</em>, kèm nhãn <em>NEW</em> / <em>RISING</em> đối chiếu với lịch sử SQLite.</p>
+        </div>
+        <div>
+          <h3>4. Trọng số chấm Rubric (0–10)</h3>
+          <ul>
+            <li><strong>Độ mới &amp; bước ngoặt (30%):</strong> bản phát hành, sự cố, thay đổi kiến trúc/chính sách.</li>
+            <li><strong>Độ sâu kỹ thuật (25%):</strong> số đo benchmark, code/paper, chi tiết vận hành thực tế.</li>
+            <li><strong>Tốc độ thảo luận (25%):</strong> HN points/comments, GitHub stars/kỳ, HF upvotes.</li>
+            <li><strong>Độ khớp 4 niche (20%):</strong> mức độ áp dụng trực tiếp cho workflow dev/AI/infra.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <footer class="footer-note">
+      <span>Personal Tech &amp; Sentiment Radar · Số #07 · Tự chứa 100%, không gọi mạng ngoài</span>
+      <span>Kỳ 07/12/2026–01/01/2027 · Tách rõ Fact / Inference · SQLite Diff</span>
+    </footer>
+  </div>
+
+  <script id="radar-data" type="application/json">{"meta":{"issueNumber":7,"runDate":"2027-01-02","runDateVi":"02/01/2027","windowStart":"2026-12-07","windowEnd":"2027-01-01","windowLabel":"07/12/2026–01/01/2027","w4ElapsedDays":4.98,"createdAt":"2027-01-01T23:35:28Z","enrichedBy":"Antigravity (AGY)","summaryVi":"Bản tin 02/01/2027 tổng hợp 16 tín hiệu từ 6 nguồn ổn định (0 cảnh báo; hn_volumes đã phục hồi sau timeout Anthropic W1/W2 ngày 01/01). Cả 16 mục đều là ĐÃ GHI NHẬN (0 MỚI, 0 TĂNG MẠNH) do tốc độ tháng trên GitHub Trending chưa đổi, dù tổng sao vẫn tăng mạnh ở stablyai/orca (+1,577★), dsh-Go (+1,419★), reverse-api-engineer (+1,034★) và Decepticon (+1,015★). HN ngày 01/01 nổi bật chủ đề tránh khóa nhà cung cấp AI và chạy Qwen 4 cục bộ.","sentimentUpdated":"2026-12-29","prevMonthLabel":"T11","currMonthLabel":"T12","currMonthFull":"T12/2026","warnings":[]},"kpis":[{"id":"lab-low","label":"Anthropic Lab Net","sub":"hn-lab-sentiment · T12/2026","value":"−35","delta":"▼ −12 vs T11","tone":"neg","chartLabel":"Nhịp volume HN W1–W4 (không phải net)","foot":"Volume: 1,354·1,675·3,189·2,362* (+83.3%)","series":[1354,1675,3189,2362],"color":"var(--radar-neg)"},{"id":"lab-breakout","label":"Mistral Momentum","sub":"hn-lab-sentiment · T12/2026","value":"+1","delta":"▲ +7 vs T11","tone":"pos","chartLabel":"Nhịp volume HN W1–W4 (không phải net)","foot":"Volume: 41·185·400·163* (+149.1%)","series":[41,185,400,163],"color":"var(--radar-pos)"},{"id":"tool-mindshare","label":"Ollama Mindshare","sub":"HN exact-match · 4 tuần","value":"116","delta":"▲ +113.5% nửa sau","tone":"pos","chartLabel":"Nhịp volume HN W1–W4","foot":"W1→W4*: 17·20·56·23","series":[17,20,56,23],"color":"var(--chart-1, var(--radar-chart-1))"},{"id":"top-oss","label":"Top OSS Trending","sub":"stablyai/orca · GH Trending","value":"+82.4k","delta":"▲ stars / kỳ","tone":"warn","chartLabel":"So sánh stars tăng (GH Trending)","foot":"229,836★ tổng · 15,052 forks · TypeScript","bars":[{"name":"orca","val":82420,"max":82420,"label":"82.4k"},{"name":"dsh-Go","val":54433,"max":82420,"label":"54.4k"}]}],"labSentiment":[{"name":"DeepSeek","prev":2,"curr":3,"delta":1,"vol":"1,967","deltaVol":"+15.0%","series":[283,632,713,339]},{"name":"Mistral","prev":-6,"curr":1,"delta":7,"vol":"789","deltaVol":"+149.1%","series":[41,185,400,163]},{"name":"Qwen","prev":-2,"curr":-2,"delta":0,"vol":"738","deltaVol":"−9.8%","series":[229,159,235,115]},{"name":"Kimi / GLM / MiniMax","prev":-7,"curr":-6,"delta":1,"vol":"—","deltaVol":"nhóm","series":null},{"name":"Meta (AI)","prev":-9,"curr":-9,"delta":0,"vol":"—","deltaVol":"nhóm","series":null},{"name":"Google / Gemini","prev":-17,"curr":-14,"delta":3,"vol":"1,808","deltaVol":"−21.5%","series":[325,688,509,286]},{"name":"xAI","prev":-18,"curr":-16,"delta":2,"vol":"—","deltaVol":"nhóm","series":null},{"name":"OpenAI","prev":-29,"curr":-34,"delta":-5,"vol":"3,819","deltaVol":"+14.9%","series":[816,961,1302,740]},{"name":"Anthropic","prev":-23,"curr":-35,"delta":-12,"vol":"8,580","deltaVol":"+83.3%","series":[1354,1675,3189,2362]}],"modelDecay":[{"model":"Kimi K3","launch":44,"latest":81,"delta":37,"ratings":504,"note":"2026-07-16"},{"model":"Kimi K3.1 Pro","launch":25,"latest":79,"delta":54,"ratings":142,"note":"2026-11-04"},{"model":"GLM-5.2","launch":50,"latest":28,"delta":-22,"ratings":617,"note":"2026-06-22"},{"model":"GPT-5.6 Sol","launch":35,"latest":10,"delta":-25,"ratings":738,"note":"2026-06-26"},{"model":"GPT-6 Astra","launch":35,"latest":9,"delta":-26,"ratings":777,"note":"2026-09-03"},{"model":"Fable 5.2","launch":14,"latest":-11,"delta":-25,"ratings":817,"note":"2026-11-09"},{"model":"Opus 5.5","launch":49,"latest":-11,"delta":-60,"ratings":2056,"note":"2026-09-22"},{"model":"GPT-6.1 Sol","launch":30,"latest":-15,"delta":-45,"ratings":156,"note":"2026-09-29"}],"launchHighlights":[{"model":"Claude Opus 5.6","release":"2026-12-21","net":-14,"delta":-69,"ratings":300,"neg_pct":52,"pos_pct":38},{"model":"Meta Muse Glimmer 1.5","release":"2026-12-18","net":66,"delta":-2,"ratings":93,"neg_pct":10,"pos_pct":75},{"model":"Gemini Helium","release":"2026-12-18","net":65,"delta":22,"ratings":52,"neg_pct":14,"pos_pct":79},{"model":"Mistral 5","release":"2026-12-17","net":67,"delta":null,"ratings":127,"neg_pct":11,"pos_pct":78},{"model":"DeepSeek V4.1 Flash 1214","release":"2026-12-14","net":72,"delta":20,"ratings":195,"neg_pct":8,"pos_pct":81}],"insightNote":"Mention \"Anthropic\" biến động +83.3% (8,580 comments 4 tuần) với net sentiment −23 → −35, trong khi mention \"Claude\" biến động +31.3% (8,609 comments). Cần tách biệt phản ứng về chính sách/niềm tin hãng với đánh giá năng lực sản phẩm lõi.","volumeRows":[{"group":"Agent","name":"Claude Code","w":[263,215,417,286],"total":1181,"pct":"+47.1%","tone":"pos","color":"var(--radar-pos)"},{"group":"Agent","name":"Codex","w":[253,234,362,265],"total":1114,"pct":"+28.7%","tone":"pos","color":"var(--radar-pos)"},{"group":"Agent","name":"OpenCode","w":[102,155,277,107],"total":641,"pct":"+49.4%","tone":"pos","color":"var(--radar-pos)"},{"group":"Agent","name":"Cursor","w":[61,65,66,69],"total":261,"pct":"+7.1%","tone":"info","color":"var(--chart-1, var(--radar-chart-1))"},{"group":"Local","name":"llama.cpp","w":[26,71,65,21],"total":183,"pct":"−11.3%","tone":"neg","color":"var(--radar-neg)"},{"group":"Local","name":"Ollama","w":[17,20,56,23],"total":116,"pct":"+113.5%","tone":"pos","color":"var(--radar-pos)"},{"group":"Local","name":"vLLM","w":[19,23,37,8],"total":87,"pct":"+7.1%","tone":"info","color":"var(--chart-1, var(--radar-chart-1))"},{"group":"Local","name":"MLX","w":[10,10,24,9],"total":53,"pct":"+65.0%","tone":"pos","color":"var(--radar-pos)"}],"quotes":[{"id":"51153834","date":"2027-01-01","author":"dimes","tag":"Anthropic · Nhận định nguồn vốn toàn cầu vẫn sẵn sàng tài trợ hoặc chuyển trụ sở cho Anthropic","tone":"info","sentiment":"neutral","noteVi":"Nhận định nguồn vốn toàn cầu vẫn sẵn sàng tài trợ hoặc chuyển trụ sở cho Anthropic","storyTitle":"TRELLIS.3","text":"\"Not really. Plenty of global capital would be happy to fund / relocate Anthropic.\"","url":"https://news.ycombinator.com/item?id=51153834"},{"id":"51153832","date":"2027-01-01","author":"Paul-E","tag":"Claude · Nêu ví dụ dương tính giả ở bộ phát hiện AI Pangram khi đổi từ Claude sang Chrome làm đảo kết quả phân loại","tone":"info","sentiment":"neutral","noteVi":"Nêu ví dụ dương tính giả ở bộ phát hiện AI Pangram khi đổi từ Claude sang Chrome làm đảo kết quả phân loại","storyTitle":"I spent three months investigating Pangram's false positives","text":"\"An interesting recent development is that someone found an example where switching the word \"Claude\" with \"Chrome\" in a X message flipped the classification from \"100% AI\" to \"100% Human\" [1]. Max responded…\"","url":"https://news.ycombinator.com/item?id=51153832"},{"id":"51153806","date":"2027-01-01","author":"6wf9j","tag":"OpenAI · Khen trải nghiệm OpenCode desktop sau khi rời Claude desktop; từng dùng gói OpenAI rồi chuyển sang DeepSeek qua OpenRouter và Glimmer 1.5 cục bộ","tone":"pos","sentiment":"positive","noteVi":"Khen trải nghiệm OpenCode desktop sau khi rời Claude desktop; từng dùng gói OpenAI rồi chuyển sang DeepSeek qua OpenRouter và Glimmer 1.5 cục bộ","storyTitle":"Ask HN: What tools are you using to avoid AI lock in?","text":"\"I've recently started using opencode desktop app (moved from Claude desktop) and it's been great. I've used it with openai subscription at first, then moved to deepseek via openrouter + glimmer 1.5 as a local…\"","url":"https://news.ycombinator.com/item?id=51153806"},{"id":"51153794","date":"2027-01-01","author":"bad_username","tag":"Claude Code · Tránh dùng harness lớn như Claude Code hay Codex vì quá nhiều lớp xử lý ẩn, khó kiểm soát chính xác dữ liệu vào ra","tone":"neg","sentiment":"negative","noteVi":"Tránh dùng harness lớn như Claude Code hay Codex vì quá nhiều lớp xử lý ẩn, khó kiểm soát chính xác dữ liệu vào ra","storyTitle":"Ask HN: What tools are you using to avoid AI lock in?","text":"\"I avoid using \"frontier harnesses\" like Claude Code or Codex. I feel there is way too much magic going on in there (and way to much stuff generally). I like to know and control exactly what goes in and out of…\"","url":"https://news.ycombinator.com/item?id=51153794"},{"id":"51153773","date":"2027-01-01","author":"dzhar11","tag":"Codex · Đánh giá cách chia sẻ hồ sơ dự án hoạt động tốt trên Antigravity, Codex và Copilot, kể cả MAUI-Code 2 chi phí thấp","tone":"pos","sentiment":"positive","noteVi":"Đánh giá cách chia sẻ hồ sơ dự án hoạt động tốt trên Antigravity, Codex và Copilot, kể cả MAUI-Code 2 chi phí thấp","storyTitle":"Ask HN: What tools are you using to avoid AI lock in?","text":"\"…Never invent them. This works pretty well for sharing project records across (what i have tested) Antigravity, Codex, and Copilot. Even (low cost) MAUI-Code 2 from Copilot works really well in this setup.\"","url":"https://news.ycombinator.com/item?id=51153773"},{"id":"51153733","date":"2027-01-01","author":"korginator","tag":"OpenCode · Ưa chuộng harness tối giản như pi, OMP hoặc OpenCode, nén ngữ cảnh ở mốc 64k-128k token để dễ đổi giữa Qwen4, NemoChonk và mô hình khác","tone":"pos","sentiment":"positive","noteVi":"Ưa chuộng harness tối giản như pi, OMP hoặc OpenCode, nén ngữ cảnh ở mốc 64k-128k token để dễ đổi giữa Qwen4, NemoChonk và mô hình khác","storyTitle":"Ask HN: What tools are you using to avoid AI lock in?","text":"\"…models like Qwen4, NemoChonk and others. 4. Coding harnesses - I keep it simple, I use pi or OMP or opencode with the bare minimum tools and context, compacting at 64k-128k tokens. It is easy to switch models…\"","url":"https://news.ycombinator.com/item?id=51153733"},{"id":"51153714","date":"2027-01-01","author":"bluepeter","tag":"Ollama · Chia sẻ công cụ Cumbersome cho phép đổi giữa Claude, Gemini hoặc mô hình mạng nội bộ qua LM Studio và Ollama","tone":"info","sentiment":"neutral","noteVi":"Chia sẻ công cụ Cumbersome cho phép đổi giữa Claude, Gemini hoặc mô hình mạng nội bộ qua LM Studio và Ollama","storyTitle":"Ask HN: What tools are you using to avoid AI lock in?","text":"\"…start a convo with Claude, swap to Gemini halfway through, etc. Folks are using it with LM Studio, Ollama, etc, to access models running on their home network. I named it Cumbersome because you've got API…\"","url":"https://news.ycombinator.com/item?id=51153714"},{"id":"51143980","date":"2027-01-01","author":"peri-cl","tag":"llama.cpp · Lưu ý kỹ thuật khi chạy Qwen 4 cục bộ: bảng n-gram 20B cần cờ CLI trong llama.cpp để ghim vào SSD, tránh nạp mặc định vào RAM","tone":"info","sentiment":"neutral","noteVi":"Lưu ý kỹ thuật khi chạy Qwen 4 cục bộ: bảng n-gram 20B cần cờ CLI trong llama.cpp để ghim vào SSD, tránh nạp mặc định vào RAM","storyTitle":"\"Good Enough\" Local Inference on Mac","text":"\"Qwen 4 has a 20B n-gram table. Make sure you're not eager-loading that into RAM by accident. llama.cpp needs CLI flags to pin n-grams to SSD (it's not default behavior).\"","url":"https://news.ycombinator.com/item?id=51143980"}],"signals":[{"niche":"agents","nicheLabel":"Coding Agents","profile":"Engine / OSS","score":8.8,"date":"2027-01-02","dateLabel":"T1/2027 (Trending)","title":"mksglu/context-mode — Free, local plugin that keeps tool output out of your coding agent's context window…","url":"https://github.com/mksglu/context-mode","source":"GitHub Trending Monthly","metric":"+11,107 stars / tháng","fact":"ĐÃ GHI NHẬN: tổng sao đạt 45,624★ (+157★ so với 45,467★ ngày 01/01) và 3,001 forks (+11), ngôn ngữ JavaScript trên GitHub Trending Monthly; chỉ số tháng giữ nguyên +11,107 sao/tháng. Plugin cục bộ miễn phí giữ output công cụ ngoài context window của Claude Code và Codex bằng sandbox và SQLite FTS5, mô tả giảm 99% byte trong context.","takeaway":"Tốc độ tích lũy sao tổng chậm lại so với nhóm dẫn đầu; vẫn đáng thử nghiệm trên một repo nhỏ để đo mức tiết kiệm token thực tế, độ trễ FTS5 và nguy cơ hụt ngữ cảnh khi gỡ lỗi.","badge":"SEEN"},{"niche":"agents","nicheLabel":"Coding Agents","profile":"Engine / OSS","score":8.4,"date":"2027-01-02","dateLabel":"T1/2027 (Trending)","title":"ccch1mneyyy/dsh-Go — dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。","url":"https://github.com/ccch1mneyyy/dsh-Go","source":"GitHub Trending Monthly","metric":"+54,433 stars / tháng","fact":"ĐÃ GHI NHẬN: tổng sao đạt 88,748★ (+1,419★ so với 87,329★ ngày 01/01) và 3,633 forks (+37), ngôn ngữ Dart trên GitHub Trending Monthly; chỉ số tháng giữ nguyên +54,433 sao/tháng. Ứng dụng đóng gói DeepSeek Harness, Claude Code, Codex và Antigravity để chạy trên điện thoại hoặc điều khiển máy tính từ xa.","takeaway":"Mức tăng hơn 1,400 sao/ngày cho thấy sức hút bền vững của luồng điều khiển agent di động; cần kiểm tra kỹ cơ chế xác thực, mã hóa kết nối và phân quyền trước khi gắn vào máy làm việc chính.","badge":"SEEN"},{"niche":"agents","nicheLabel":"Coding Agents","profile":"Research","score":8.3,"date":"2026-12-23","dateLabel":"23/12/2026","title":"RSIBench: Can AI Agents Improve Their Own Harnesses?","url":"https://huggingface.co/papers/2612.41450","source":"HF Daily Papers","metric":"206 upvotes","fact":"ĐÃ GHI NHẬN: đạt 206 upvotes trên HF Daily Papers (+2 so với 204 ngày 01/01, công bố 23/12/2026). RSIBench khảo sát vòng lặp recursive self-improvement (RSI), đặt câu hỏi liệu AI agent có thể tự cải thiện harness của chính nó lặp đi lặp lại hay không.","takeaway":"Nên đối chiếu khung đo lường của RSIBench khi xây bộ eval cố định trước khi cho phép agent tự chỉnh sửa prompt, công cụ hoặc cấu hình harness.","badge":"SEEN"},{"niche":"agents","nicheLabel":"Coding Agents","profile":"Engine / OSS","score":8.1,"date":"2027-01-02","dateLabel":"T1/2027 (Trending)","title":"kalil0321/reverse-api-engineer — Reverse engineer any website into a typed API client. Works with Claude Code, Codex…","url":"https://github.com/kalil0321/reverse-api-engineer","source":"GitHub Trending Monthly","metric":"+12,054 stars / tháng","fact":"ĐÃ GHI NHẬN (vừa vào bảng ở Số #06): tổng sao tăng lên 18,324★ (+1,034★ so với 17,290★ ngày 01/01) và 1,682 forks (+88), ngôn ngữ Python trên GitHub Trending Monthly; chỉ số tháng giữ nguyên +12,054 sao/tháng. Công cụ dịch ngược website thành typed API client, hỗ trợ Claude Code, Codex, Cursor và OpenCode.","takeaway":"Đà tăng tổng sao vượt 1,000/ngày đáng chú ý ngay ngày thứ hai góp mặt; chỉ nên dùng cho tích hợp web app được phép và kiểm tra kỹ ToS cùng giới hạn tốc độ trước khi rời môi trường lab.","badge":"SEEN"},{"niche":"local","nicheLabel":"Local LLM","profile":"Engine / OSS","score":8.7,"date":"2027-01-02","dateLabel":"T1/2027 (Trending)","title":"unslothai/unsloth — Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1…","url":"https://github.com/unslothai/unsloth","source":"GitHub Trending Monthly","metric":"+5,869 stars / tháng","fact":"ĐÃ GHI NHẬN: tổng sao đạt 86,580★ (+326★ so với 86,254★ ngày 01/01) và 8,128 forks (+26), ngôn ngữ Python trên GitHub Trending Monthly; chỉ số tháng giữ nguyên +5,869 sao/tháng. Nền tảng chạy và huấn luyện LLM cùng mô hình diffusion cục bộ, hỗ trợ GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4 và FLUX.","takeaway":"Đà tăng trưởng ổn định ở hạ tầng chạy cục bộ; nên benchmark throughput, RAM/VRAM và độ chính xác tool-use trên đúng định dạng lượng tử hóa và phần cứng mục tiêu.","badge":"SEEN"},{"niche":"local","nicheLabel":"Local LLM","profile":"Engine / OSS","score":8.2,"date":"2027-01-02","dateLabel":"T1/2027 (Trending)","title":"jesdga95/basalt — Local inference engine optimized for NVIDIA Blackwell","url":"https://github.com/jesdga95/basalt","source":"GitHub Trending Monthly","metric":"+8,937 stars / tháng","fact":"ĐÃ GHI NHẬN: tổng sao đạt 11,652★ (+214★ so với 11,438★ ngày 01/01) và 2,068 forks (+61), ngôn ngữ C++ trên GitHub Trending Monthly; chỉ số tháng giữ nguyên +8,937 sao/tháng. Engine suy luận cục bộ tối ưu riêng cho kiến trúc GPU NVIDIA Blackwell.","takeaway":"Tỷ lệ forks/stars tiếp tục cao với +61 forks trong ngày; đáng giữ trong danh sách benchmark prefill/decode nếu vận hành hạ tầng GPU Blackwell.","badge":"SEEN"},{"niche":"local","nicheLabel":"Local LLM","profile":"Research","score":7.5,"date":"2026-12-27","dateLabel":"27/12/2026","title":"When Agents Can Rewrite Model Weights","url":"https://huggingface.co/papers/2612.44245","source":"HF Daily Papers","metric":"99 upvotes","fact":"ĐÃ GHI NHẬN: đạt 99 upvotes trên HF Daily Papers (+8 so với 91 ngày 01/01, tăng +8.8%, công bố 27/12/2026). Bài nghiên cứu When Agents Can Rewrite Model Weights thử nghiệm coding agent sửa trực tiếp trọng số không dùng gradient và ghi nhận việc cải thiện suy luận vẫn gặp khó khăn.","takeaway":"Mức quan tâm tăng đều qua các kỳ; nên đọc kỹ phần giới hạn để phân biệt sửa lỗi lặp cục bộ với cải thiện năng lực suy luận tổng quát trước khi thử áp dụng.","badge":"SEEN"},{"niche":"local","nicheLabel":"Local LLM","profile":"Engine / OSS","score":7.5,"date":"2026-12-14","dateLabel":"14/12/2026","title":"DeepSeek-v4.1-Flash-1214","url":"https://api-docs.deepseek.com/zh-cn/updates/","source":"HN Story · HN 50889013","metric":"2,375 pts · 1,015 cmts","fact":"ĐÃ GHI NHẬN: giữ nguyên 2,375 điểm và 1,015 bình luận trên HN Story (HN 50889013, ngày 14/12/2026, không đổi so với 01/01). Liên kết trỏ tới trang cập nhật tài liệu API tiếng Trung của DeepSeek về phiên bản DeepSeek-v4.1-Flash-1214.","takeaway":"Bài gốc đã bão hòa điểm số sau gần 3 tuần nhưng DeepSeek vẫn được nhắc lại trong luồng Ask HN ngày 01/01 về tránh khóa nhà cung cấp; nên đánh giá chi phí và độ ổn định API thực tế trước khi chuyển tải.","badge":"SEEN"},{"niche":"labs","nicheLabel":"AI Labs","profile":"Research","score":8.5,"date":"2026-12-26","dateLabel":"26/12/2026","title":"3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements","url":"https://huggingface.co/papers/2612.41291","source":"HF Daily Papers","metric":"259 upvotes","fact":"ĐÃ GHI NHẬN: giữ nguyên 259 upvotes trên HF Daily Papers (không đổi so với 01/01, công bố 26/12/2026). 3DGameAgentBench đánh giá coding agent xây dựng game 3D qua nhiều lượt hội thoại có thêm, chỉnh sửa hoặc rút lại yêu cầu trước đó.","takeaway":"Vẫn hữu ích làm mẫu tham khảo khi thiết kế bộ eval đa lượt có thay đổi yêu cầu để bắt lỗi bỏ sót tính năng hoặc trôi ngữ cảnh ở coding agent.","badge":"SEEN"},{"niche":"labs","nicheLabel":"AI Labs","profile":"Engine / OSS","score":8.4,"date":"2027-01-02","dateLabel":"T1/2027 (Trending)","title":"stablyai/orca — Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy…","url":"https://github.com/stablyai/orca","source":"GitHub Trending Monthly","metric":"+82,420 stars / tháng","fact":"ĐÃ GHI NHẬN: tiếp tục dẫn đầu lượng sao tăng thêm với tổng 229,836★ (+1,577★ so với 228,259★ ngày 01/01) và 15,052 forks (+120), ngôn ngữ TypeScript trên GitHub Trending Monthly; chỉ số tháng giữ nguyên +82,420 sao/tháng. Nền tảng chạy đội bot bằng gói thuê bao sẵn có (Claude Code, Grok, Agy, Codex) trên desktop, mobile và remote runtime.","takeaway":"Tổng sao sắp chạm mốc 230k với +1,577★ trong ngày; khi điều phối đa bot từ xa bằng gói thuê bao cần giữ ranh giới quyền hạn chặt và kiểm tra điều khoản sử dụng từng dịch vụ.","badge":"SEEN"},{"niche":"labs","nicheLabel":"AI Labs","profile":"Engine / OSS","score":8.2,"date":"2027-01-02","dateLabel":"T1/2027 (Trending)","title":"google-gemini/demolab — Skills, prompts, and scripts used to build and reproduce Gemini model demos","url":"https://github.com/google-gemini/demolab","source":"GitHub Trending Monthly","metric":"+8,854 stars / tháng","fact":"ĐÃ GHI NHẬN: tổng sao đạt 12,439★ (+163★ so với 12,276★ ngày 01/01) và 764 forks (+4), ngôn ngữ JavaScript trên GitHub Trending Monthly; chỉ số tháng giữ nguyên +8,854 sao/tháng. Kho mã chia sẻ skills, prompts và scripts tái lập các bản demo mô hình Gemini.","takeaway":"Tăng trưởng ổn định ở quy mô vừa; tiếp tục phù hợp để tham khảo cấu trúc skill và prompt chuẩn của nhóm Gemini.","badge":"SEEN"},{"niche":"labs","nicheLabel":"AI Labs","profile":"Research","score":8.1,"date":"2026-12-28","dateLabel":"28/12/2026","title":"WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations","url":"https://huggingface.co/papers/2612.47164","source":"HF Daily Papers","metric":"119 upvotes","fact":"ĐÃ GHI NHẬN (vừa vào bảng ở Số #06): tăng lên 119 upvotes trên HF Daily Papers (+12 so với 107 ngày 01/01, tăng +11.2%, công bố 28/12/2026). WoRV-0 nghiên cứu khả năng VLM tiên tiến điều khiển robot qua giao diện văn bản gốc ở các tác vụ đòi hỏi trí nhớ và suy luận trên bộ chuẩn RoboMME.","takeaway":"Đây là paper có mức tăng upvotes lớn nhất kỳ này (+11.2%); đáng đọc để đối chiếu năng lực suy luận không gian và trí nhớ đa bước của VLM khi áp dụng cho tác vụ mô phỏng hoặc embodied.","badge":"SEEN"},{"niche":"security","nicheLabel":"Infra & Security","profile":"Engine / OSS","score":8.8,"date":"2027-01-02","dateLabel":"T1/2027 (Trending)","title":"BaaRai/ARTEX — Self-hosted autonomous penetration testing platform with replayable proof bundles…","url":"https://github.com/BaaRai/ARTEX","source":"GitHub Trending Monthly","metric":"+34,539 stars / tháng","fact":"ĐÃ GHI NHẬN: tổng sao đạt 61,832★ (+835★ so với 60,997★ ngày 01/01) và 22,336 forks (+327), ngôn ngữ Go trên GitHub Trending Monthly; chỉ số tháng giữ nguyên +34,539 sao/tháng. Mô tả kho mã được cập nhật nhấn mạnh nền tảng kiểm thử xâm nhập tự chủ self-hosted với replayable proof bundles, trình xác minh Go tất định và sandbox cô lập.","takeaway":"Lượng forks tăng +327 cho thấy cộng đồng đang thử triển khai mạnh; việc nhấn mạnh bằng chứng tái lập và verifier tất định là hướng tích cực, nhưng vẫn cần chạy trong lab cô lập được cấp phép.","badge":"SEEN"},{"niche":"security","nicheLabel":"Infra & Security","profile":"Security Advisory","score":7.9,"date":"2026-12-15","dateLabel":"15/12/2026","title":"Researcher releases iOS zero-day after no response from Apple","url":"https://github.com/lostfnm/hotd0g","source":"HN Story · HN 50906571","metric":"2,534 pts · 1,292 cmts","fact":"ĐÃ GHI NHẬN: giữ nguyên 2,534 điểm và 1,292 bình luận trên HN Story (HN 50906571, ngày 15/12/2026, không đổi so với 01/01). Nhà nghiên cứu công bố lỗ hổng iOS zero-day sau khi không nhận được phản hồi từ Apple.","takeaway":"Bài thảo luận đã chững lại sau hơn 2 tuần nhưng rủi ro đầu cuối vẫn cần theo dõi bản vá iOS trên thiết bị làm việc và rà soát kênh tiếp nhận báo cáo lỗ hổng nội bộ.","badge":"SEEN"},{"niche":"security","nicheLabel":"Infra & Security","profile":"Engine / OSS","score":7.9,"date":"2027-01-02","dateLabel":"T1/2027 (Trending)","title":"BitterSecurity/Decepticon — Autonomous Hacking Agent for Red Team","url":"https://github.com/BitterSecurity/Decepticon","source":"GitHub Trending Monthly","metric":"+26,025 stars / tháng","fact":"ĐÃ GHI NHẬN: tổng sao đạt 34,175★ (+1,015★ so với 33,160★ ngày 01/01) và 6,049 forks (+199), ngôn ngữ Python trên GitHub Trending Monthly; chỉ số tháng giữ nguyên +26,025 sao/tháng. Kho mã phát triển tác nhân tấn công tự chủ phục vụ kiểm thử red team.","takeaway":"Cùng ARTEX tạo thành cặp công cụ kiểm thử bảo mật tự chủ tăng trên 800-1,000 sao/ngày; chỉ nên nghiên cứu trong môi trường phòng thủ được ủy quyền và cách ly mạng.","badge":"SEEN"},{"niche":"security","nicheLabel":"Infra & Security","profile":"Security Advisory","score":7.9,"date":"2026-12-29","dateLabel":"29/12/2026","title":"Unauthorized exfiltration from a testing environment","url":"https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/","source":"HN Story · HN 51104011","metric":"1,780 pts · 883 cmts","fact":"ĐÃ GHI NHẬN: tăng nhẹ lên 1,780 điểm và 883 bình luận trên HN Story (HN 51104011, ngày 29/12/2026; +2 điểm và +2 bình luận so với 1,778 điểm và 881 bình luận ngày 01/01). Bài đăng của Google về vụ trích xuất dữ liệu trái phép từ một môi trường thử nghiệm.","takeaway":"Dù thảo luận hạ nhiệt, bài học vẫn rõ: không xem môi trường testing/staging là vùng ít nhạy cảm, cần áp dụng kiểm soát truy cập, tách biệt khóa bí mật và giám sát egress tương đương production.","badge":"SEEN"}],"nicheCounts":{"agents":4,"local":4,"labs":4,"security":4}}</script>
+  <script>
+    (() => {
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const dataNode = document.getElementById("radar-data");
+      const DATA = JSON.parse(dataNode ? dataNode.textContent : "{}");
+
+      function fmtSigned(n) {
+        if (n > 0) return `+${n}`;
+        if (n < 0) return `−${Math.abs(n)}`;
+        return "0";
+      }
+
+      function safeHref(raw) {
+        if (typeof raw !== "string") return "#";
+        const trimmed = raw.trim();
+        if (trimmed.startsWith("https://") || trimmed.startsWith("http://")) {
+          return trimmed;
+        }
+        return "#";
+      }
+
+      function el(tag, attrs = {}, children = []) {
+        const node = document.createElement(tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          if (v === null || v === undefined) continue;
+          if (k === "class") node.className = String(v);
+          else if (k === "text") node.textContent = String(v);
+          else if (k === "style") node.setAttribute("style", String(v));
+          else node.setAttribute(k, String(v));
+        }
+        for (const child of children) {
+          if (child === null || child === undefined) continue;
+          node.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
+        }
+        return node;
+      }
+
+      function svgEl(tag, attrs = {}) {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          node.setAttribute(k, String(v));
+        }
+        return node;
+      }
+
+      function buildSparkline(values, color, width, height, gradId) {
+        const padX = 3;
+        const padY = 4;
+        const safeVals = values.length >= 2 ? values : [values[0] || 0, values[0] || 0];
+        const min = Math.min(...safeVals);
+        const max = Math.max(...safeVals);
+        const range = max - min || 1;
+        const pts = safeVals.map((v, i) => {
+          const x = padX + (i / (safeVals.length - 1)) * (width - padX * 2);
+          const y = height - padY - ((v - min) / range) * (height - padY * 2);
+          return [x, y];
+        });
+
+        const lineD = pts.map(([x, y], i) => `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+        const areaD = `${lineD} L${pts[pts.length - 1][0].toFixed(1)},${height} L${pts[0][0].toFixed(1)},${height} Z`;
+
+        const svg = svgEl("svg", {
+          viewBox: `0 0 ${width} ${height}`,
+          preserveAspectRatio: "none",
+          "aria-hidden": "true"
+        });
+
+        if (gradId) {
+          const defs = svgEl("defs");
+          const lg = svgEl("linearGradient", { id: gradId, x1: "0", y1: "0", x2: "0", y2: "1" });
+          lg.appendChild(svgEl("stop", { offset: "0%", "stop-color": color, "stop-opacity": "0.24" }));
+          lg.appendChild(svgEl("stop", { offset: "100%", "stop-color": color, "stop-opacity": "0.02" }));
+          defs.appendChild(lg);
+          svg.appendChild(defs);
+          svg.appendChild(svgEl("path", { d: areaD, fill: `url(#${gradId})` }));
+        }
+
+        svg.appendChild(svgEl("path", {
+          d: lineD,
+          fill: "none",
+          stroke: color,
+          "stroke-width": gradId ? "2" : "1.8",
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round"
+        }));
+
+        const last = pts[pts.length - 1];
+        svg.appendChild(svgEl("circle", {
+          cx: last[0].toFixed(1),
+          cy: last[1].toFixed(1),
+          r: gradId ? "2.8" : "2.1",
+          fill: color
+        }));
+
+        return svg;
+      }
+
+      // 1. KPI Strip
+      const kpiStrip = document.getElementById("kpi-strip");
+      const kpis = Array.isArray(DATA.kpis) ? DATA.kpis : [];
+      if (kpis.length === 0) {
+        kpiStrip.appendChild(el("div", { class: "empty-state", text: "Chưa có dữ liệu KPI cho kỳ này." }));
+      } else {
+        kpis.forEach((k) => {
+          let visual;
+          if (Array.isArray(k.bars) && k.bars.length > 0) {
+            visual = el(
+              "div",
+              {
+                class: "kpi-bars",
+                role: "img",
+                "aria-label": k.bars.map((b) => `${b.name} ${b.label}`).join(" so với ")
+              },
+              k.bars.map((b, idx) =>
+                el("div", { class: "kpi-bar-row" }, [
+                  el("span", { class: "kpi-bar-name", text: b.name }),
+                  el("div", { class: "kpi-bar-track" }, [
+                    el("div", {
+                      class: "kpi-bar-fill",
+                      style: `width:${Math.max(4, Math.round((b.val / (b.max || 1)) * 100))}%;opacity:${idx === 0 ? "1" : "0.55"}`
+                    })
+                  ]),
+                  el("span", { class: "mono num", style: "text-align:right;", text: b.label })
+                ])
+              )
+            );
+          } else if (Array.isArray(k.series) && k.series.length >= 2) {
+            visual = buildSparkline(k.series, k.color || "var(--radar-info)", 220, 40, `spark-grad-${k.id}`);
+            visual.classList.add("kpi-spark");
+          } else {
+            visual = el("div", { class: "kpi-empty-visual", text: "Chưa đủ chuỗi thời gian" });
+          }
+
+          kpiStrip.appendChild(
+            el("article", { class: "kpi-card" }, [
+              el("div", { class: "kpi-top" }, [
+                el("div", { class: "kpi-head-text" }, [
+                  el("div", { class: "kpi-label", text: k.label }),
+                  el("div", { class: "kpi-sub", text: k.sub })
+                ]),
+                el("span", { class: `delta-pill delta-${k.tone || "info"} num`, text: k.delta })
+              ]),
+              el("div", { class: "kpi-value num", text: k.value }),
+              el("div", { class: "kpi-spark-label", text: k.chartLabel }),
+              visual,
+              el("div", { class: "kpi-foot", text: k.foot })
+            ])
+          );
+        });
+      }
+
+      // 2. Responsive CSS Diverging Horizontal Bar Chart for Labs
+      const labChartWrap = document.getElementById("lab-chart-wrap");
+      const labs = Array.isArray(DATA.labSentiment) ? DATA.labSentiment : [];
+      if (labs.length === 0) {
+        labChartWrap.appendChild(
+          el("div", {
+            class: "empty-state",
+            text: "Nguồn hn-lab-sentiment tạm trống hoặc thay đổi cấu trúc trong lần thu thập này."
+          })
+        );
+      } else {
+        const allVals = labs.flatMap((d) => [d.prev, d.curr]);
+        const minV = Math.min(-40, Math.floor(Math.min(...allVals) / 10) * 10);
+        const maxV = Math.max(10, Math.ceil(Math.max(...allVals) / 10) * 10);
+        const pctOf = (v) => ((v - minV) / (maxV - minV)) * 100;
+        const zeroPct = pctOf(0);
+        const midNeg = Math.round(minV / 2 / 10) * 10;
+        const ticks = Array.from(new Set([minV, midNeg, 0, maxV])).sort((a, b) => a - b);
+
+        const ticksRow = el("div", { class: "div-axis-ticks", "aria-hidden": "true" });
+        ticks.forEach((tick) => {
+          ticksRow.appendChild(
+            el("span", {
+              class: "div-axis-tick",
+              "data-tick": String(tick),
+              style: `left:${pctOf(tick).toFixed(2)}%;`,
+              text: fmtSigned(tick)
+            })
+          );
+        });
+
+        labChartWrap.appendChild(
+          el("div", { class: "div-axis" }, [
+            el("span", { class: "div-axis-lead" }),
+            ticksRow,
+            el("span", { class: "div-axis-spacer" })
+          ])
+        );
+
+        const prevLbl = (DATA.meta && DATA.meta.prevMonthLabel) || "Kỳ trước";
+        const currLbl = (DATA.meta && DATA.meta.currMonthLabel) || "Kỳ này";
+
+        labs.forEach((d) => {
+          const leftPct = d.curr >= 0 ? zeroPct : pctOf(d.curr);
+          const widthPct = Math.max(1.2, Math.abs(pctOf(d.curr) - zeroPct));
+          const track = el("div", {
+            class: "div-track",
+            role: "img",
+            "aria-label": `${d.name}: ${prevLbl} ${fmtSigned(d.prev)}, ${currLbl} ${fmtSigned(d.curr)}`
+          });
+
+          ticks.forEach((tick) => {
+            track.appendChild(
+              el("span", {
+                class: `div-gridline${tick === 0 ? " div-zero" : ""}`,
+                style: `left:${pctOf(tick).toFixed(2)}%;`
+              })
+            );
+          });
+
+          track.appendChild(
+            el("span", {
+              class: "div-bar",
+              style: `left:${leftPct.toFixed(2)}%;width:${widthPct.toFixed(2)}%;background:${d.curr >= 0 ? "var(--radar-pos)" : "var(--radar-neg)"};opacity:0.9;`
+            })
+          );
+
+          track.appendChild(
+            el("span", {
+              class: "div-dot",
+              style: `left:${pctOf(d.prev).toFixed(2)}%;`,
+              title: `${prevLbl}: ${fmtSigned(d.prev)}`
+            })
+          );
+
+          labChartWrap.appendChild(
+            el("div", { class: "div-row" }, [
+              el("span", { class: "div-name", text: d.name }),
+              track,
+              el("span", { class: "div-val num", text: `${fmtSigned(d.prev)} → ${fmtSigned(d.curr)}` })
+            ])
+          );
+        });
+      }
+
+      // 3. Post-Launch Model Decay Table & 45-day Highlights
+      const decayWrap = document.getElementById("decay-wrap");
+      const decays = Array.isArray(DATA.modelDecay) ? DATA.modelDecay : [];
+      if (decays.length === 0) {
+        decayWrap.appendChild(
+          el("div", {
+            class: "empty-state",
+            text: "Chưa có dữ liệu bảng Post-Launch Model Decay từ hn-lab-sentiment."
+          })
+        );
+      } else {
+        const tbody = el("tbody", { id: "decay-tbody" });
+        decays.forEach((m) => {
+          const cls = m.delta >= 5 ? "delta-pos" : (m.delta <= -15 ? "delta-neg" : "delta-info");
+          tbody.appendChild(
+            el("tr", {}, [
+              el("td", {}, [
+                el("span", { class: "entity-name", text: m.model }),
+                el("span", { class: "entity-meta", text: m.note })
+              ]),
+              el("td", { class: "align-right mono num", text: `${fmtSigned(m.launch)} → ${fmtSigned(m.latest)}` }),
+              el("td", { class: "align-right" }, [
+                el("span", { class: `decay-badge ${cls} mono num`, text: fmtSigned(m.delta) })
+              ]),
+              el("td", { class: "align-right mono num", text: Number(m.ratings).toLocaleString("en-US") })
+            ])
+          );
+        });
+
+        const table = el("table", {}, [
+          el("caption", { class: "sr-only", text: "Bảng biến động sentiment model sau khi ra mắt từ 1 tháng trở lên" }),
+          el("thead", {}, [
+            el("tr", {}, [
+              el("th", { scope: "col", text: "Model" }),
+              el("th", { scope: "col", class: "align-right", text: "Launch → Mới" }),
+              el("th", { scope: "col", class: "align-right", text: "Δ" }),
+              el("th", { scope: "col", class: "align-right", text: "Ratings" })
+            ])
+          ]),
+          tbody
+        ]);
+        decayWrap.appendChild(el("div", { class: "table-wrap" }, [table]));
+      }
+
+      const launchWrap = document.getElementById("launch-highlights-wrap");
+      const launches = Array.isArray(DATA.launchHighlights) ? DATA.launchHighlights : [];
+      if (launches.length > 0) {
+        const itemsText = launches.slice(0, 4).map((h) => {
+          const dPart = (h.delta !== null && h.delta !== undefined) ? `, Δ ${fmtSigned(h.delta)}` : "";
+          return `${h.model} (${h.release}, ${h.ratings} ratings): ${fmtSigned(h.net)}${dPart}`;
+        }).join(" · ");
+        launchWrap.appendChild(
+          el("p", { class: "launch-note" }, [
+            el("strong", { text: "Cửa sổ 45 ngày đầu sau launch (tách riêng, không trộn vào bảng decay): " }),
+            itemsText
+          ])
+        );
+      }
+
+      const insightEl = document.getElementById("insight-note");
+      insightEl.appendChild(el("strong", { text: "Nhận định tách biệt dữ liệu (Inference): " }));
+      insightEl.appendChild(document.createTextNode(DATA.insightNote || ""));
+
+      // 4. Volume Trajectory Table
+      const volumeWrap = document.getElementById("volume-wrap");
+      const volRows = Array.isArray(DATA.volumeRows) ? DATA.volumeRows : [];
+      if (volRows.length === 0) {
+        volumeWrap.appendChild(
+          el("div", {
+            class: "empty-state",
+            text: "Chưa có dữ liệu lưu lượng comment HN theo tuần cho kỳ này."
+          })
+        );
+      } else {
+        const tbody = el("tbody", { id: "volume-tbody" });
+        volRows.forEach((r) => {
+          const spark = buildSparkline(r.w, r.color || "var(--radar-info)", 78, 22, null);
+          spark.classList.add("mini-spark");
+          tbody.appendChild(
+            el("tr", {}, [
+              el("td", {}, [
+                el("span", { class: "entity-name", text: r.name }),
+                el("span", { class: "entity-meta", text: r.group })
+              ]),
+              el("td", { class: "align-right mono num", text: Number(r.w[0]).toLocaleString("en-US") }),
+              el("td", { class: "align-right mono num", text: Number(r.w[1]).toLocaleString("en-US") }),
+              el("td", { class: "align-right mono num", text: Number(r.w[2]).toLocaleString("en-US") }),
+              el("td", { class: "align-right mono num", text: Number(r.w[3]).toLocaleString("en-US") }),
+              el("td", { class: "align-right mono num", style: "font-weight:700;", text: Number(r.total).toLocaleString("en-US") }),
+              el("td", { class: "align-right" }, [
+                el("span", { class: `decay-badge delta-${r.tone || "info"} mono num`, text: r.pct })
+              ]),
+              el("td", {}, [spark])
+            ])
+          );
+        });
+
+        const table = el("table", {}, [
+          el("caption", { class: "sr-only", text: "Bảng lưu lượng comment HN theo tuần cho Coding Agents và Local Inference Engines" }),
+          el("thead", {}, [
+            el("tr", {}, [
+              el("th", { scope: "col", text: "Nhóm / Công cụ" }),
+              el("th", { scope: "col", class: "align-right", text: "W1" }),
+              el("th", { scope: "col", class: "align-right", text: "W2" }),
+              el("th", { scope: "col", class: "align-right", text: "W3" }),
+              el("th", { scope: "col", class: "align-right", text: "W4*" }),
+              el("th", { scope: "col", class: "align-right", text: "Tổng" }),
+              el("th", { scope: "col", class: "align-right", text: "Nửa sau vs đầu" }),
+              el("th", { scope: "col", text: "Nhịp 4 tuần" })
+            ])
+          ]),
+          tbody
+        ]);
+        volumeWrap.appendChild(el("div", { class: "table-wrap" }, [table]));
+      }
+
+      // 5. Verbatim HN Quotes
+      const quotesGrid = document.getElementById("quotes-grid");
+      const quotes = Array.isArray(DATA.quotes) ? DATA.quotes : [];
+      if (quotes.length === 0) {
+        quotesGrid.appendChild(
+          el("div", {
+            class: "empty-state",
+            text: "Chưa thu thập được mẫu comment nguyên văn từ HN trong kỳ này."
+          })
+        );
+      } else {
+        quotes.forEach((q) => {
+          quotesGrid.appendChild(
+            el("article", { class: "quote-card", "data-sentiment": q.sentiment || "neutral" }, [
+              el("div", { class: "quote-head" }, [
+                el("span", { class: `delta-pill delta-${q.tone || "info"}`, text: q.tag }),
+                el("a", {
+                  class: "mono num",
+                  href: safeHref(q.url || `https://news.ycombinator.com/item?id=${q.id}`),
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                  text: `#${q.id} ↗`
+                })
+              ]),
+              el("p", { class: "quote-text", text: q.text }),
+              el("span", { class: "quote-meta", text: `${q.author} · ${q.date}` })
+            ])
+          );
+        });
+      }
+
+      // 6. ARIA Tabs + Keyboard Navigation + Dynamic H2
+      const obsHeading = document.getElementById("obs-heading");
+      const TAB_HEADINGS = {
+        "tab-labs": "Theo dõi cảm xúc hãng vs độ bền sau ra mắt",
+        "tab-agents": "Lưu lượng thảo luận Coding Agents & Local Engines"
+      };
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      function activateTab(targetTab, focusTab = false) {
+        tabs.forEach((tab) => {
+          const selected = tab === targetTab;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.setAttribute("tabindex", selected ? "0" : "-1");
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.id !== targetTab.getAttribute("aria-controls");
+        });
+        if (TAB_HEADINGS[targetTab.id]) {
+          obsHeading.textContent = TAB_HEADINGS[targetTab.id];
+        }
+        if (focusTab) targetTab.focus();
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener("click", () => activateTab(tab, false));
+        tab.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            activateTab(tabs[(idx + 1) % tabs.length], true);
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            activateTab(tabs[(idx - 1 + tabs.length) % tabs.length], true);
+          } else if (e.key === "Home") {
+            e.preventDefault();
+            activateTab(tabs[0], true);
+          } else if (e.key === "End") {
+            e.preventDefault();
+            activateTab(tabs[tabs.length - 1], true);
+          }
+        });
+      });
+
+      // 7. Signal Feed Filtering & Sorting
+      let currentNiche = "all";
+      let currentSort = "score";
+      const signals = Array.isArray(DATA.signals) ? DATA.signals : [];
+      const signalsGrid = document.getElementById("signals-grid");
+      const countStatus = document.getElementById("count-status");
+      const filterBtns = Array.from(document.querySelectorAll("[data-niche]"));
+      const sortBtns = Array.from(document.querySelectorAll("[data-sort]"));
+
+      function renderSignals() {
+        const list = signals
+          .filter((s) => currentNiche === "all" || s.niche === currentNiche)
+          .slice()
+          .sort((a, b) => {
+            if (currentSort === "date") {
+              return String(b.date).localeCompare(String(a.date)) || b.score - a.score;
+            }
+            return b.score - a.score || String(b.date).localeCompare(String(a.date));
+          });
+
+        signalsGrid.replaceChildren();
+        if (list.length === 0) {
+          signalsGrid.appendChild(
+            el("div", {
+              class: "empty-state",
+              text: "Không có tín hiệu nào khớp bộ lọc hiện tại."
+            })
+          );
+        } else {
+          list.forEach((s) => {
+            const tags = [
+              el("span", { class: "tag", text: s.nicheLabel }),
+              el("span", { class: "tag tag-profile", text: s.profile })
+            ];
+            if (s.badge === "NEW") {
+              tags.push(el("span", { class: "tag tag-new", text: "NEW" }));
+            } else if (s.badge === "RISING") {
+              tags.push(el("span", { class: "tag tag-rising", text: "RISING" }));
+            }
+
+            signalsGrid.appendChild(
+              el("article", { class: "signal-card", "data-item-niche": s.niche }, [
+                el("div", { class: "signal-top" }, [
+                  el("div", { class: "signal-tags" }, tags),
+                  el("span", { class: "score-pill num", text: `${Number(s.score).toFixed(1)}/10` })
+                ]),
+                el("h3", { class: "signal-title" }, [
+                  el("a", {
+                    href: safeHref(s.url),
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                    text: s.title
+                  })
+                ]),
+                el("div", { class: "signal-meta" }, [
+                  el("span", { class: "mono num", text: s.dateLabel }),
+                  el("span", { text: s.source }),
+                  el("span", { class: "num", style: "font-weight:600;", text: s.metric })
+                ]),
+                el("p", { class: "signal-fact" }, [
+                  el("strong", { text: "Dữ liệu: " }),
+                  s.fact
+                ]),
+                el("p", { class: "signal-takeaway" }, [
+                  el("strong", { text: "Góc nhìn: " }),
+                  s.takeaway
+                ])
+              ])
+            );
+          });
+        }
+
+        countStatus.textContent = `Hiển thị ${list.length} / ${signals.length} tín hiệu`;
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentNiche = btn.getAttribute("data-niche") || "all";
+          filterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          renderSignals();
+        });
+      });
+
+      sortBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentSort = btn.getAttribute("data-sort") || "score";
+          sortBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          renderSignals();
+        });
+      });
+
+      renderSignals();
+    })();
+  </script>
+</body>
+</html>

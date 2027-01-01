@@ -1,15 +1,15 @@
 {
-  "run_id": 6,
-  "issue_number": 6,
-  "run_date": "2027-01-01",
-  "run_date_vi": "01/01/2027",
-  "generated_at": "2027-01-01T00:02:07Z",
+  "run_id": 7,
+  "issue_number": 7,
+  "run_date": "2027-01-02",
+  "run_date_vi": "02/01/2027",
+  "generated_at": "2027-01-01T23:35:28Z",
   "enriched_by": "Antigravity (AGY)",
-  "summary_vi": "Bản tin 01/01/2027 tổng hợp 16 tín hiệu (2 MỚI, 7 TĂNG MẠNH, 7 ĐÃ GHI NHẬN) từ 5 nguồn ổn định và 1 nguồn giảm cấp (hn_volumes thiếu 2 truy vấn Anthropic W1/W2 do timeout). Hai mục MỚI là kalil0321/reverse-api-engineer và WoRV-0; các repo tăng mạnh nhất gồm stablyai/orca, Decepticon, dsh-Go và ARTEX. HN 31/12-01/01 bàn về giấy phép Opus 5.5, bảo mật Claude Code, giải pháp thay Claude, preprint OpenAI và suy luận cục bộ.",
+  "summary_vi": "Bản tin 02/01/2027 tổng hợp 16 tín hiệu từ 6 nguồn ổn định (0 cảnh báo; hn_volumes đã phục hồi sau timeout Anthropic W1/W2 ngày 01/01). Cả 16 mục đều là ĐÃ GHI NHẬN (0 MỚI, 0 TĂNG MẠNH) do tốc độ tháng trên GitHub Trending chưa đổi, dù tổng sao vẫn tăng mạnh ở stablyai/orca (+1,577★), dsh-Go (+1,419★), reverse-api-engineer (+1,034★) và Decepticon (+1,015★). HN ngày 01/01 nổi bật chủ đề tránh khóa nhà cung cấp AI và chạy Qwen 4 cục bộ.",
   "window_start": "2026-12-07",
   "window_end": "2027-01-01",
   "window_label": "07/12/2026–01/01/2027",
-  "w4_elapsed_days": 4.0,
+  "w4_elapsed_days": 4.98,
   "windows": [
     {
       "label": "W1",
@@ -33,20 +33,17 @@
       "label": "W4",
       "start": "2026-12-28",
       "end": "2027-01-01",
-      "elapsed_days": 4.0
+      "elapsed_days": 4.98
     }
   ],
-  "warnings": [
-    "HN volume query failed for Anthropic (W1): TimeoutError: The read operation timed out",
-    "HN volume query failed for Anthropic (W2): TimeoutError: The read operation timed out"
-  ],
+  "warnings": [],
   "source_health": [
     {
       "id": "hn_volumes",
       "label": "HN Volume (Algolia)",
-      "status": "degraded",
-      "count": 58,
-      "warning": "HN volume query failed for Anthropic (W1): TimeoutError: The read operation timed out"
+      "status": "ok",
+      "count": 60,
+      "warning": null
     },
     {
       "id": "hn_stories",
@@ -93,12 +90,12 @@
       "delta": "▼ −12 vs T11",
       "tone": "neg",
       "chartLabel": "Nhịp volume HN W1–W4 (không phải net)",
-      "foot": "Volume: 0·0·3,189·1,933* (+100.0%)",
+      "foot": "Volume: 1,354·1,675·3,189·2,362* (+83.3%)",
       "series": [
-        0,
-        0,
+        1354,
+        1675,
         3189,
-        1933
+        2362
       ],
       "color": "var(--radar-neg)"
     },
@@ -110,12 +107,12 @@
       "delta": "▲ +7 vs T11",
       "tone": "pos",
       "chartLabel": "Nhịp volume HN W1–W4 (không phải net)",
-      "foot": "Volume: 41·185·400·132* (+135.4%)",
+      "foot": "Volume: 41·185·400·163* (+149.1%)",
       "series": [
         41,
         185,
         400,
-        132
+        163
       ],
       "color": "var(--radar-pos)"
     },
@@ -123,16 +120,16 @@
       "id": "tool-mindshare",
       "label": "Ollama Mindshare",
       "sub": "HN exact-match · 4 tuần",
-      "value": "111",
-      "delta": "▲ +100.0% nửa sau",
+      "value": "116",
+      "delta": "▲ +113.5% nửa sau",
       "tone": "pos",
       "chartLabel": "Nhịp volume HN W1–W4",
-      "foot": "W1→W4*: 17·20·56·18",
+      "foot": "W1→W4*: 17·20·56·23",
       "series": [
         17,
         20,
         56,
-        18
+        23
       ],
       "color": "var(--chart-1, var(--radar-chart-1))"
     },
@@ -144,7 +141,7 @@
       "delta": "▲ stars / kỳ",
       "tone": "warn",
       "chartLabel": "So sánh stars tăng (GH Trending)",
-      "foot": "228,259★ tổng · 14,932 forks · TypeScript",
+      "foot": "229,836★ tổng · 15,052 forks · TypeScript",
       "bars": [
         {
           "name": "orca",
@@ -175,13 +172,13 @@
       "prev": 2,
       "curr": 3,
       "delta": 1,
-      "vol": "1,883",
-      "deltaVol": "+5.8%",
+      "vol": "1,967",
+      "deltaVol": "+15.0%",
       "series": [
         283,
         632,
         713,
-        255
+        339
       ]
     },
     {
@@ -189,13 +186,13 @@
       "prev": -6,
       "curr": 1,
       "delta": 7,
-      "vol": "758",
-      "deltaVol": "+135.4%",
+      "vol": "789",
+      "deltaVol": "+149.1%",
       "series": [
         41,
         185,
         400,
-        132
+        163
       ]
     },
     {
@@ -203,13 +200,13 @@
       "prev": -2,
       "curr": -2,
       "delta": 0,
-      "vol": "719",
-      "deltaVol": "−14.7%",
+      "vol": "738",
+      "deltaVol": "−9.8%",
       "series": [
         229,
         159,
         235,
-        96
+        115
       ]
     },
     {
@@ -235,13 +232,13 @@
       "prev": -17,
       "curr": -14,
       "delta": 3,
-      "vol": "1,745",
-      "deltaVol": "−27.7%",
+      "vol": "1,808",
+      "deltaVol": "−21.5%",
       "series": [
         325,
         688,
         509,
-        223
+        286
       ]
     },
     {
@@ -258,13 +255,13 @@
       "prev": -29,
       "curr": -34,
       "delta": -5,
-      "vol": "3,662",
-      "deltaVol": "+6.1%",
+      "vol": "3,819",
+      "deltaVol": "+14.9%",
       "series": [
         816,
         961,
         1302,
-        583
+        740
       ]
     },
     {
@@ -272,13 +269,13 @@
       "prev": -23,
       "curr": -35,
       "delta": -12,
-      "vol": "5,122",
-      "deltaVol": "+100.0%",
+      "vol": "8,580",
+      "deltaVol": "+83.3%",
       "series": [
-        0,
-        0,
+        1354,
+        1675,
         3189,
-        1933
+        2362
       ]
     }
   ],
@@ -436,7 +433,7 @@
       "pos_pct": 65
     }
   ],
-  "insight_note": "Mention \"Anthropic\" biến động +100.0% (5,122 comments 4 tuần) với net sentiment −23 → −35, trong khi mention \"Claude\" biến động +19.2% (8,160 comments). Cần tách biệt phản ứng về chính sách/niềm tin hãng với đánh giá năng lực sản phẩm lõi.",
+  "insight_note": "Mention \"Anthropic\" biến động +83.3% (8,580 comments 4 tuần) với net sentiment −23 → −35, trong khi mention \"Claude\" biến động +31.3% (8,609 comments). Cần tách biệt phản ứng về chính sách/niềm tin hãng với đánh giá năng lực sản phẩm lõi.",
   "entity_volumes": [
     {
       "entity": "Claude",
@@ -446,26 +443,26 @@
         1850,
         1872,
         2769,
-        1669
+        2118
       ],
-      "total": 8160,
-      "pct": "+19.2%",
-      "pct_val": 19.2,
-      "tone": "info"
+      "total": 8609,
+      "pct": "+31.3%",
+      "pct_val": 31.3,
+      "tone": "pos"
     },
     {
       "entity": "Anthropic",
       "group": "labs",
       "group_label": "AI Labs",
       "w": [
-        0,
-        0,
+        1354,
+        1675,
         3189,
-        1933
+        2362
       ],
-      "total": 5122,
-      "pct": "+100.0%",
-      "pct_val": 100.0,
+      "total": 8580,
+      "pct": "+83.3%",
+      "pct_val": 83.3,
       "tone": "pos"
     },
     {
@@ -476,11 +473,11 @@
         816,
         961,
         1302,
-        583
+        740
       ],
-      "total": 3662,
-      "pct": "+6.1%",
-      "pct_val": 6.1,
+      "total": 3819,
+      "pct": "+14.9%",
+      "pct_val": 14.9,
       "tone": "info"
     },
     {
@@ -491,11 +488,11 @@
         283,
         632,
         713,
-        255
+        339
       ],
-      "total": 1883,
-      "pct": "+5.8%",
-      "pct_val": 5.8,
+      "total": 1967,
+      "pct": "+15.0%",
+      "pct_val": 15.0,
       "tone": "info"
     },
     {
@@ -506,11 +503,11 @@
         325,
         688,
         509,
-        223
+        286
       ],
-      "total": 1745,
-      "pct": "−27.7%",
-      "pct_val": -27.7,
+      "total": 1808,
+      "pct": "−21.5%",
+      "pct_val": -21.5,
       "tone": "neg"
     },
     {
@@ -521,11 +518,11 @@
         41,
         185,
         400,
-        132
+        163
       ],
-      "total": 758,
-      "pct": "+135.4%",
-      "pct_val": 135.4,
+      "total": 789,
+      "pct": "+149.1%",
+      "pct_val": 149.1,
       "tone": "pos"
     },
     {
@@ -536,12 +533,12 @@
         229,
         159,
         235,
-        96
+        115
       ],
-      "total": 719,
-      "pct": "−14.7%",
-      "pct_val": -14.7,
-      "tone": "neg"
+      "total": 738,
+      "pct": "−9.8%",
+      "pct_val": -9.8,
+      "tone": "info"
     },
     {
       "entity": "Claude Code",
@@ -551,11 +548,11 @@
         263,
         215,
         417,
-        225
+        286
       ],
-      "total": 1120,
-      "pct": "+34.3%",
-      "pct_val": 34.3,
+      "total": 1181,
+      "pct": "+47.1%",
+      "pct_val": 47.1,
       "tone": "pos"
     },
     {
@@ -566,12 +563,12 @@
         253,
         234,
         362,
-        181
+        265
       ],
-      "total": 1030,
-      "pct": "+11.5%",
-      "pct_val": 11.5,
-      "tone": "info"
+      "total": 1114,
+      "pct": "+28.7%",
+      "pct_val": 28.7,
+      "tone": "pos"
     },
     {
       "entity": "OpenCode",
@@ -581,11 +578,11 @@
         102,
         155,
         277,
-        70
+        107
       ],
-      "total": 604,
-      "pct": "+35.0%",
-      "pct_val": 35.0,
+      "total": 641,
+      "pct": "+49.4%",
+      "pct_val": 49.4,
       "tone": "pos"
     },
     {
@@ -596,11 +593,11 @@
         61,
         65,
         66,
-        50
+        69
       ],
-      "total": 242,
-      "pct": "−7.9%",
-      "pct_val": -7.9,
+      "total": 261,
+      "pct": "+7.1%",
+      "pct_val": 7.1,
       "tone": "info"
     },
     {
@@ -611,11 +608,11 @@
         26,
         71,
         65,
-        20
+        21
       ],
-      "total": 182,
-      "pct": "−12.4%",
-      "pct_val": -12.4,
+      "total": 183,
+      "pct": "−11.3%",
+      "pct_val": -11.3,
       "tone": "neg"
     },
     {
@@ -626,11 +623,11 @@
         17,
         20,
         56,
-        18
+        23
       ],
-      "total": 111,
-      "pct": "+100.0%",
-      "pct_val": 100.0,
+      "total": 116,
+      "pct": "+113.5%",
+      "pct_val": 113.5,
       "tone": "pos"
     },
     {
@@ -641,11 +638,11 @@
         19,
         23,
         37,
-        7
+        8
       ],
-      "total": 86,
-      "pct": "+4.8%",
-      "pct_val": 4.8,
+      "total": 87,
+      "pct": "+7.1%",
+      "pct_val": 7.1,
       "tone": "info"
     },
     {
@@ -666,108 +663,108 @@
   ],
   "comments": [
     {
-      "id": "51140524",
+      "id": "51153834",
       "entity": "Anthropic",
-      "author": "blaaarg123",
+      "author": "dimes",
       "date": "2027-01-01",
-      "story_title": "Tattle HN: Opus 5.5 is aggressivly checking licenses",
-      "text": "\"> Like, I think it is good to call stuff out. But every time I come to HN lately there is at least one anti-Anthropic thing on the front page. there has been anti anthropic calls for months now. It really…\"",
-      "url": "https://news.ycombinator.com/item?id=51140524",
+      "story_title": "TRELLIS.3",
+      "text": "\"Not really. Plenty of global capital would be happy to fund / relocate Anthropic.\"",
+      "url": "https://news.ycombinator.com/item?id=51153834",
       "tone": "info",
-      "tag": "Anthropic · Ghi nhận tình trạng xuất hiện liên tục các bài chỉ trích Anthropic trên trang nhất HN suốt nhiều tháng qua",
+      "tag": "Anthropic · Nhận định nguồn vốn toàn cầu vẫn sẵn sàng tài trợ hoặc chuyển trụ sở cho Anthropic",
       "sentiment": "neutral",
-      "note_vi": "Ghi nhận tình trạng xuất hiện liên tục các bài chỉ trích Anthropic trên trang nhất HN suốt nhiều tháng qua"
+      "note_vi": "Nhận định nguồn vốn toàn cầu vẫn sẵn sàng tài trợ hoặc chuyển trụ sở cho Anthropic"
     },
     {
-      "id": "51140520",
-      "entity": "OpenAI",
-      "author": "QuesnayJr",
-      "date": "2027-01-01",
-      "story_title": "Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis",
-      "text": "\"And now OpenAI has done it. They have shown that the Euler-Mascheroni comment is transcendental: https://github.com/openai/math/blob/main/preprints/The-arith... They do it by extending the theory of periods…\"",
-      "url": "https://news.ycombinator.com/item?id=51140520",
-      "tone": "pos",
-      "tag": "OpenAI · Khen ngợi và chia sẻ bản preprint từ repo openai/math tuyên bố chứng minh tính siêu việt của hằng số Euler-Mascheroni (chưa kiểm chứng độc lập)",
-      "sentiment": "positive",
-      "note_vi": "Khen ngợi và chia sẻ bản preprint từ repo openai/math tuyên bố chứng minh tính siêu việt của hằng số Euler-Mascheroni (chưa kiểm chứng độc lập)"
-    },
-    {
-      "id": "51140513",
-      "entity": "OpenCode",
-      "author": "neilo40",
-      "date": "2027-01-01",
-      "story_title": "Ask HN: Good Alternatives to Claude?",
-      "text": "\"I definitely agree with this. I use the latest opus models at work (SWE type work) but have been using DS via opencode at home over the holidays. Very different types of dev work but I’ve been impressed\"",
-      "url": "https://news.ycombinator.com/item?id=51140513",
-      "tone": "pos",
-      "tag": "OpenCode · Dùng Opus ở công ty và ấn tượng khi thử DeepSeek qua OpenCode ở nhà trong kỳ nghỉ",
-      "sentiment": "positive",
-      "note_vi": "Dùng Opus ở công ty và ấn tượng khi thử DeepSeek qua OpenCode ở nhà trong kỳ nghỉ"
-    },
-    {
-      "id": "51140511",
+      "id": "51153832",
       "entity": "Claude",
-      "author": "Diti",
-      "date": "2026-12-31",
-      "story_title": "Tattle HN: Opus 5.5 is aggressivly checking licenses",
-      "text": "\"…If and when you do switch, read the summary of the model card first. Relevant keyword in [1] (Claude Opus 5.6 System Card) is “hypercaution”. [1]…\"",
-      "url": "https://news.ycombinator.com/item?id=51140511",
+      "author": "Paul-E",
+      "date": "2027-01-01",
+      "story_title": "I spent three months investigating Pangram's false positives",
+      "text": "\"An interesting recent development is that someone found an example where switching the word \"Claude\" with \"Chrome\" in a X message flipped the classification from \"100% AI\" to \"100% Human\" [1]. Max responded…\"",
+      "url": "https://news.ycombinator.com/item?id=51153832",
       "tone": "info",
-      "tag": "Claude · Khuyên đọc kỹ model card trước khi đổi mô hình và nêu từ khóa hypercaution trong Claude Opus 5.6 System Card",
+      "tag": "Claude · Nêu ví dụ dương tính giả ở bộ phát hiện AI Pangram khi đổi từ Claude sang Chrome làm đảo kết quả phân loại",
       "sentiment": "neutral",
-      "note_vi": "Khuyên đọc kỹ model card trước khi đổi mô hình và nêu từ khóa hypercaution trong Claude Opus 5.6 System Card"
+      "note_vi": "Nêu ví dụ dương tính giả ở bộ phát hiện AI Pangram khi đổi từ Claude sang Chrome làm đảo kết quả phân loại"
     },
     {
-      "id": "51140492",
+      "id": "51153806",
+      "entity": "OpenAI",
+      "author": "6wf9j",
+      "date": "2027-01-01",
+      "story_title": "Ask HN: What tools are you using to avoid AI lock in?",
+      "text": "\"I've recently started using opencode desktop app (moved from Claude desktop) and it's been great. I've used it with openai subscription at first, then moved to deepseek via openrouter + glimmer 1.5 as a local…\"",
+      "url": "https://news.ycombinator.com/item?id=51153806",
+      "tone": "pos",
+      "tag": "OpenAI · Khen trải nghiệm OpenCode desktop sau khi rời Claude desktop; từng dùng gói OpenAI rồi chuyển sang DeepSeek qua OpenRouter và Glimmer 1.5 cục bộ",
+      "sentiment": "positive",
+      "note_vi": "Khen trải nghiệm OpenCode desktop sau khi rời Claude desktop; từng dùng gói OpenAI rồi chuyển sang DeepSeek qua OpenRouter và Glimmer 1.5 cục bộ"
+    },
+    {
+      "id": "51153794",
       "entity": "Claude Code",
-      "author": "leventhorizon",
-      "date": "2026-12-31",
-      "story_title": "Tattle HN: Opus 5.5 is aggressivly checking licenses",
-      "text": "\"…behind your back to promote Anthropic's interests. Then Anthropic gets caught planting spyware in Claude Code, and apologizes and promises this and that. The camel is dead. So at this point: Anthropic must…\"",
-      "url": "https://news.ycombinator.com/item?id=51140492",
+      "author": "bad_username",
+      "date": "2027-01-01",
+      "story_title": "Ask HN: What tools are you using to avoid AI lock in?",
+      "text": "\"I avoid using \"frontier harnesses\" like Claude Code or Codex. I feel there is way too much magic going on in there (and way to much stuff generally). I like to know and control exactly what goes in and out of…\"",
+      "url": "https://news.ycombinator.com/item?id=51153794",
       "tone": "neg",
-      "tag": "Claude Code · Chỉ trích gay gắt Anthropic về cáo buộc spyware trong Claude Code và cho rằng niềm tin đã cạn",
+      "tag": "Claude Code · Tránh dùng harness lớn như Claude Code hay Codex vì quá nhiều lớp xử lý ẩn, khó kiểm soát chính xác dữ liệu vào ra",
       "sentiment": "negative",
-      "note_vi": "Chỉ trích gay gắt Anthropic về cáo buộc spyware trong Claude Code và cho rằng niềm tin đã cạn"
+      "note_vi": "Tránh dùng harness lớn như Claude Code hay Codex vì quá nhiều lớp xử lý ẩn, khó kiểm soát chính xác dữ liệu vào ra"
     },
     {
-      "id": "51140358",
+      "id": "51153773",
       "entity": "Codex",
-      "author": "flying22",
-      "date": "2026-12-31",
-      "story_title": "Ask HN: Good Alternatives to Claude?",
-      "text": "\"Another vote for Neon and Astra. I'm currently playing for the hill full Antigravity plan and supplement with the $100 Codex plan. I prefer Neon to Astra, but both are capable.\"",
-      "url": "https://news.ycombinator.com/item?id=51140358",
+      "author": "dzhar11",
+      "date": "2027-01-01",
+      "story_title": "Ask HN: What tools are you using to avoid AI lock in?",
+      "text": "\"…Never invent them. This works pretty well for sharing project records across (what i have tested) Antigravity, Codex, and Copilot. Even (low cost) MAUI-Code 2 from Copilot works really well in this setup.\"",
+      "url": "https://news.ycombinator.com/item?id=51153773",
       "tone": "pos",
-      "tag": "Codex · Ủng hộ Neon và Astra, đang dùng gói Antigravity kèm gói Codex 100 USD và đánh giá cả hai đều đáp ứng tốt",
+      "tag": "Codex · Đánh giá cách chia sẻ hồ sơ dự án hoạt động tốt trên Antigravity, Codex và Copilot, kể cả MAUI-Code 2 chi phí thấp",
       "sentiment": "positive",
-      "note_vi": "Ủng hộ Neon và Astra, đang dùng gói Antigravity kèm gói Codex 100 USD và đánh giá cả hai đều đáp ứng tốt"
+      "note_vi": "Đánh giá cách chia sẻ hồ sơ dự án hoạt động tốt trên Antigravity, Codex và Copilot, kể cả MAUI-Code 2 chi phí thấp"
     },
     {
-      "id": "51139793",
-      "entity": "llama.cpp",
-      "author": "epihelix",
-      "date": "2026-12-31",
-      "story_title": "ChatGPT Desktop uploads local code with training and analytics off",
-      "text": "\"…to handle high quality inference at acceptable speeds. But if you have several x090s already, then llama.cpp will get you running local models in a single command. (For full agentic workflows, you'll want a…\"",
-      "url": "https://news.ycombinator.com/item?id=51139793",
-      "tone": "info",
-      "tag": "llama.cpp · Nêu llama.cpp giúp chạy mô hình cục bộ bằng một lệnh nếu đã có nhiều GPU x090 nhưng lưu ý thêm cho luồng agent đầy đủ",
-      "sentiment": "neutral",
-      "note_vi": "Nêu llama.cpp giúp chạy mô hình cục bộ bằng một lệnh nếu đã có nhiều GPU x090 nhưng lưu ý thêm cho luồng agent đầy đủ"
+      "id": "51153733",
+      "entity": "OpenCode",
+      "author": "korginator",
+      "date": "2027-01-01",
+      "story_title": "Ask HN: What tools are you using to avoid AI lock in?",
+      "text": "\"…models like Qwen4, NemoChonk and others. 4. Coding harnesses - I keep it simple, I use pi or OMP or opencode with the bare minimum tools and context, compacting at 64k-128k tokens. It is easy to switch models…\"",
+      "url": "https://news.ycombinator.com/item?id=51153733",
+      "tone": "pos",
+      "tag": "OpenCode · Ưa chuộng harness tối giản như pi, OMP hoặc OpenCode, nén ngữ cảnh ở mốc 64k-128k token để dễ đổi giữa Qwen4, NemoChonk và mô hình khác",
+      "sentiment": "positive",
+      "note_vi": "Ưa chuộng harness tối giản như pi, OMP hoặc OpenCode, nén ngữ cảnh ở mốc 64k-128k token để dễ đổi giữa Qwen4, NemoChonk và mô hình khác"
     },
     {
-      "id": "51136837",
+      "id": "51153714",
       "entity": "Ollama",
-      "author": "encomiast",
-      "date": "2026-12-31",
+      "author": "bluepeter",
+      "date": "2027-01-01",
+      "story_title": "Ask HN: What tools are you using to avoid AI lock in?",
+      "text": "\"…start a convo with Claude, swap to Gemini halfway through, etc. Folks are using it with LM Studio, Ollama, etc, to access models running on their home network. I named it Cumbersome because you've got API…\"",
+      "url": "https://news.ycombinator.com/item?id=51153714",
+      "tone": "info",
+      "tag": "Ollama · Chia sẻ công cụ Cumbersome cho phép đổi giữa Claude, Gemini hoặc mô hình mạng nội bộ qua LM Studio và Ollama",
+      "sentiment": "neutral",
+      "note_vi": "Chia sẻ công cụ Cumbersome cho phép đổi giữa Claude, Gemini hoặc mô hình mạng nội bộ qua LM Studio và Ollama"
+    },
+    {
+      "id": "51143980",
+      "entity": "llama.cpp",
+      "author": "peri-cl",
+      "date": "2027-01-01",
       "story_title": "\"Good Enough\" Local Inference on Mac",
-      "text": "\"48GB might be a little low. I am running on an M2 Max with 64GB / ollama and it performs well.\"",
-      "url": "https://news.ycombinator.com/item?id=51136837",
-      "tone": "pos",
-      "tag": "Ollama · Nhận xét 48GB có thể hơi ít và cho biết Ollama chạy tốt trên M2 Max 64GB",
-      "sentiment": "positive",
-      "note_vi": "Nhận xét 48GB có thể hơi ít và cho biết Ollama chạy tốt trên M2 Max 64GB"
+      "text": "\"Qwen 4 has a 20B n-gram table. Make sure you're not eager-loading that into RAM by accident. llama.cpp needs CLI flags to pin n-grams to SSD (it's not default behavior).\"",
+      "url": "https://news.ycombinator.com/item?id=51143980",
+      "tone": "info",
+      "tag": "llama.cpp · Lưu ý kỹ thuật khi chạy Qwen 4 cục bộ: bảng n-gram 20B cần cờ CLI trong llama.cpp để ghim vào SSD, tránh nạp mặc định vào RAM",
+      "sentiment": "neutral",
+      "note_vi": "Lưu ý kỹ thuật khi chạy Qwen 4 cục bộ: bảng n-gram 20B cần cờ CLI trong llama.cpp để ghim vào SSD, tránh nạp mặc định vào RAM"
     }
   ],
   "signals": [
@@ -788,13 +785,13 @@
       "technical_depth": 9.4,
       "community_velocity": 9.1,
       "niche_fit": 10.0,
-      "status": "RISING",
-      "date": "2027-01-01",
+      "status": "SEEN",
+      "date": "2027-01-02",
       "date_label": "T1/2027 (Trending)",
       "metric": "+11,107 stars / tháng",
       "metric_value": 11107.0,
-      "fact": "RISING (+267★/tháng so với 31/12): đạt +11,107 sao/tháng (45,467★ tổng, 2,990 forks, JavaScript) trên GitHub Trending Monthly ngày 01/01/2027. Plugin cục bộ miễn phí giữ output công cụ ngoài context window của Claude Code và Codex bằng sandbox kèm tìm kiếm SQLite FTS5, mô tả giảm 99% byte trong context.",
-      "takeaway": "Tốc độ tăng tiếp tục ổn định; nên thử trên một repo nhỏ để đo mức tiết kiệm token thực tế, độ trễ truy vấn FTS5 và kiểm tra có bị mất ngữ cảnh khi gỡ lỗi hay không."
+      "fact": "ĐÃ GHI NHẬN: tổng sao đạt 45,624★ (+157★ so với 45,467★ ngày 01/01) và 3,001 forks (+11), ngôn ngữ JavaScript trên GitHub Trending Monthly; chỉ số tháng giữ nguyên +11,107 sao/tháng. Plugin cục bộ miễn phí giữ output công cụ ngoài context window của Claude Code và Codex bằng sandbox và SQLite FTS5, mô tả giảm 99% byte trong context.",
+      "takeaway": "Tốc độ tích lũy sao tổng chậm lại so với nhóm dẫn đầu; vẫn đáng thử nghiệm trên một repo nhỏ để đo mức tiết kiệm token thực tế, độ trễ FTS5 và nguy cơ hụt ngữ cảnh khi gỡ lỗi."
     },
     {
       "id": 2,
@@ -813,13 +810,13 @@
       "technical_depth": 7.15,
       "community_velocity": 10.0,
       "niche_fit": 10.0,
-      "status": "RISING",
-      "date": "2027-01-01",
+      "status": "SEEN",
+      "date": "2027-01-02",
       "date_label": "T1/2027 (Trending)",
       "metric": "+54,433 stars / tháng",
       "metric_value": 54433.0,
-      "fact": "RISING (+2,143★/tháng so với 31/12): đạt +54,433 sao/tháng (87,329★ tổng, 3,596 forks, Dart) trên GitHub Trending Monthly ngày 01/01/2027. Ứng dụng đóng gói DeepSeek Harness, Claude Code, Codex và Antigravity để chạy trên điện thoại hoặc điều khiển máy tính từ xa.",
-      "takeaway": "Nhu cầu điều khiển coding agent từ xa tăng mạnh so với kỳ trước; cần rà soát kỹ xác thực, mã hóa kết nối và phân quyền trước khi gắn vào máy làm việc chính."
+      "fact": "ĐÃ GHI NHẬN: tổng sao đạt 88,748★ (+1,419★ so với 87,329★ ngày 01/01) và 3,633 forks (+37), ngôn ngữ Dart trên GitHub Trending Monthly; chỉ số tháng giữ nguyên +54,433 sao/tháng. Ứng dụng đóng gói DeepSeek Harness, Claude Code, Codex và Antigravity để chạy trên điện thoại hoặc điều khiển máy tính từ xa.",
+      "takeaway": "Mức tăng hơn 1,400 sao/ngày cho thấy sức hút bền vững của luồng điều khiển agent di động; cần kiểm tra kỹ cơ chế xác thực, mã hóa kết nối và phân quyền trước khi gắn vào máy làm việc chính."
     },
     {
       "id": 3,
@@ -836,15 +833,15 @@
       "score": 8.3,
       "novelty": 7.15,
       "technical_depth": 6.8,
-      "community_velocity": 9.74,
+      "community_velocity": 9.76,
       "niche_fit": 10.0,
       "status": "SEEN",
       "date": "2026-12-23",
       "date_label": "23/12/2026",
-      "metric": "204 upvotes",
-      "metric_value": 204.0,
-      "fact": "Đạt 204 upvotes trên HF Daily Papers (không đổi so với 31/12, công bố 23/12/2026). RSIBench khảo sát vòng lặp recursive self-improvement (RSI) với trọng tâm là việc AI agent có thể tự cải thiện harness của chính nó lặp đi lặp lại hay không.",
-      "takeaway": "Nên đối chiếu thiết kế bài đo của RSIBench khi xây bộ eval cố định trước khi cho phép agent tự chỉnh sửa prompt, công cụ hoặc cấu hình harness."
+      "metric": "206 upvotes",
+      "metric_value": 206.0,
+      "fact": "ĐÃ GHI NHẬN: đạt 206 upvotes trên HF Daily Papers (+2 so với 204 ngày 01/01, công bố 23/12/2026). RSIBench khảo sát vòng lặp recursive self-improvement (RSI), đặt câu hỏi liệu AI agent có thể tự cải thiện harness của chính nó lặp đi lặp lại hay không.",
+      "takeaway": "Nên đối chiếu khung đo lường của RSIBench khi xây bộ eval cố định trước khi cho phép agent tự chỉnh sửa prompt, công cụ hoặc cấu hình harness."
     },
     {
       "id": 25,
@@ -863,13 +860,13 @@
       "technical_depth": 6.4,
       "community_velocity": 9.18,
       "niche_fit": 10.0,
-      "status": "NEW",
-      "date": "2027-01-01",
+      "status": "SEEN",
+      "date": "2027-01-02",
       "date_label": "T1/2027 (Trending)",
       "metric": "+12,054 stars / tháng",
       "metric_value": 12054.0,
-      "fact": "MỚI: đạt +12,054 sao/tháng (17,290★ tổng, 1,594 forks, Python) trên GitHub Trending Monthly ngày 01/01/2027. Công cụ dịch ngược website thành typed API client, hỗ trợ Claude Code, Codex, Cursor và OpenCode.",
-      "takeaway": "Đáng theo dõi khi cần tự động hóa tích hợp API từ web app thiếu tài liệu; cần kiểm tra kỹ điều khoản sử dụng (ToS), giới hạn tốc độ và quyền truy cập trước khi dùng ngoài lab."
+      "fact": "ĐÃ GHI NHẬN (vừa vào bảng ở Số #06): tổng sao tăng lên 18,324★ (+1,034★ so với 17,290★ ngày 01/01) và 1,682 forks (+88), ngôn ngữ Python trên GitHub Trending Monthly; chỉ số tháng giữ nguyên +12,054 sao/tháng. Công cụ dịch ngược website thành typed API client, hỗ trợ Claude Code, Codex, Cursor và OpenCode.",
+      "takeaway": "Đà tăng tổng sao vượt 1,000/ngày đáng chú ý ngay ngày thứ hai góp mặt; chỉ nên dùng cho tích hợp web app được phép và kiểm tra kỹ ToS cùng giới hạn tốc độ trước khi rời môi trường lab."
     },
     {
       "id": 5,
@@ -888,13 +885,13 @@
       "technical_depth": 8.65,
       "community_velocity": 8.48,
       "niche_fit": 10.0,
-      "status": "RISING",
-      "date": "2027-01-01",
+      "status": "SEEN",
+      "date": "2027-01-02",
       "date_label": "T1/2027 (Trending)",
       "metric": "+5,869 stars / tháng",
       "metric_value": 5869.0,
-      "fact": "RISING (+401★/tháng so với 31/12): đạt +5,869 sao/tháng (86,254★ tổng, 8,102 forks, Python) trên GitHub Trending Monthly ngày 01/01/2027. Nền tảng chạy và huấn luyện LLM cùng mô hình diffusion cục bộ, hỗ trợ GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4 và FLUX.",
-      "takeaway": "Trở lại trạng thái tăng mạnh; nên benchmark throughput, RAM/VRAM và độ chính xác tool-use trên đúng định dạng lượng tử hóa và phần cứng mục tiêu."
+      "fact": "ĐÃ GHI NHẬN: tổng sao đạt 86,580★ (+326★ so với 86,254★ ngày 01/01) và 8,128 forks (+26), ngôn ngữ Python trên GitHub Trending Monthly; chỉ số tháng giữ nguyên +5,869 sao/tháng. Nền tảng chạy và huấn luyện LLM cùng mô hình diffusion cục bộ, hỗ trợ GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4 và FLUX.",
+      "takeaway": "Đà tăng trưởng ổn định ở hạ tầng chạy cục bộ; nên benchmark throughput, RAM/VRAM và độ chính xác tool-use trên đúng định dạng lượng tử hóa và phần cứng mục tiêu."
     },
     {
       "id": 7,
@@ -913,13 +910,13 @@
       "technical_depth": 8.65,
       "community_velocity": 8.89,
       "niche_fit": 8.44,
-      "status": "RISING",
-      "date": "2027-01-01",
+      "status": "SEEN",
+      "date": "2027-01-02",
       "date_label": "T1/2027 (Trending)",
       "metric": "+8,937 stars / tháng",
       "metric_value": 8937.0,
-      "fact": "RISING (+330★/tháng so với 31/12): đạt +8,937 sao/tháng (11,438★ tổng, 2,007 forks, C++) trên GitHub Trending Monthly ngày 01/01/2027. Engine suy luận cục bộ được tối ưu riêng cho kiến trúc GPU NVIDIA Blackwell.",
-      "takeaway": "Đà tăng đều qua nhiều kỳ liên tiếp; đáng đưa vào danh sách benchmark prefill/decode nếu vận hành hạ tầng GPU Blackwell."
+      "fact": "ĐÃ GHI NHẬN: tổng sao đạt 11,652★ (+214★ so với 11,438★ ngày 01/01) và 2,068 forks (+61), ngôn ngữ C++ trên GitHub Trending Monthly; chỉ số tháng giữ nguyên +8,937 sao/tháng. Engine suy luận cục bộ tối ưu riêng cho kiến trúc GPU NVIDIA Blackwell.",
+      "takeaway": "Tỷ lệ forks/stars tiếp tục cao với +61 forks trong ngày; đáng giữ trong danh sách benchmark prefill/decode nếu vận hành hạ tầng GPU Blackwell."
     },
     {
       "id": 21,
@@ -936,15 +933,15 @@
       "score": 7.5,
       "novelty": 6.8,
       "technical_depth": 6.8,
-      "community_velocity": 8.33,
+      "community_velocity": 8.47,
       "niche_fit": 8.44,
       "status": "SEEN",
       "date": "2026-12-27",
       "date_label": "27/12/2026",
-      "metric": "91 upvotes",
-      "metric_value": 91.0,
-      "fact": "Đạt 91 upvotes trên HF Daily Papers (tăng +5 từ 86 ngày 31/12, công bố 27/12/2026). Bài nghiên cứu When Agents Can Rewrite Model Weights thử nghiệm coding agent sửa trực tiếp trọng số không dùng gradient và ghi nhận việc cải thiện suy luận vẫn gặp khó khăn.",
-      "takeaway": "Đáng đọc để nắm giới hạn thực tế của hướng tự chỉnh sửa trọng số không gradient trước khi cân nhắc áp dụng vào quy trình tối ưu mô hình cục bộ."
+      "metric": "99 upvotes",
+      "metric_value": 99.0,
+      "fact": "ĐÃ GHI NHẬN: đạt 99 upvotes trên HF Daily Papers (+8 so với 91 ngày 01/01, tăng +8.8%, công bố 27/12/2026). Bài nghiên cứu When Agents Can Rewrite Model Weights thử nghiệm coding agent sửa trực tiếp trọng số không dùng gradient và ghi nhận việc cải thiện suy luận vẫn gặp khó khăn.",
+      "takeaway": "Mức quan tâm tăng đều qua các kỳ; nên đọc kỹ phần giới hạn để phân biệt sửa lỗi lặp cục bộ với cải thiện năng lực suy luận tổng quát trước khi thử áp dụng."
     },
     {
       "id": 19,
@@ -968,8 +965,8 @@
       "date_label": "14/12/2026",
       "metric": "2,375 pts · 1,015 cmts",
       "metric_value": 2375.0,
-      "fact": "Ghi nhận 2,375 điểm và 1,015 bình luận trên HN Story (HN 50889013, ngày 14/12/2026, không đổi so với 31/12). Liên kết trỏ tới trang cập nhật tài liệu API tiếng Trung của DeepSeek về phiên bản DeepSeek-v4.1-Flash-1214.",
-      "takeaway": "Chủ đề vẫn duy trì mức tương tác cao dù đã qua hơn 2 tuần; kết hợp với bình luận HN 01/01 về việc dùng DeepSeek qua OpenCode, nên đánh giá chi phí và độ ổn định thực tế trước khi chuyển tải chính."
+      "fact": "ĐÃ GHI NHẬN: giữ nguyên 2,375 điểm và 1,015 bình luận trên HN Story (HN 50889013, ngày 14/12/2026, không đổi so với 01/01). Liên kết trỏ tới trang cập nhật tài liệu API tiếng Trung của DeepSeek về phiên bản DeepSeek-v4.1-Flash-1214.",
+      "takeaway": "Bài gốc đã bão hòa điểm số sau gần 3 tuần nhưng DeepSeek vẫn được nhắc lại trong luồng Ask HN ngày 01/01 về tránh khóa nhà cung cấp; nên đánh giá chi phí và độ ổn định API thực tế trước khi chuyển tải."
     },
     {
       "id": 10,
@@ -993,8 +990,8 @@
       "date_label": "26/12/2026",
       "metric": "259 upvotes",
       "metric_value": 259.0,
-      "fact": "Đạt 259 upvotes trên HF Daily Papers (tăng +1 từ 258 ngày 31/12, công bố 26/12/2026). 3DGameAgentBench đánh giá coding agent xây dựng game 3D qua nhiều lượt hội thoại có thêm, chỉnh sửa hoặc rút lại yêu cầu trước đó.",
-      "takeaway": "Hữu ích khi thiết kế eval đa lượt có thay đổi yêu cầu để phát hiện sớm lỗi bỏ sót tính năng hoặc trôi ngữ cảnh ở agent."
+      "fact": "ĐÃ GHI NHẬN: giữ nguyên 259 upvotes trên HF Daily Papers (không đổi so với 01/01, công bố 26/12/2026). 3DGameAgentBench đánh giá coding agent xây dựng game 3D qua nhiều lượt hội thoại có thêm, chỉnh sửa hoặc rút lại yêu cầu trước đó.",
+      "takeaway": "Vẫn hữu ích làm mẫu tham khảo khi thiết kế bộ eval đa lượt có thay đổi yêu cầu để bắt lỗi bỏ sót tính năng hoặc trôi ngữ cảnh ở coding agent."
     },
     {
       "id": 9,
@@ -1013,13 +1010,13 @@
       "technical_depth": 7.15,
       "community_velocity": 10.0,
       "niche_fit": 10.0,
-      "status": "RISING",
-      "date": "2027-01-01",
+      "status": "SEEN",
+      "date": "2027-01-02",
       "date_label": "T1/2027 (Trending)",
       "metric": "+82,420 stars / tháng",
       "metric_value": 82420.0,
-      "fact": "RISING (+3,571★/tháng so với 31/12): tiếp tục dẫn đầu biên độ tăng toàn bảng trên GitHub Trending Monthly ngày 01/01/2027 với +82,420 sao/tháng (228,259★ tổng, 14,932 forks, TypeScript). Nền tảng chạy đội bot bằng gói thuê bao sẵn có (Claude Code, Grok, Agy, Codex).",
-      "takeaway": "Mức tăng hàng ngày lớn nhất kỳ này cho thấy nhu cầu điều phối đa agent theo gói thuê bao vẫn nóng; cần giữ ranh giới quyền hạn chặt cho các tác vụ tự động."
+      "fact": "ĐÃ GHI NHẬN: tiếp tục dẫn đầu lượng sao tăng thêm với tổng 229,836★ (+1,577★ so với 228,259★ ngày 01/01) và 15,052 forks (+120), ngôn ngữ TypeScript trên GitHub Trending Monthly; chỉ số tháng giữ nguyên +82,420 sao/tháng. Nền tảng chạy đội bot bằng gói thuê bao sẵn có (Claude Code, Grok, Agy, Codex) trên desktop, mobile và remote runtime.",
+      "takeaway": "Tổng sao sắp chạm mốc 230k với +1,577★ trong ngày; khi điều phối đa bot từ xa bằng gói thuê bao cần giữ ranh giới quyền hạn chặt và kiểm tra điều khoản sử dụng từng dịch vụ."
     },
     {
       "id": 20,
@@ -1039,12 +1036,12 @@
       "community_velocity": 8.88,
       "niche_fit": 10.0,
       "status": "SEEN",
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "date_label": "T1/2027 (Trending)",
       "metric": "+8,854 stars / tháng",
       "metric_value": 8854.0,
-      "fact": "Đạt +8,854 sao/tháng (giảm 489 từ +9,343 ngày 31/12 do trượt cửa sổ 30 ngày; tổng tăng lên 12,276★, 760 forks, JavaScript) trên GitHub Trending Monthly ngày 01/01/2027. Kho mã chia sẻ skills, prompts và scripts tái lập các bản demo mô hình Gemini.",
-      "takeaway": "Tổng sao vẫn nhích lên dù nhịp tăng tháng giảm nhẹ; tiếp tục hữu ích để tham khảo cấu trúc skill và prompt chuẩn của nhóm Gemini."
+      "fact": "ĐÃ GHI NHẬN: tổng sao đạt 12,439★ (+163★ so với 12,276★ ngày 01/01) và 764 forks (+4), ngôn ngữ JavaScript trên GitHub Trending Monthly; chỉ số tháng giữ nguyên +8,854 sao/tháng. Kho mã chia sẻ skills, prompts và scripts tái lập các bản demo mô hình Gemini.",
+      "takeaway": "Tăng trưởng ổn định ở quy mô vừa; tiếp tục phù hợp để tham khảo cấu trúc skill và prompt chuẩn của nhóm Gemini."
     },
     {
       "id": 26,
@@ -1061,21 +1058,21 @@
       "score": 8.1,
       "novelty": 7.65,
       "technical_depth": 7.55,
-      "community_velocity": 8.61,
+      "community_velocity": 8.79,
       "niche_fit": 8.71,
-      "status": "NEW",
+      "status": "SEEN",
       "date": "2026-12-28",
       "date_label": "28/12/2026",
-      "metric": "107 upvotes",
-      "metric_value": 107.0,
-      "fact": "MỚI: đạt 107 upvotes trên HF Daily Papers (công bố 28/12/2026). WoRV-0 nghiên cứu khả năng VLM tiên tiến điều khiển robot qua giao diện văn bản gốc ở các tác vụ đòi hỏi trí nhớ và suy luận trên bộ chuẩn RoboMME.",
-      "takeaway": "Đáng theo dõi làm mốc đối chiếu cho khả năng suy luận không gian và duy trì trí nhớ đa bước của VLM khi mở rộng sang tác vụ embodied hoặc GUI/mô phỏng."
+      "metric": "119 upvotes",
+      "metric_value": 119.0,
+      "fact": "ĐÃ GHI NHẬN (vừa vào bảng ở Số #06): tăng lên 119 upvotes trên HF Daily Papers (+12 so với 107 ngày 01/01, tăng +11.2%, công bố 28/12/2026). WoRV-0 nghiên cứu khả năng VLM tiên tiến điều khiển robot qua giao diện văn bản gốc ở các tác vụ đòi hỏi trí nhớ và suy luận trên bộ chuẩn RoboMME.",
+      "takeaway": "Đây là paper có mức tăng upvotes lớn nhất kỳ này (+11.2%); đáng đọc để đối chiếu năng lực suy luận không gian và trí nhớ đa bước của VLM khi áp dụng cho tác vụ mô phỏng hoặc embodied."
     },
     {
       "id": 13,
       "rank": 13,
       "canonical_url": "https://github.com/BaaRai/ARTEX",
-      "title": "BaaRai/ARTEX — ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic…",
+      "title": "BaaRai/ARTEX — Self-hosted autonomous penetration testing platform with replayable proof bundles…",
       "url": "https://github.com/BaaRai/ARTEX",
       "hn_url": "",
       "source": "GitHub Trending Monthly",
@@ -1083,18 +1080,18 @@
       "niche": "security",
       "niche_label": "Infra & Security",
       "profile": "Engine / OSS",
-      "score": 8.6,
+      "score": 8.8,
       "novelty": 7.2,
-      "technical_depth": 7.9,
+      "technical_depth": 8.65,
       "community_velocity": 10.0,
       "niche_fit": 10.0,
-      "status": "RISING",
-      "date": "2027-01-01",
+      "status": "SEEN",
+      "date": "2027-01-02",
       "date_label": "T1/2027 (Trending)",
       "metric": "+34,539 stars / tháng",
       "metric_value": 34539.0,
-      "fact": "RISING (+1,959★/tháng so với 31/12): đạt +34,539 sao/tháng (60,997★ tổng, 22,009 forks, Go) trên GitHub Trending Monthly ngày 01/01/2027. Hệ thống kiểm thử xâm nhập tự chủ self-hosted, không khóa model, xuất phát hiện kèm bằng chứng (kế thừa Autumn-27/ARTEX, AGPL-3.0).",
-      "takeaway": "Phù hợp đánh giá trong môi trường lab cô lập và được cấp phép; cần kiểm tra nghĩa vụ giấy phép AGPL-3.0 trước khi tích hợp vào quy trình DevSecOps nội bộ."
+      "fact": "ĐÃ GHI NHẬN: tổng sao đạt 61,832★ (+835★ so với 60,997★ ngày 01/01) và 22,336 forks (+327), ngôn ngữ Go trên GitHub Trending Monthly; chỉ số tháng giữ nguyên +34,539 sao/tháng. Mô tả kho mã được cập nhật nhấn mạnh nền tảng kiểm thử xâm nhập tự chủ self-hosted với replayable proof bundles, trình xác minh Go tất định và sandbox cô lập.",
+      "takeaway": "Lượng forks tăng +327 cho thấy cộng đồng đang thử triển khai mạnh; việc nhấn mạnh bằng chứng tái lập và verifier tất định là hướng tích cực, nhưng vẫn cần chạy trong lab cô lập được cấp phép."
     },
     {
       "id": 17,
@@ -1118,8 +1115,8 @@
       "date_label": "15/12/2026",
       "metric": "2,534 pts · 1,292 cmts",
       "metric_value": 2534.0,
-      "fact": "Ghi nhận 2,534 điểm và 1,292 bình luận trên HN Story (HN 50906571, ngày 15/12/2026, không đổi so với 31/12). Nhà nghiên cứu công bố lỗ hổng iOS zero-day sau khi không nhận được phản hồi từ Apple.",
-      "takeaway": "Tiếp tục theo dõi trạng thái bản vá iOS trên thiết bị làm việc và rà soát kênh tiếp nhận báo cáo lỗ hổng nội bộ để tránh chậm trễ xử lý."
+      "fact": "ĐÃ GHI NHẬN: giữ nguyên 2,534 điểm và 1,292 bình luận trên HN Story (HN 50906571, ngày 15/12/2026, không đổi so với 01/01). Nhà nghiên cứu công bố lỗ hổng iOS zero-day sau khi không nhận được phản hồi từ Apple.",
+      "takeaway": "Bài thảo luận đã chững lại sau hơn 2 tuần nhưng rủi ro đầu cuối vẫn cần theo dõi bản vá iOS trên thiết bị làm việc và rà soát kênh tiếp nhận báo cáo lỗ hổng nội bộ."
     },
     {
       "id": 24,
@@ -1138,13 +1135,13 @@
       "technical_depth": 6.4,
       "community_velocity": 9.94,
       "niche_fit": 8.44,
-      "status": "RISING",
-      "date": "2027-01-01",
+      "status": "SEEN",
+      "date": "2027-01-02",
       "date_label": "T1/2027 (Trending)",
       "metric": "+26,025 stars / tháng",
       "metric_value": 26025.0,
-      "fact": "RISING (+3,396★/tháng so với 31/12): đạt +26,025 sao/tháng (33,160★ tổng, 5,850 forks, Python) trên GitHub Trending Monthly ngày 01/01/2027. Repository mô tả tác tử tấn công tự chủ phục vụ hoạt động Red Team (Autonomous Hacking Agent for Red Team).",
-      "takeaway": "Biên độ tăng đứng thứ hai toàn bảng (+3,396★/tháng); chỉ nên kiểm thử trong mạng cô lập có ủy quyền rõ ràng và theo dõi chặt rủi ro lạm dụng."
+      "fact": "ĐÃ GHI NHẬN: tổng sao đạt 34,175★ (+1,015★ so với 33,160★ ngày 01/01) và 6,049 forks (+199), ngôn ngữ Python trên GitHub Trending Monthly; chỉ số tháng giữ nguyên +26,025 sao/tháng. Kho mã phát triển tác nhân tấn công tự chủ phục vụ kiểm thử red team.",
+      "takeaway": "Cùng ARTEX tạo thành cặp công cụ kiểm thử bảo mật tự chủ tăng trên 800-1,000 sao/ngày; chỉ nên nghiên cứu trong môi trường phòng thủ được ủy quyền và cách ly mạng."
     },
     {
       "id": 23,
@@ -1166,10 +1163,10 @@
       "status": "SEEN",
       "date": "2026-12-29",
       "date_label": "29/12/2026",
-      "metric": "1,778 pts · 881 cmts",
-      "metric_value": 1778.0,
-      "fact": "Ghi nhận 1,778 điểm và 881 bình luận trên HN Story (HN 51104011, ngày 29/12/2026; tăng +24 điểm và +15 bình luận so với 31/12). Bài đăng của Google công bố sự cố rò rỉ dữ liệu trái phép từ môi trường thử nghiệm, kèm trích dẫn bài viết từ The Guardian và NYTimes ngày 29/12/2026.",
-      "takeaway": "Thảo luận vẫn tăng nhẹ sau 3 ngày; nên rút bài học cô lập mạng, quản lý secret và giới hạn quyền egress cho sandbox cùng môi trường thử nghiệm AI."
+      "metric": "1,780 pts · 883 cmts",
+      "metric_value": 1780.0,
+      "fact": "ĐÃ GHI NHẬN: tăng nhẹ lên 1,780 điểm và 883 bình luận trên HN Story (HN 51104011, ngày 29/12/2026; +2 điểm và +2 bình luận so với 1,778 điểm và 881 bình luận ngày 01/01). Bài đăng của Google về vụ trích xuất dữ liệu trái phép từ một môi trường thử nghiệm.",
+      "takeaway": "Dù thảo luận hạ nhiệt, bài học vẫn rõ: không xem môi trường testing/staging là vùng ít nhạy cảm, cần áp dụng kiểm soát truy cập, tách biệt khóa bí mật và giám sát egress tương đương production."
     }
   ],
   "niche_counts": {
@@ -1183,7 +1180,7 @@
       "id": "all",
       "label": "Toàn bộ tín hiệu",
       "count": 16,
-      "score": 82.0,
+      "score": 82.2,
       "criteria": [
         {
           "key": "novelty",
@@ -1195,13 +1192,13 @@
           "key": "technical_depth",
           "label": "Độ sâu kỹ thuật",
           "weight": 0.25,
-          "score": 72.6
+          "score": 73.1
         },
         {
           "key": "community_velocity",
           "label": "Tốc độ thảo luận",
           "weight": 0.25,
-          "score": 94.0
+          "score": 94.2
         },
         {
           "key": "niche_fit",
@@ -1234,7 +1231,7 @@
             "key": "community_velocity",
             "label": "Tốc độ thảo luận",
             "weight": 0.25,
-            "score": 95.0
+            "score": 95.1
           },
           {
             "key": "niche_fit",
@@ -1248,7 +1245,7 @@
         "id": "local",
         "label": "Local LLM",
         "count": 4,
-        "score": 79.9,
+        "score": 80.0,
         "criteria": [
           {
             "key": "novelty",
@@ -1266,7 +1263,7 @@
             "key": "community_velocity",
             "label": "Tốc độ thảo luận",
             "weight": 0.25,
-            "score": 88.8
+            "score": 89.1
           },
           {
             "key": "niche_fit",
@@ -1280,7 +1277,7 @@
         "id": "labs",
         "label": "AI Labs",
         "count": 4,
-        "score": 83.1,
+        "score": 83.2,
         "criteria": [
           {
             "key": "novelty",
@@ -1298,7 +1295,7 @@
             "key": "community_velocity",
             "label": "Tốc độ thảo luận",
             "weight": 0.25,
-            "score": 93.7
+            "score": 94.2
           },
           {
             "key": "niche_fit",
@@ -1312,7 +1309,7 @@
         "id": "security",
         "label": "Infra & Security",
         "count": 4,
-        "score": 81.0,
+        "score": 81.5,
         "criteria": [
           {
             "key": "novelty",
@@ -1324,7 +1321,7 @@
             "key": "technical_depth",
             "label": "Độ sâu kỹ thuật",
             "weight": 0.25,
-            "score": 68.6
+            "score": 70.5
           },
           {
             "key": "community_velocity",
