@@ -1,5 +1,12 @@
 [
   {
+    "date": "2027-01-01",
+    "run_id": 6,
+    "signal_count": 16,
+    "new_count": 2,
+    "path": "./data/issues/2027-01-01.json"
+  },
+  {
     "date": "2026-12-31",
     "run_id": 5,
     "signal_count": 16,

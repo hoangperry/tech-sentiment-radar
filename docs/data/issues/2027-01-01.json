@@ -1,0 +1,1345 @@
+{
+  "run_id": 6,
+  "issue_number": 6,
+  "run_date": "2027-01-01",
+  "run_date_vi": "01/01/2027",
+  "generated_at": "2027-01-01T00:02:07Z",
+  "enriched_by": "Antigravity (AGY)",
+  "summary_vi": "Bản tin 01/01/2027 tổng hợp 16 tín hiệu (2 MỚI, 7 TĂNG MẠNH, 7 ĐÃ GHI NHẬN) từ 5 nguồn ổn định và 1 nguồn giảm cấp (hn_volumes thiếu 2 truy vấn Anthropic W1/W2 do timeout). Hai mục MỚI là kalil0321/reverse-api-engineer và WoRV-0; các repo tăng mạnh nhất gồm stablyai/orca, Decepticon, dsh-Go và ARTEX. HN 31/12-01/01 bàn về giấy phép Opus 5.5, bảo mật Claude Code, giải pháp thay Claude, preprint OpenAI và suy luận cục bộ.",
+  "window_start": "2026-12-07",
+  "window_end": "2027-01-01",
+  "window_label": "07/12/2026–01/01/2027",
+  "w4_elapsed_days": 4.0,
+  "windows": [
+    {
+      "label": "W1",
+      "start": "2026-12-07",
+      "end": "2026-12-14",
+      "elapsed_days": 7.0
+    },
+    {
+      "label": "W2",
+      "start": "2026-12-14",
+      "end": "2026-12-21",
+      "elapsed_days": 7.0
+    },
+    {
+      "label": "W3",
+      "start": "2026-12-21",
+      "end": "2026-12-28",
+      "elapsed_days": 7.0
+    },
+    {
+      "label": "W4",
+      "start": "2026-12-28",
+      "end": "2027-01-01",
+      "elapsed_days": 4.0
+    }
+  ],
+  "warnings": [
+    "HN volume query failed for Anthropic (W1): TimeoutError: The read operation timed out",
+    "HN volume query failed for Anthropic (W2): TimeoutError: The read operation timed out"
+  ],
+  "source_health": [
+    {
+      "id": "hn_volumes",
+      "label": "HN Volume (Algolia)",
+      "status": "degraded",
+      "count": 58,
+      "warning": "HN volume query failed for Anthropic (W1): TimeoutError: The read operation timed out"
+    },
+    {
+      "id": "hn_stories",
+      "label": "HN Top Stories",
+      "status": "ok",
+      "count": 3,
+      "warning": null
+    },
+    {
+      "id": "hn_comments",
+      "label": "HN Verbatim Comments",
+      "status": "ok",
+      "count": 8,
+      "warning": null
+    },
+    {
+      "id": "github_trending",
+      "label": "GitHub Trending",
+      "status": "ok",
+      "count": 9,
+      "warning": null
+    },
+    {
+      "id": "hf_papers",
+      "label": "HF Daily Papers",
+      "status": "ok",
+      "count": 4,
+      "warning": null
+    },
+    {
+      "id": "hn_sentiment",
+      "label": "hn-lab-sentiment",
+      "status": "ok",
+      "count": 137,
+      "warning": null
+    }
+  ],
+  "kpis": [
+    {
+      "id": "lab-low",
+      "label": "Anthropic Lab Net",
+      "sub": "hn-lab-sentiment · T12/2026",
+      "value": "−35",
+      "delta": "▼ −12 vs T11",
+      "tone": "neg",
+      "chartLabel": "Nhịp volume HN W1–W4 (không phải net)",
+      "foot": "Volume: 0·0·3,189·1,933* (+100.0%)",
+      "series": [
+        0,
+        0,
+        3189,
+        1933
+      ],
+      "color": "var(--radar-neg)"
+    },
+    {
+      "id": "lab-breakout",
+      "label": "Mistral Momentum",
+      "sub": "hn-lab-sentiment · T12/2026",
+      "value": "+1",
+      "delta": "▲ +7 vs T11",
+      "tone": "pos",
+      "chartLabel": "Nhịp volume HN W1–W4 (không phải net)",
+      "foot": "Volume: 41·185·400·132* (+135.4%)",
+      "series": [
+        41,
+        185,
+        400,
+        132
+      ],
+      "color": "var(--radar-pos)"
+    },
+    {
+      "id": "tool-mindshare",
+      "label": "Ollama Mindshare",
+      "sub": "HN exact-match · 4 tuần",
+      "value": "111",
+      "delta": "▲ +100.0% nửa sau",
+      "tone": "pos",
+      "chartLabel": "Nhịp volume HN W1–W4",
+      "foot": "W1→W4*: 17·20·56·18",
+      "series": [
+        17,
+        20,
+        56,
+        18
+      ],
+      "color": "var(--chart-1, var(--radar-chart-1))"
+    },
+    {
+      "id": "top-oss",
+      "label": "Top OSS Trending",
+      "sub": "stablyai/orca · GH Trending",
+      "value": "+82.4k",
+      "delta": "▲ stars / kỳ",
+      "tone": "warn",
+      "chartLabel": "So sánh stars tăng (GH Trending)",
+      "foot": "228,259★ tổng · 14,932 forks · TypeScript",
+      "bars": [
+        {
+          "name": "orca",
+          "val": 82420,
+          "max": 82420,
+          "label": "82.4k"
+        },
+        {
+          "name": "dsh-Go",
+          "val": 54433,
+          "max": 82420,
+          "label": "54.4k"
+        }
+      ]
+    }
+  ],
+  "lab_months": {
+    "prev": "2026-11",
+    "curr": "2026-12",
+    "prev_label": "T11",
+    "curr_label": "T12",
+    "curr_full": "T12/2026",
+    "updated": "2026-12-29"
+  },
+  "lab_sentiment": [
+    {
+      "name": "DeepSeek",
+      "prev": 2,
+      "curr": 3,
+      "delta": 1,
+      "vol": "1,883",
+      "deltaVol": "+5.8%",
+      "series": [
+        283,
+        632,
+        713,
+        255
+      ]
+    },
+    {
+      "name": "Mistral",
+      "prev": -6,
+      "curr": 1,
+      "delta": 7,
+      "vol": "758",
+      "deltaVol": "+135.4%",
+      "series": [
+        41,
+        185,
+        400,
+        132
+      ]
+    },
+    {
+      "name": "Qwen",
+      "prev": -2,
+      "curr": -2,
+      "delta": 0,
+      "vol": "719",
+      "deltaVol": "−14.7%",
+      "series": [
+        229,
+        159,
+        235,
+        96
+      ]
+    },
+    {
+      "name": "Kimi / GLM / MiniMax",
+      "prev": -7,
+      "curr": -6,
+      "delta": 1,
+      "vol": "—",
+      "deltaVol": "nhóm",
+      "series": null
+    },
+    {
+      "name": "Meta (AI)",
+      "prev": -9,
+      "curr": -9,
+      "delta": 0,
+      "vol": "—",
+      "deltaVol": "nhóm",
+      "series": null
+    },
+    {
+      "name": "Google / Gemini",
+      "prev": -17,
+      "curr": -14,
+      "delta": 3,
+      "vol": "1,745",
+      "deltaVol": "−27.7%",
+      "series": [
+        325,
+        688,
+        509,
+        223
+      ]
+    },
+    {
+      "name": "xAI",
+      "prev": -18,
+      "curr": -16,
+      "delta": 2,
+      "vol": "—",
+      "deltaVol": "nhóm",
+      "series": null
+    },
+    {
+      "name": "OpenAI",
+      "prev": -29,
+      "curr": -34,
+      "delta": -5,
+      "vol": "3,662",
+      "deltaVol": "+6.1%",
+      "series": [
+        816,
+        961,
+        1302,
+        583
+      ]
+    },
+    {
+      "name": "Anthropic",
+      "prev": -23,
+      "curr": -35,
+      "delta": -12,
+      "vol": "5,122",
+      "deltaVol": "+100.0%",
+      "series": [
+        0,
+        0,
+        3189,
+        1933
+      ]
+    }
+  ],
+  "model_decay": [
+    {
+      "model": "Kimi K3",
+      "launch": 44,
+      "latest": 81,
+      "delta": 37,
+      "ratings": 504,
+      "note": "2026-07-16"
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "launch": 25,
+      "latest": 79,
+      "delta": 54,
+      "ratings": 142,
+      "note": "2026-11-04"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "launch": 16,
+      "latest": 43,
+      "delta": 27,
+      "ratings": 272,
+      "note": "2026-10-28"
+    },
+    {
+      "model": "Qwen4",
+      "launch": 59,
+      "latest": 41,
+      "delta": -18,
+      "ratings": 506,
+      "note": "2026-11-16"
+    },
+    {
+      "model": "GLM-5.1",
+      "launch": 68,
+      "latest": 35,
+      "delta": -33,
+      "ratings": 267,
+      "note": "2026-04-07"
+    },
+    {
+      "model": "GLM-5.2",
+      "launch": 50,
+      "latest": 28,
+      "delta": -22,
+      "ratings": 617,
+      "note": "2026-06-22"
+    },
+    {
+      "model": "GPT-5.6 Sol",
+      "launch": 35,
+      "latest": 10,
+      "delta": -25,
+      "ratings": 738,
+      "note": "2026-06-26"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "launch": 34,
+      "latest": 9,
+      "delta": -25,
+      "ratings": 366,
+      "note": "2026-09-22"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "launch": 35,
+      "latest": 9,
+      "delta": -26,
+      "ratings": 777,
+      "note": "2026-09-03"
+    },
+    {
+      "model": "Fable 5.2",
+      "launch": 14,
+      "latest": -11,
+      "delta": -25,
+      "ratings": 817,
+      "note": "2026-11-09"
+    },
+    {
+      "model": "Opus 5.5",
+      "launch": 49,
+      "latest": -11,
+      "delta": -60,
+      "ratings": 2056,
+      "note": "2026-09-22"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "launch": 30,
+      "latest": -15,
+      "delta": -45,
+      "ratings": 156,
+      "note": "2026-09-29"
+    }
+  ],
+  "launch_45d": [
+    {
+      "model": "Claude Opus 5.6",
+      "release_date": "2026-12-21",
+      "net": -14,
+      "delta": -69,
+      "ratings": 300,
+      "neg_pct": 52,
+      "pos_pct": 38
+    },
+    {
+      "model": "Meta Muse Glimmer 1.5",
+      "release_date": "2026-12-18",
+      "net": 66,
+      "delta": -2,
+      "ratings": 93,
+      "neg_pct": 10,
+      "pos_pct": 75
+    },
+    {
+      "model": "Gemini Helium",
+      "release_date": "2026-12-18",
+      "net": 65,
+      "delta": 22,
+      "ratings": 52,
+      "neg_pct": 14,
+      "pos_pct": 79
+    },
+    {
+      "model": "Mistral 5",
+      "release_date": "2026-12-17",
+      "net": 67,
+      "delta": null,
+      "ratings": 127,
+      "neg_pct": 11,
+      "pos_pct": 78
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1214",
+      "release_date": "2026-12-14",
+      "net": 72,
+      "delta": 20,
+      "ratings": 195,
+      "neg_pct": 8,
+      "pos_pct": 81
+    },
+    {
+      "model": "GPT-6.3 Astra",
+      "release_date": "2026-12-11",
+      "net": 43,
+      "delta": 45,
+      "ratings": 463,
+      "neg_pct": 22,
+      "pos_pct": 65
+    }
+  ],
+  "insight_note": "Mention \"Anthropic\" biến động +100.0% (5,122 comments 4 tuần) với net sentiment −23 → −35, trong khi mention \"Claude\" biến động +19.2% (8,160 comments). Cần tách biệt phản ứng về chính sách/niềm tin hãng với đánh giá năng lực sản phẩm lõi.",
+  "entity_volumes": [
+    {
+      "entity": "Claude",
+      "group": "labs",
+      "group_label": "AI Labs",
+      "w": [
+        1850,
+        1872,
+        2769,
+        1669
+      ],
+      "total": 8160,
+      "pct": "+19.2%",
+      "pct_val": 19.2,
+      "tone": "info"
+    },
+    {
+      "entity": "Anthropic",
+      "group": "labs",
+      "group_label": "AI Labs",
+      "w": [
+        0,
+        0,
+        3189,
+        1933
+      ],
+      "total": 5122,
+      "pct": "+100.0%",
+      "pct_val": 100.0,
+      "tone": "pos"
+    },
+    {
+      "entity": "OpenAI",
+      "group": "labs",
+      "group_label": "AI Labs",
+      "w": [
+        816,
+        961,
+        1302,
+        583
+      ],
+      "total": 3662,
+      "pct": "+6.1%",
+      "pct_val": 6.1,
+      "tone": "info"
+    },
+    {
+      "entity": "DeepSeek",
+      "group": "labs",
+      "group_label": "AI Labs",
+      "w": [
+        283,
+        632,
+        713,
+        255
+      ],
+      "total": 1883,
+      "pct": "+5.8%",
+      "pct_val": 5.8,
+      "tone": "info"
+    },
+    {
+      "entity": "Gemini",
+      "group": "labs",
+      "group_label": "AI Labs",
+      "w": [
+        325,
+        688,
+        509,
+        223
+      ],
+      "total": 1745,
+      "pct": "−27.7%",
+      "pct_val": -27.7,
+      "tone": "neg"
+    },
+    {
+      "entity": "Mistral",
+      "group": "labs",
+      "group_label": "AI Labs",
+      "w": [
+        41,
+        185,
+        400,
+        132
+      ],
+      "total": 758,
+      "pct": "+135.4%",
+      "pct_val": 135.4,
+      "tone": "pos"
+    },
+    {
+      "entity": "Qwen",
+      "group": "labs",
+      "group_label": "AI Labs",
+      "w": [
+        229,
+        159,
+        235,
+        96
+      ],
+      "total": 719,
+      "pct": "−14.7%",
+      "pct_val": -14.7,
+      "tone": "neg"
+    },
+    {
+      "entity": "Claude Code",
+      "group": "agents",
+      "group_label": "Coding Agents",
+      "w": [
+        263,
+        215,
+        417,
+        225
+      ],
+      "total": 1120,
+      "pct": "+34.3%",
+      "pct_val": 34.3,
+      "tone": "pos"
+    },
+    {
+      "entity": "Codex",
+      "group": "agents",
+      "group_label": "Coding Agents",
+      "w": [
+        253,
+        234,
+        362,
+        181
+      ],
+      "total": 1030,
+      "pct": "+11.5%",
+      "pct_val": 11.5,
+      "tone": "info"
+    },
+    {
+      "entity": "OpenCode",
+      "group": "agents",
+      "group_label": "Coding Agents",
+      "w": [
+        102,
+        155,
+        277,
+        70
+      ],
+      "total": 604,
+      "pct": "+35.0%",
+      "pct_val": 35.0,
+      "tone": "pos"
+    },
+    {
+      "entity": "Cursor",
+      "group": "agents",
+      "group_label": "Coding Agents",
+      "w": [
+        61,
+        65,
+        66,
+        50
+      ],
+      "total": 242,
+      "pct": "−7.9%",
+      "pct_val": -7.9,
+      "tone": "info"
+    },
+    {
+      "entity": "llama.cpp",
+      "group": "local",
+      "group_label": "Local Engines",
+      "w": [
+        26,
+        71,
+        65,
+        20
+      ],
+      "total": 182,
+      "pct": "−12.4%",
+      "pct_val": -12.4,
+      "tone": "neg"
+    },
+    {
+      "entity": "Ollama",
+      "group": "local",
+      "group_label": "Local Engines",
+      "w": [
+        17,
+        20,
+        56,
+        18
+      ],
+      "total": 111,
+      "pct": "+100.0%",
+      "pct_val": 100.0,
+      "tone": "pos"
+    },
+    {
+      "entity": "vLLM",
+      "group": "local",
+      "group_label": "Local Engines",
+      "w": [
+        19,
+        23,
+        37,
+        7
+      ],
+      "total": 86,
+      "pct": "+4.8%",
+      "pct_val": 4.8,
+      "tone": "info"
+    },
+    {
+      "entity": "MLX",
+      "group": "local",
+      "group_label": "Local Engines",
+      "w": [
+        10,
+        10,
+        24,
+        9
+      ],
+      "total": 53,
+      "pct": "+65.0%",
+      "pct_val": 65.0,
+      "tone": "pos"
+    }
+  ],
+  "comments": [
+    {
+      "id": "51140524",
+      "entity": "Anthropic",
+      "author": "blaaarg123",
+      "date": "2027-01-01",
+      "story_title": "Tattle HN: Opus 5.5 is aggressivly checking licenses",
+      "text": "\"> Like, I think it is good to call stuff out. But every time I come to HN lately there is at least one anti-Anthropic thing on the front page. there has been anti anthropic calls for months now. It really…\"",
+      "url": "https://news.ycombinator.com/item?id=51140524",
+      "tone": "info",
+      "tag": "Anthropic · Ghi nhận tình trạng xuất hiện liên tục các bài chỉ trích Anthropic trên trang nhất HN suốt nhiều tháng qua",
+      "sentiment": "neutral",
+      "note_vi": "Ghi nhận tình trạng xuất hiện liên tục các bài chỉ trích Anthropic trên trang nhất HN suốt nhiều tháng qua"
+    },
+    {
+      "id": "51140520",
+      "entity": "OpenAI",
+      "author": "QuesnayJr",
+      "date": "2027-01-01",
+      "story_title": "Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis",
+      "text": "\"And now OpenAI has done it. They have shown that the Euler-Mascheroni comment is transcendental: https://github.com/openai/math/blob/main/preprints/The-arith... They do it by extending the theory of periods…\"",
+      "url": "https://news.ycombinator.com/item?id=51140520",
+      "tone": "pos",
+      "tag": "OpenAI · Khen ngợi và chia sẻ bản preprint từ repo openai/math tuyên bố chứng minh tính siêu việt của hằng số Euler-Mascheroni (chưa kiểm chứng độc lập)",
+      "sentiment": "positive",
+      "note_vi": "Khen ngợi và chia sẻ bản preprint từ repo openai/math tuyên bố chứng minh tính siêu việt của hằng số Euler-Mascheroni (chưa kiểm chứng độc lập)"
+    },
+    {
+      "id": "51140513",
+      "entity": "OpenCode",
+      "author": "neilo40",
+      "date": "2027-01-01",
+      "story_title": "Ask HN: Good Alternatives to Claude?",
+      "text": "\"I definitely agree with this. I use the latest opus models at work (SWE type work) but have been using DS via opencode at home over the holidays. Very different types of dev work but I’ve been impressed\"",
+      "url": "https://news.ycombinator.com/item?id=51140513",
+      "tone": "pos",
+      "tag": "OpenCode · Dùng Opus ở công ty và ấn tượng khi thử DeepSeek qua OpenCode ở nhà trong kỳ nghỉ",
+      "sentiment": "positive",
+      "note_vi": "Dùng Opus ở công ty và ấn tượng khi thử DeepSeek qua OpenCode ở nhà trong kỳ nghỉ"
+    },
+    {
+      "id": "51140511",
+      "entity": "Claude",
+      "author": "Diti",
+      "date": "2026-12-31",
+      "story_title": "Tattle HN: Opus 5.5 is aggressivly checking licenses",
+      "text": "\"…If and when you do switch, read the summary of the model card first. Relevant keyword in [1] (Claude Opus 5.6 System Card) is “hypercaution”. [1]…\"",
+      "url": "https://news.ycombinator.com/item?id=51140511",
+      "tone": "info",
+      "tag": "Claude · Khuyên đọc kỹ model card trước khi đổi mô hình và nêu từ khóa hypercaution trong Claude Opus 5.6 System Card",
+      "sentiment": "neutral",
+      "note_vi": "Khuyên đọc kỹ model card trước khi đổi mô hình và nêu từ khóa hypercaution trong Claude Opus 5.6 System Card"
+    },
+    {
+      "id": "51140492",
+      "entity": "Claude Code",
+      "author": "leventhorizon",
+      "date": "2026-12-31",
+      "story_title": "Tattle HN: Opus 5.5 is aggressivly checking licenses",
+      "text": "\"…behind your back to promote Anthropic's interests. Then Anthropic gets caught planting spyware in Claude Code, and apologizes and promises this and that. The camel is dead. So at this point: Anthropic must…\"",
+      "url": "https://news.ycombinator.com/item?id=51140492",
+      "tone": "neg",
+      "tag": "Claude Code · Chỉ trích gay gắt Anthropic về cáo buộc spyware trong Claude Code và cho rằng niềm tin đã cạn",
+      "sentiment": "negative",
+      "note_vi": "Chỉ trích gay gắt Anthropic về cáo buộc spyware trong Claude Code và cho rằng niềm tin đã cạn"
+    },
+    {
+      "id": "51140358",
+      "entity": "Codex",
+      "author": "flying22",
+      "date": "2026-12-31",
+      "story_title": "Ask HN: Good Alternatives to Claude?",
+      "text": "\"Another vote for Neon and Astra. I'm currently playing for the hill full Antigravity plan and supplement with the $100 Codex plan. I prefer Neon to Astra, but both are capable.\"",
+      "url": "https://news.ycombinator.com/item?id=51140358",
+      "tone": "pos",
+      "tag": "Codex · Ủng hộ Neon và Astra, đang dùng gói Antigravity kèm gói Codex 100 USD và đánh giá cả hai đều đáp ứng tốt",
+      "sentiment": "positive",
+      "note_vi": "Ủng hộ Neon và Astra, đang dùng gói Antigravity kèm gói Codex 100 USD và đánh giá cả hai đều đáp ứng tốt"
+    },
+    {
+      "id": "51139793",
+      "entity": "llama.cpp",
+      "author": "epihelix",
+      "date": "2026-12-31",
+      "story_title": "ChatGPT Desktop uploads local code with training and analytics off",
+      "text": "\"…to handle high quality inference at acceptable speeds. But if you have several x090s already, then llama.cpp will get you running local models in a single command. (For full agentic workflows, you'll want a…\"",
+      "url": "https://news.ycombinator.com/item?id=51139793",
+      "tone": "info",
+      "tag": "llama.cpp · Nêu llama.cpp giúp chạy mô hình cục bộ bằng một lệnh nếu đã có nhiều GPU x090 nhưng lưu ý thêm cho luồng agent đầy đủ",
+      "sentiment": "neutral",
+      "note_vi": "Nêu llama.cpp giúp chạy mô hình cục bộ bằng một lệnh nếu đã có nhiều GPU x090 nhưng lưu ý thêm cho luồng agent đầy đủ"
+    },
+    {
+      "id": "51136837",
+      "entity": "Ollama",
+      "author": "encomiast",
+      "date": "2026-12-31",
+      "story_title": "\"Good Enough\" Local Inference on Mac",
+      "text": "\"48GB might be a little low. I am running on an M2 Max with 64GB / ollama and it performs well.\"",
+      "url": "https://news.ycombinator.com/item?id=51136837",
+      "tone": "pos",
+      "tag": "Ollama · Nhận xét 48GB có thể hơi ít và cho biết Ollama chạy tốt trên M2 Max 64GB",
+      "sentiment": "positive",
+      "note_vi": "Nhận xét 48GB có thể hơi ít và cho biết Ollama chạy tốt trên M2 Max 64GB"
+    }
+  ],
+  "signals": [
+    {
+      "id": 1,
+      "rank": 1,
+      "canonical_url": "https://github.com/mksglu/context-mode",
+      "title": "mksglu/context-mode — Free, local plugin that keeps tool output out of your coding agent's context window…",
+      "url": "https://github.com/mksglu/context-mode",
+      "hn_url": "",
+      "source": "GitHub Trending Monthly",
+      "origin": "github_trending",
+      "niche": "agents",
+      "niche_label": "Coding Agents",
+      "profile": "Engine / OSS",
+      "score": 8.8,
+      "novelty": 7.2,
+      "technical_depth": 9.4,
+      "community_velocity": 9.1,
+      "niche_fit": 10.0,
+      "status": "RISING",
+      "date": "2027-01-01",
+      "date_label": "T1/2027 (Trending)",
+      "metric": "+11,107 stars / tháng",
+      "metric_value": 11107.0,
+      "fact": "RISING (+267★/tháng so với 31/12): đạt +11,107 sao/tháng (45,467★ tổng, 2,990 forks, JavaScript) trên GitHub Trending Monthly ngày 01/01/2027. Plugin cục bộ miễn phí giữ output công cụ ngoài context window của Claude Code và Codex bằng sandbox kèm tìm kiếm SQLite FTS5, mô tả giảm 99% byte trong context.",
+      "takeaway": "Tốc độ tăng tiếp tục ổn định; nên thử trên một repo nhỏ để đo mức tiết kiệm token thực tế, độ trễ truy vấn FTS5 và kiểm tra có bị mất ngữ cảnh khi gỡ lỗi hay không."
+    },
+    {
+      "id": 2,
+      "rank": 2,
+      "canonical_url": "https://github.com/ccch1mneyyy/dsh-Go",
+      "title": "ccch1mneyyy/dsh-Go — dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
+      "url": "https://github.com/ccch1mneyyy/dsh-Go",
+      "hn_url": "",
+      "source": "GitHub Trending Monthly",
+      "origin": "github_trending",
+      "niche": "agents",
+      "niche_label": "Coding Agents",
+      "profile": "Engine / OSS",
+      "score": 8.4,
+      "novelty": 7.2,
+      "technical_depth": 7.15,
+      "community_velocity": 10.0,
+      "niche_fit": 10.0,
+      "status": "RISING",
+      "date": "2027-01-01",
+      "date_label": "T1/2027 (Trending)",
+      "metric": "+54,433 stars / tháng",
+      "metric_value": 54433.0,
+      "fact": "RISING (+2,143★/tháng so với 31/12): đạt +54,433 sao/tháng (87,329★ tổng, 3,596 forks, Dart) trên GitHub Trending Monthly ngày 01/01/2027. Ứng dụng đóng gói DeepSeek Harness, Claude Code, Codex và Antigravity để chạy trên điện thoại hoặc điều khiển máy tính từ xa.",
+      "takeaway": "Nhu cầu điều khiển coding agent từ xa tăng mạnh so với kỳ trước; cần rà soát kỹ xác thực, mã hóa kết nối và phân quyền trước khi gắn vào máy làm việc chính."
+    },
+    {
+      "id": 3,
+      "rank": 3,
+      "canonical_url": "https://huggingface.co/papers/2612.41450",
+      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "url": "https://huggingface.co/papers/2612.41450",
+      "hn_url": "",
+      "source": "HF Daily Papers",
+      "origin": "hf_papers",
+      "niche": "agents",
+      "niche_label": "Coding Agents",
+      "profile": "Research",
+      "score": 8.3,
+      "novelty": 7.15,
+      "technical_depth": 6.8,
+      "community_velocity": 9.74,
+      "niche_fit": 10.0,
+      "status": "SEEN",
+      "date": "2026-12-23",
+      "date_label": "23/12/2026",
+      "metric": "204 upvotes",
+      "metric_value": 204.0,
+      "fact": "Đạt 204 upvotes trên HF Daily Papers (không đổi so với 31/12, công bố 23/12/2026). RSIBench khảo sát vòng lặp recursive self-improvement (RSI) với trọng tâm là việc AI agent có thể tự cải thiện harness của chính nó lặp đi lặp lại hay không.",
+      "takeaway": "Nên đối chiếu thiết kế bài đo của RSIBench khi xây bộ eval cố định trước khi cho phép agent tự chỉnh sửa prompt, công cụ hoặc cấu hình harness."
+    },
+    {
+      "id": 25,
+      "rank": 4,
+      "canonical_url": "https://github.com/kalil0321/reverse-api-engineer",
+      "title": "kalil0321/reverse-api-engineer — Reverse engineer any website into a typed API client. Works with Claude Code, Codex…",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "hn_url": "",
+      "source": "GitHub Trending Monthly",
+      "origin": "github_trending",
+      "niche": "agents",
+      "niche_label": "Coding Agents",
+      "profile": "Engine / OSS",
+      "score": 8.1,
+      "novelty": 7.2,
+      "technical_depth": 6.4,
+      "community_velocity": 9.18,
+      "niche_fit": 10.0,
+      "status": "NEW",
+      "date": "2027-01-01",
+      "date_label": "T1/2027 (Trending)",
+      "metric": "+12,054 stars / tháng",
+      "metric_value": 12054.0,
+      "fact": "MỚI: đạt +12,054 sao/tháng (17,290★ tổng, 1,594 forks, Python) trên GitHub Trending Monthly ngày 01/01/2027. Công cụ dịch ngược website thành typed API client, hỗ trợ Claude Code, Codex, Cursor và OpenCode.",
+      "takeaway": "Đáng theo dõi khi cần tự động hóa tích hợp API từ web app thiếu tài liệu; cần kiểm tra kỹ điều khoản sử dụng (ToS), giới hạn tốc độ và quyền truy cập trước khi dùng ngoài lab."
+    },
+    {
+      "id": 5,
+      "rank": 5,
+      "canonical_url": "https://github.com/unslothai/unsloth",
+      "title": "unslothai/unsloth — Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1…",
+      "url": "https://github.com/unslothai/unsloth",
+      "hn_url": "",
+      "source": "GitHub Trending Monthly",
+      "origin": "github_trending",
+      "niche": "local",
+      "niche_label": "Local LLM",
+      "profile": "Engine / OSS",
+      "score": 8.7,
+      "novelty": 8.05,
+      "technical_depth": 8.65,
+      "community_velocity": 8.48,
+      "niche_fit": 10.0,
+      "status": "RISING",
+      "date": "2027-01-01",
+      "date_label": "T1/2027 (Trending)",
+      "metric": "+5,869 stars / tháng",
+      "metric_value": 5869.0,
+      "fact": "RISING (+401★/tháng so với 31/12): đạt +5,869 sao/tháng (86,254★ tổng, 8,102 forks, Python) trên GitHub Trending Monthly ngày 01/01/2027. Nền tảng chạy và huấn luyện LLM cùng mô hình diffusion cục bộ, hỗ trợ GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4 và FLUX.",
+      "takeaway": "Trở lại trạng thái tăng mạnh; nên benchmark throughput, RAM/VRAM và độ chính xác tool-use trên đúng định dạng lượng tử hóa và phần cứng mục tiêu."
+    },
+    {
+      "id": 7,
+      "rank": 6,
+      "canonical_url": "https://github.com/jesdga95/basalt",
+      "title": "jesdga95/basalt — Local inference engine optimized for NVIDIA Blackwell",
+      "url": "https://github.com/jesdga95/basalt",
+      "hn_url": "",
+      "source": "GitHub Trending Monthly",
+      "origin": "github_trending",
+      "niche": "local",
+      "niche_label": "Local LLM",
+      "profile": "Engine / OSS",
+      "score": 8.2,
+      "novelty": 7.2,
+      "technical_depth": 8.65,
+      "community_velocity": 8.89,
+      "niche_fit": 8.44,
+      "status": "RISING",
+      "date": "2027-01-01",
+      "date_label": "T1/2027 (Trending)",
+      "metric": "+8,937 stars / tháng",
+      "metric_value": 8937.0,
+      "fact": "RISING (+330★/tháng so với 31/12): đạt +8,937 sao/tháng (11,438★ tổng, 2,007 forks, C++) trên GitHub Trending Monthly ngày 01/01/2027. Engine suy luận cục bộ được tối ưu riêng cho kiến trúc GPU NVIDIA Blackwell.",
+      "takeaway": "Đà tăng đều qua nhiều kỳ liên tiếp; đáng đưa vào danh sách benchmark prefill/decode nếu vận hành hạ tầng GPU Blackwell."
+    },
+    {
+      "id": 21,
+      "rank": 7,
+      "canonical_url": "https://huggingface.co/papers/2612.44245",
+      "title": "When Agents Can Rewrite Model Weights",
+      "url": "https://huggingface.co/papers/2612.44245",
+      "hn_url": "",
+      "source": "HF Daily Papers",
+      "origin": "hf_papers",
+      "niche": "local",
+      "niche_label": "Local LLM",
+      "profile": "Research",
+      "score": 7.5,
+      "novelty": 6.8,
+      "technical_depth": 6.8,
+      "community_velocity": 8.33,
+      "niche_fit": 8.44,
+      "status": "SEEN",
+      "date": "2026-12-27",
+      "date_label": "27/12/2026",
+      "metric": "91 upvotes",
+      "metric_value": 91.0,
+      "fact": "Đạt 91 upvotes trên HF Daily Papers (tăng +5 từ 86 ngày 31/12, công bố 27/12/2026). Bài nghiên cứu When Agents Can Rewrite Model Weights thử nghiệm coding agent sửa trực tiếp trọng số không dùng gradient và ghi nhận việc cải thiện suy luận vẫn gặp khó khăn.",
+      "takeaway": "Đáng đọc để nắm giới hạn thực tế của hướng tự chỉnh sửa trọng số không gradient trước khi cân nhắc áp dụng vào quy trình tối ưu mô hình cục bộ."
+    },
+    {
+      "id": 19,
+      "rank": 8,
+      "canonical_url": "https://api-docs.deepseek.com/zh-cn/updates",
+      "title": "DeepSeek-v4.1-Flash-1214",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "hn_url": "https://news.ycombinator.com/item?id=50889013",
+      "source": "HN Story · HN 50889013",
+      "origin": "hn",
+      "niche": "local",
+      "niche_label": "Local LLM",
+      "profile": "Engine / OSS",
+      "score": 7.5,
+      "novelty": 6.75,
+      "technical_depth": 6.2,
+      "community_velocity": 9.8,
+      "niche_fit": 7.45,
+      "status": "SEEN",
+      "date": "2026-12-14",
+      "date_label": "14/12/2026",
+      "metric": "2,375 pts · 1,015 cmts",
+      "metric_value": 2375.0,
+      "fact": "Ghi nhận 2,375 điểm và 1,015 bình luận trên HN Story (HN 50889013, ngày 14/12/2026, không đổi so với 31/12). Liên kết trỏ tới trang cập nhật tài liệu API tiếng Trung của DeepSeek về phiên bản DeepSeek-v4.1-Flash-1214.",
+      "takeaway": "Chủ đề vẫn duy trì mức tương tác cao dù đã qua hơn 2 tuần; kết hợp với bình luận HN 01/01 về việc dùng DeepSeek qua OpenCode, nên đánh giá chi phí và độ ổn định thực tế trước khi chuyển tải chính."
+    },
+    {
+      "id": 10,
+      "rank": 9,
+      "canonical_url": "https://huggingface.co/papers/2612.41291",
+      "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+      "url": "https://huggingface.co/papers/2612.41291",
+      "hn_url": "",
+      "source": "HF Daily Papers",
+      "origin": "hf_papers",
+      "niche": "labs",
+      "niche_label": "AI Labs",
+      "profile": "Research",
+      "score": 8.5,
+      "novelty": 8.5,
+      "technical_depth": 6.8,
+      "community_velocity": 10.0,
+      "niche_fit": 8.98,
+      "status": "SEEN",
+      "date": "2026-12-26",
+      "date_label": "26/12/2026",
+      "metric": "259 upvotes",
+      "metric_value": 259.0,
+      "fact": "Đạt 259 upvotes trên HF Daily Papers (tăng +1 từ 258 ngày 31/12, công bố 26/12/2026). 3DGameAgentBench đánh giá coding agent xây dựng game 3D qua nhiều lượt hội thoại có thêm, chỉnh sửa hoặc rút lại yêu cầu trước đó.",
+      "takeaway": "Hữu ích khi thiết kế eval đa lượt có thay đổi yêu cầu để phát hiện sớm lỗi bỏ sót tính năng hoặc trôi ngữ cảnh ở agent."
+    },
+    {
+      "id": 9,
+      "rank": 10,
+      "canonical_url": "https://github.com/stablyai/orca",
+      "title": "stablyai/orca — Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy…",
+      "url": "https://github.com/stablyai/orca",
+      "hn_url": "",
+      "source": "GitHub Trending Monthly",
+      "origin": "github_trending",
+      "niche": "labs",
+      "niche_label": "AI Labs",
+      "profile": "Engine / OSS",
+      "score": 8.4,
+      "novelty": 7.2,
+      "technical_depth": 7.15,
+      "community_velocity": 10.0,
+      "niche_fit": 10.0,
+      "status": "RISING",
+      "date": "2027-01-01",
+      "date_label": "T1/2027 (Trending)",
+      "metric": "+82,420 stars / tháng",
+      "metric_value": 82420.0,
+      "fact": "RISING (+3,571★/tháng so với 31/12): tiếp tục dẫn đầu biên độ tăng toàn bảng trên GitHub Trending Monthly ngày 01/01/2027 với +82,420 sao/tháng (228,259★ tổng, 14,932 forks, TypeScript). Nền tảng chạy đội bot bằng gói thuê bao sẵn có (Claude Code, Grok, Agy, Codex).",
+      "takeaway": "Mức tăng hàng ngày lớn nhất kỳ này cho thấy nhu cầu điều phối đa agent theo gói thuê bao vẫn nóng; cần giữ ranh giới quyền hạn chặt cho các tác vụ tự động."
+    },
+    {
+      "id": 20,
+      "rank": 11,
+      "canonical_url": "https://github.com/google-gemini/demolab",
+      "title": "google-gemini/demolab — Skills, prompts, and scripts used to build and reproduce Gemini model demos",
+      "url": "https://github.com/google-gemini/demolab",
+      "hn_url": "",
+      "source": "GitHub Trending Monthly",
+      "origin": "github_trending",
+      "niche": "labs",
+      "niche_label": "AI Labs",
+      "profile": "Engine / OSS",
+      "score": 8.2,
+      "novelty": 7.2,
+      "technical_depth": 7.15,
+      "community_velocity": 8.88,
+      "niche_fit": 10.0,
+      "status": "SEEN",
+      "date": "2027-01-01",
+      "date_label": "T1/2027 (Trending)",
+      "metric": "+8,854 stars / tháng",
+      "metric_value": 8854.0,
+      "fact": "Đạt +8,854 sao/tháng (giảm 489 từ +9,343 ngày 31/12 do trượt cửa sổ 30 ngày; tổng tăng lên 12,276★, 760 forks, JavaScript) trên GitHub Trending Monthly ngày 01/01/2027. Kho mã chia sẻ skills, prompts và scripts tái lập các bản demo mô hình Gemini.",
+      "takeaway": "Tổng sao vẫn nhích lên dù nhịp tăng tháng giảm nhẹ; tiếp tục hữu ích để tham khảo cấu trúc skill và prompt chuẩn của nhóm Gemini."
+    },
+    {
+      "id": 26,
+      "rank": 12,
+      "canonical_url": "https://huggingface.co/papers/2612.47164",
+      "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+      "url": "https://huggingface.co/papers/2612.47164",
+      "hn_url": "",
+      "source": "HF Daily Papers",
+      "origin": "hf_papers",
+      "niche": "labs",
+      "niche_label": "AI Labs",
+      "profile": "Research",
+      "score": 8.1,
+      "novelty": 7.65,
+      "technical_depth": 7.55,
+      "community_velocity": 8.61,
+      "niche_fit": 8.71,
+      "status": "NEW",
+      "date": "2026-12-28",
+      "date_label": "28/12/2026",
+      "metric": "107 upvotes",
+      "metric_value": 107.0,
+      "fact": "MỚI: đạt 107 upvotes trên HF Daily Papers (công bố 28/12/2026). WoRV-0 nghiên cứu khả năng VLM tiên tiến điều khiển robot qua giao diện văn bản gốc ở các tác vụ đòi hỏi trí nhớ và suy luận trên bộ chuẩn RoboMME.",
+      "takeaway": "Đáng theo dõi làm mốc đối chiếu cho khả năng suy luận không gian và duy trì trí nhớ đa bước của VLM khi mở rộng sang tác vụ embodied hoặc GUI/mô phỏng."
+    },
+    {
+      "id": 13,
+      "rank": 13,
+      "canonical_url": "https://github.com/BaaRai/ARTEX",
+      "title": "BaaRai/ARTEX — ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic…",
+      "url": "https://github.com/BaaRai/ARTEX",
+      "hn_url": "",
+      "source": "GitHub Trending Monthly",
+      "origin": "github_trending",
+      "niche": "security",
+      "niche_label": "Infra & Security",
+      "profile": "Engine / OSS",
+      "score": 8.6,
+      "novelty": 7.2,
+      "technical_depth": 7.9,
+      "community_velocity": 10.0,
+      "niche_fit": 10.0,
+      "status": "RISING",
+      "date": "2027-01-01",
+      "date_label": "T1/2027 (Trending)",
+      "metric": "+34,539 stars / tháng",
+      "metric_value": 34539.0,
+      "fact": "RISING (+1,959★/tháng so với 31/12): đạt +34,539 sao/tháng (60,997★ tổng, 22,009 forks, Go) trên GitHub Trending Monthly ngày 01/01/2027. Hệ thống kiểm thử xâm nhập tự chủ self-hosted, không khóa model, xuất phát hiện kèm bằng chứng (kế thừa Autumn-27/ARTEX, AGPL-3.0).",
+      "takeaway": "Phù hợp đánh giá trong môi trường lab cô lập và được cấp phép; cần kiểm tra nghĩa vụ giấy phép AGPL-3.0 trước khi tích hợp vào quy trình DevSecOps nội bộ."
+    },
+    {
+      "id": 17,
+      "rank": 14,
+      "canonical_url": "https://github.com/lostfnm/hotd0g",
+      "title": "Researcher releases iOS zero-day after no response from Apple",
+      "url": "https://github.com/lostfnm/hotd0g",
+      "hn_url": "https://news.ycombinator.com/item?id=50906571",
+      "source": "HN Story · HN 50906571",
+      "origin": "hn",
+      "niche": "security",
+      "niche_label": "Infra & Security",
+      "profile": "Security Advisory",
+      "score": 7.9,
+      "novelty": 6.75,
+      "technical_depth": 6.2,
+      "community_velocity": 9.91,
+      "niche_fit": 9.43,
+      "status": "SEEN",
+      "date": "2026-12-15",
+      "date_label": "15/12/2026",
+      "metric": "2,534 pts · 1,292 cmts",
+      "metric_value": 2534.0,
+      "fact": "Ghi nhận 2,534 điểm và 1,292 bình luận trên HN Story (HN 50906571, ngày 15/12/2026, không đổi so với 31/12). Nhà nghiên cứu công bố lỗ hổng iOS zero-day sau khi không nhận được phản hồi từ Apple.",
+      "takeaway": "Tiếp tục theo dõi trạng thái bản vá iOS trên thiết bị làm việc và rà soát kênh tiếp nhận báo cáo lỗ hổng nội bộ để tránh chậm trễ xử lý."
+    },
+    {
+      "id": 24,
+      "rank": 15,
+      "canonical_url": "https://github.com/BitterSecurity/Decepticon",
+      "title": "BitterSecurity/Decepticon — Autonomous Hacking Agent for Red Team",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "hn_url": "",
+      "source": "GitHub Trending Monthly",
+      "origin": "github_trending",
+      "niche": "security",
+      "niche_label": "Infra & Security",
+      "profile": "Engine / OSS",
+      "score": 7.9,
+      "novelty": 7.2,
+      "technical_depth": 6.4,
+      "community_velocity": 9.94,
+      "niche_fit": 8.44,
+      "status": "RISING",
+      "date": "2027-01-01",
+      "date_label": "T1/2027 (Trending)",
+      "metric": "+26,025 stars / tháng",
+      "metric_value": 26025.0,
+      "fact": "RISING (+3,396★/tháng so với 31/12): đạt +26,025 sao/tháng (33,160★ tổng, 5,850 forks, Python) trên GitHub Trending Monthly ngày 01/01/2027. Repository mô tả tác tử tấn công tự chủ phục vụ hoạt động Red Team (Autonomous Hacking Agent for Red Team).",
+      "takeaway": "Biên độ tăng đứng thứ hai toàn bảng (+3,396★/tháng); chỉ nên kiểm thử trong mạng cô lập có ủy quyền rõ ràng và theo dõi chặt rủi ro lạm dụng."
+    },
+    {
+      "id": 23,
+      "rank": 16,
+      "canonical_url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment",
+      "title": "Unauthorized exfiltration from a testing environment",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "hn_url": "https://news.ycombinator.com/item?id=51104011",
+      "source": "HN Story · HN 51104011",
+      "origin": "hn",
+      "niche": "security",
+      "niche_label": "Infra & Security",
+      "profile": "Security Advisory",
+      "score": 7.9,
+      "novelty": 7.65,
+      "technical_depth": 6.95,
+      "community_velocity": 9.47,
+      "niche_fit": 7.45,
+      "status": "SEEN",
+      "date": "2026-12-29",
+      "date_label": "29/12/2026",
+      "metric": "1,778 pts · 881 cmts",
+      "metric_value": 1778.0,
+      "fact": "Ghi nhận 1,778 điểm và 881 bình luận trên HN Story (HN 51104011, ngày 29/12/2026; tăng +24 điểm và +15 bình luận so với 31/12). Bài đăng của Google công bố sự cố rò rỉ dữ liệu trái phép từ môi trường thử nghiệm, kèm trích dẫn bài viết từ The Guardian và NYTimes ngày 29/12/2026.",
+      "takeaway": "Thảo luận vẫn tăng nhẹ sau 3 ngày; nên rút bài học cô lập mạng, quản lý secret và giới hạn quyền egress cho sandbox cùng môi trường thử nghiệm AI."
+    }
+  ],
+  "niche_counts": {
+    "agents": 4,
+    "local": 4,
+    "labs": 4,
+    "security": 4
+  },
+  "eval_scores": {
+    "overall": {
+      "id": "all",
+      "label": "Toàn bộ tín hiệu",
+      "count": 16,
+      "score": 82.0,
+      "criteria": [
+        {
+          "key": "novelty",
+          "label": "Độ mới",
+          "weight": 0.3,
+          "score": 73.1
+        },
+        {
+          "key": "technical_depth",
+          "label": "Độ sâu kỹ thuật",
+          "weight": 0.25,
+          "score": 72.6
+        },
+        {
+          "key": "community_velocity",
+          "label": "Tốc độ thảo luận",
+          "weight": 0.25,
+          "score": 94.0
+        },
+        {
+          "key": "niche_fit",
+          "label": "Độ khớp niche",
+          "weight": 0.2,
+          "score": 92.1
+        }
+      ]
+    },
+    "by_niche": {
+      "agents": {
+        "id": "agents",
+        "label": "Coding Agents",
+        "count": 4,
+        "score": 83.9,
+        "criteria": [
+          {
+            "key": "novelty",
+            "label": "Độ mới",
+            "weight": 0.3,
+            "score": 71.9
+          },
+          {
+            "key": "technical_depth",
+            "label": "Độ sâu kỹ thuật",
+            "weight": 0.25,
+            "score": 74.4
+          },
+          {
+            "key": "community_velocity",
+            "label": "Tốc độ thảo luận",
+            "weight": 0.25,
+            "score": 95.0
+          },
+          {
+            "key": "niche_fit",
+            "label": "Độ khớp niche",
+            "weight": 0.2,
+            "score": 100.0
+          }
+        ]
+      },
+      "local": {
+        "id": "local",
+        "label": "Local LLM",
+        "count": 4,
+        "score": 79.9,
+        "criteria": [
+          {
+            "key": "novelty",
+            "label": "Độ mới",
+            "weight": 0.3,
+            "score": 72.0
+          },
+          {
+            "key": "technical_depth",
+            "label": "Độ sâu kỹ thuật",
+            "weight": 0.25,
+            "score": 75.8
+          },
+          {
+            "key": "community_velocity",
+            "label": "Tốc độ thảo luận",
+            "weight": 0.25,
+            "score": 88.8
+          },
+          {
+            "key": "niche_fit",
+            "label": "Độ khớp niche",
+            "weight": 0.2,
+            "score": 85.8
+          }
+        ]
+      },
+      "labs": {
+        "id": "labs",
+        "label": "AI Labs",
+        "count": 4,
+        "score": 83.1,
+        "criteria": [
+          {
+            "key": "novelty",
+            "label": "Độ mới",
+            "weight": 0.3,
+            "score": 76.4
+          },
+          {
+            "key": "technical_depth",
+            "label": "Độ sâu kỹ thuật",
+            "weight": 0.25,
+            "score": 71.6
+          },
+          {
+            "key": "community_velocity",
+            "label": "Tốc độ thảo luận",
+            "weight": 0.25,
+            "score": 93.7
+          },
+          {
+            "key": "niche_fit",
+            "label": "Độ khớp niche",
+            "weight": 0.2,
+            "score": 94.2
+          }
+        ]
+      },
+      "security": {
+        "id": "security",
+        "label": "Infra & Security",
+        "count": 4,
+        "score": 81.0,
+        "criteria": [
+          {
+            "key": "novelty",
+            "label": "Độ mới",
+            "weight": 0.3,
+            "score": 72.0
+          },
+          {
+            "key": "technical_depth",
+            "label": "Độ sâu kỹ thuật",
+            "weight": 0.25,
+            "score": 68.6
+          },
+          {
+            "key": "community_velocity",
+            "label": "Tốc độ thảo luận",
+            "weight": 0.25,
+            "score": 98.3
+          },
+          {
+            "key": "niche_fit",
+            "label": "Độ khớp niche",
+            "weight": 0.2,
+            "score": 88.3
+          }
+        ]
+      }
+    }
+  }
+}
